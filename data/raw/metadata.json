@@ -1,0 +1,87 @@
+{
+  "study_title": "Bayesian Simulation for Earthquake Risk Under Uncertainty",
+  "download_recorded_utc": "2026-11-26T16:45:57.740759+00:00",
+  "query_bounding_box": {
+    "min_lat": 24.5,
+    "max_lat": 32.0,
+    "min_lon": 78.5,
+    "max_lon": 90.0
+  },
+  "study_bounding_box": {
+    "min_lat": 25.5,
+    "max_lat": 31.0,
+    "min_lon": 79.5,
+    "max_lon": 89.0
+  },
+  "time_window": {
+    "start_date": "1900-01-01",
+    "end_date": "2025-12-31"
+  },
+  "sources": {
+    "usgs_comcat": {
+      "provider": "USGS ComCat FDSN Event Web Service (with ISC-GEM historical backbone)",
+      "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "query_params": {
+        "format": "csv",
+        "starttime": "1900-01-01T00:00:00",
+        "endtime": "2025-12-31T23:59:59",
+        "minlatitude": 24.5,
+        "maxlatitude": 32.0,
+        "minlongitude": 78.5,
+        "maxlongitude": 90.0,
+        "minmagnitude": 3.8,
+        "orderby": "time-asc"
+      },
+      "fetched_fresh": false,
+      "sha256": "24190fd85ceeb55f69d317d05c91ff712c0d2dbfcf75d0cc9f771988af7fbf99",
+      "bytes": 337693,
+      "n_events_earthquake": 2016,
+      "n_iscgem_tagged_in_comcat": 99
+    },
+    "isc_bulletin_iscgem": {
+      "provider": "ISC FDSN Event Web Service (ISC Bulletin & ISC-GEM)",
+      "endpoint": "https://www.isc.ac.uk/fdsnws/event/1/query",
+      "min_magnitude": 4.0,
+      "fetched_fresh": false,
+      "chunks": [],
+      "sha256": "bac58ff1200f56197c57f571357f5665dea607fc6e751031bef134e8c8aa72fd",
+      "bytes": 232888,
+      "n_events_earthquake": 2152,
+      "n_iscgem_tagged": 0
+    },
+    "nepal_dmg_nsc_audit": {
+      "agency": "Department of Mines and Geology / National Seismological Center (DMG/NSC), Nepal",
+      "url_probed": "https://seismonepal.gov.np",
+      "checked_utc": "2026-11-26T16:45:56.403619+00:00",
+      "public_fdsn_api_available": false,
+      "http_status": 406,
+      "accessible_without_credentials": false,
+      "gap_documentation": "Endpoint returned HTTP 406; DMG/NSC does not expose an unauthenticated bulk FDSN/REST historical catalog API (local ML bulletins below M~4.0 require institutional request). Proceeding with harmonized USGS ComCat (including ISC-GEM historical supplement) + ISC Bulletin."
+    }
+  },
+  "deduplication": {
+    "n_usgs_input": 2016,
+    "n_isc_input": 2152,
+    "n_combined_raw": 4168,
+    "n_duplicates_removed": 1621,
+    "n_deduplicated_total": 2547
+  },
+  "source_catalog_counts_post_dedup": {
+    "ISC-Bulletin": 1470,
+    "USGS-ComCat": 978,
+    "ISC-GEM": 99
+  },
+  "raw_mag_type_counts_post_dedup": {
+    "mb": 1539,
+    "ms": 468,
+    "mw": 321,
+    "ml": 151,
+    "mwc": 27,
+    "mb1": 16,
+    "mww": 11,
+    "m": 5,
+    "md": 5,
+    "mwb": 3,
+    "ms1": 1
+  }
+}

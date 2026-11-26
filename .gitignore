@@ -18,6 +18,8 @@ build/
 # Large raw/intermediate data (>50MB) and large binary MCMC/MC caches
 # Note: data/raw/metadata.json, scripts, and processed GeoJSONs/summaries ARE tracked
 data/raw/*.csv
+data/raw/*.txt
+data/raw/*_chunks.json
 data/raw/*.parquet
 data/raw/*.json.gz
 data/raw/*.zip

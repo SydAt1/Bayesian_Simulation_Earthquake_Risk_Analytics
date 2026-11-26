@@ -1,0 +1,8 @@
+2026-11-26 22:28:44,617 | INFO    | bes.prod | Loaded cached USGS ComCat raw CSV (337693 bytes)
+2026-11-26 22:28:44,643 | INFO    | bes.prod | Loaded cached ISC FDSN raw text (232888 chars)
+2026-11-26 22:28:44,886 | INFO    | bes.prod | Saved catalog provenance metadata to D:\projects\bayesian_earthquake_sim\data\raw\metadata.json (N=2226 deduplicated events)
+2026-11-26 22:28:47,375 | INFO    | bes.prod | Phase 2 complete (prod): 1808 study events (84 GK mainshocks, 368 Reasenberg mainshocks)
+2026-11-26 22:30:57,480 | INFO    | bes.prod | Loaded cached USGS ComCat raw CSV (337693 bytes)
+2026-11-26 22:30:57,498 | INFO    | bes.prod | Loaded cached ISC FDSN raw text (232888 chars)
+2026-11-26 22:30:57,742 | INFO    | bes.prod | Saved catalog provenance metadata to D:\projects\bayesian_earthquake_sim\data\raw\metadata.json (N=2547 deduplicated events)
+2026-11-26 22:31:00,727 | INFO    | bes.prod | Phase 2 complete (prod): 2104 study events (887 GK mainshocks, 1427 Reasenberg mainshocks)
