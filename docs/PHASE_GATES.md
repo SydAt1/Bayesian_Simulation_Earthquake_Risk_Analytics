@@ -60,3 +60,20 @@ This living engineering and scientific audit log records the gate verification s
   3. *SBC compilation overhead:* Leveraged `pm.Data` + `nutpie` `.with_data()` model reuse so 100 SBC replications executed in $68\,\mathrm{s}$.
 - **Open Risks Entering Phase 4:**
   - Ensure 10,000-catalog posterior simulation propagates both epistemic posterior draws (producing 50%, 90%, and 95% credible intervals on hazard curves and UHS) and full aleatory ground-motion variability ($\sigma_{\mathrm{GMM}}$), and handle spatial map grid ($0.25^\circ$, ~925 nodes) efficiently via parallel Numba `prange`.
+
+---
+
+## Phase 4: 10,000-Catalog Joint Posterior Simulation, Curves, UHS, Maps & Sobol Attribution
+- **Status:** PASSED (Gate Verified)
+- **Monte Carlo Simulation & Site Hazard Summary (`results/prod/phase4_summary.json`):**
+  - Executed $10,000$ synthetic 50-year catalogs each for Stationary Declustered Poisson, Spatiotemporal ETAS, and MHT BPT Renewal across Kathmandu, Pokhara, Biratnagar, and Dhangadhi, plus $1,500$-draw analytical epistemic curve ensembles (50%, 90%, and 95% CIs) and 12-period UHS (475-yr & 2475-yr).
+  - **475-yr Mean Hazard Curve PGA (90% Epistemic CI):** Kathmandu $0.632g$ ($[0.464, 0.859]g$), Pokhara $0.450g$ ($[0.374, 0.535]g$), Biratnagar $0.273g$ ($[0.219, 0.343]g$), Dhangadhi $0.680g$ ($[0.562, 0.816]g$).
+  - **Spatial Maps (`897` nodes at $0.25^\circ$):** Mean 475-yr $\mathrm{PGA}$ spans $0.100g\text{–}0.632g$ with epistemic $\mathrm{CoV} \in [0.061, 0.117]$ peaking along MHT locking-line transitions and deep Terai basin margins.
+- **Hypothesis Evaluation (Logged Transparently):**
+  - **H1a REFUTED at short-period PGA, regime-transition discovered at $T = 1.0\,\mathrm{s}$:** At 475-yr $\mathrm{PGA}$, MHT source-zone boundary / locking-line geometry (`zone_geom`, $\pm 0.30^\circ$) dominates total variance ($S_T = 0.629\text{–}0.927$), ahead of `GMM_choice` ($S_T = 0.057\text{–}0.297$), yielding $S_{T,\mathrm{GMM}} + S_{T,b} + S_{T,M_c} \in [0.080, 0.407] \le 0.70$. Conversely, at $T = 1.0\,\mathrm{s}$ ($\mathrm{Sa}(1.0\,\mathrm{s})$), distance attenuation weakens and $b$-value becomes the dominant uncertainty driver ($S_{T,b} = 0.523$ at Kathmandu, $0.792$ at Pokhara, $0.860$ at Dhangadhi at 2475-yr). Manuscript framing will highlight this spectral period regime flip explicitly.
+  - **H1b SUPPORTED:** $S_{T,M_{\max}}$ increases from 475-yr $\mathrm{PGA}$ to 2475-yr $\mathrm{Sa}(1.0\,\mathrm{s})$ at all 4 focus sites (peaking at $S_{T,M_{\max}} = 0.061$ at Dhangadhi).
+  - **H3a & H3b SUPPORTED:** Retaining undeclustered ETAS sequences increases 50-yr catalog event counts from $572$ to $1,683$ and raises 475-yr $\mathrm{PGA}$ by $+61.9\%\text{–}70.9\%$ (mean $66.2\% \ge 10\%$), while mean relative shift declines from $66.2\%$ (475-yr) to $61.6\%$ (2475-yr). MHT BPT renewal increases 475-yr $\mathrm{PGA}$ by $+17.7\%$ at Dhangadhi (520-yr Western Nepal seismic gap) while reducing it by $-16.9\%$ at Kathmandu.
+- **Root-Cause Fixes Logged During Phase 4:**
+  - *`SALib 1.6` submodule import:* Fixed `from SALib.sample.sobol import sample` / `from SALib.analyze.sobol import analyze` in `sobol_analysis.py`; `pytest` passed (`13/13`).
+- **Open Risks Entering Phase 5:**
+  - Prospective CSEP testing (`2015–2025`, containing the 2015 $M_w\,7.8$ Gorkha sequence and 2025 $M_w\,7.1$ Dingri sequence) must evaluate BOTH declustered mainshocks (fair test for stationary Poisson models) AND full undeclustered seismicity (testing Poisson vs. ETAS under severe clustering shock), reporting any CSEP N-test failures honestly!
