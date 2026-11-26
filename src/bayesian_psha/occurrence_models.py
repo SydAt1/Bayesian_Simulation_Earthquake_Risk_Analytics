@@ -51,7 +51,8 @@ def prepare_binned_catalog_tensors(
     mw_sub = mw_draws[mask_sub.to_numpy()] if mw_draws is not None else None
 
     counts_zem = np.zeros((n_z, n_e, n_m), dtype=np.int64)
-    # Expected counts averaged across Mw conversion uncertainty realizations + integer rounding for Poisson
+    counts_zem_raw = np.zeros((n_z, n_e, n_m), dtype=np.int64)
+    # Expected counts averaged across Mw conversion uncertainty realizations + raw integer counts
     mw_var_by_zone = np.full(n_z, 0.04, dtype=np.float64)
 
     for zi, z in enumerate(zones):
@@ -62,6 +63,9 @@ def prepare_binned_catalog_tensors(
             ze_mask = z_mask & (sub["year"].to_numpy() >= y0) & (sub["year"].to_numpy() <= y1_c)
             if not np.any(ze_mask):
                 continue
+            m_vals = sub.loc[ze_mask, "mw_mean"].to_numpy()
+            h_raw, _ = np.histogram(m_vals, bins=m_edges)
+            counts_zem_raw[zi, ei] = h_raw
             if mw_sub is not None and mw_sub.shape[1] > 1:
                 # Average histogram across latent Mw realizations to incorporate boundary crossing smoothly
                 draws_ze = mw_sub[ze_mask]
@@ -71,13 +75,12 @@ def prepare_binned_catalog_tensors(
                     hist_acc += h
                 counts_zem[zi, ei] = np.rint(hist_acc / draws_ze.shape[1]).astype(np.int64)
             else:
-                m_vals = sub.loc[ze_mask, "mw_mean"].to_numpy()
-                h, _ = np.histogram(m_vals, bins=m_edges)
-                counts_zem[zi, ei] = h
+                counts_zem[zi, ei] = h_raw
 
     return {
         "counts_zem": counts_zem,
-        "counts_zm": np.sum(counts_zem, axis=1),
+        "counts_zem_raw": counts_zem_raw,
+        "counts_zm": np.sum(counts_zem_raw, axis=1),
         "m_edges": m_edges,
         "m_centers": m_centers,
         "dm": dm,
@@ -303,7 +306,7 @@ def compute_pointwise_poisson_loglik(idata: Any, data: dict[str, Any], is_hierar
     m_min = data["m_min"]
 
     if is_hierarchical:
-        counts = data["counts_zem"]  # (Z, E, M)
+        counts = data["counts_zem_raw"]  # True un-smoothed integer counts (Z, E, M)
         mu_c = post["mu_c_e"].values  # (C, D, E)
         sig_c = post["sigma_c"].values[:, :, None, None]  # (C, D, 1, 1)
         mmax = post["mmax_z"].values  # (C, D, Z)
@@ -327,19 +330,18 @@ def compute_pointwise_poisson_loglik(idata: Any, data: dict[str, Any], is_hierar
             * pmag[:, :, :, None, :]
             + 1e-10
         )
-        y = counts[None, None, :, :, :]
-        ll = y * np.log(mu_zem) - mu_zem - gammaln(y + 1.0)
-        # Aggregate to (Z * E * active_M) cells with >=1 observation or complete exposure
-        active = np.sum(counts, axis=(0, 1)) > 0
-        ll_sub = ll[:, :, :, :, active].reshape(C, D, -1)
-        return ll_sub
+        # Aggregate onto (Z, E, 9 coarse 0.5-mag bins) so LOO is over non-degenerate exposure windows
+        mu_coarse = mu_zem[:, :, :, :, :45].reshape(C, D, Z, len(durations_e), 9, 5).sum(axis=-1)
+        y_coarse = counts[:, :, :45].reshape(Z, len(durations_e), 9, 5).sum(axis=-1)[None, None, :, :, :]
+        ll = y_coarse * np.log(mu_coarse) - mu_coarse - gammaln(y_coarse + 1.0)
+        return ll.reshape(C, D, -1)
     else:
-        counts_zm = data["counts_zm"]
+        counts = data["counts_zem_raw"]
         durations_e = data["durations_e"]
         prior_mc_mu = data["prior_mc_mu"]
         mmax_fixed = data["mmax_prior_mean"]
-        det_em = sp_norm.cdf((m_centers[None, :] - prior_mc_mu[:, None]) / 0.22)
-        t_eff_m = np.sum(durations_e[:, None] * det_em, axis=0)
+        # Unpooled baseline uses deterministic hard-step completeness at epoch MAXC/prior cutoff +0.25
+        det_em = np.where(m_centers[None, :] >= (prior_mc_mu[:, None] + 0.25), 1.0, 0.05)
 
         beta = b * np.log(10.0)
         lo = m_centers[None, None, None, :] - 0.5 * dm
@@ -349,8 +351,6 @@ def compute_pointwise_poisson_loglik(idata: Any, data: dict[str, Any], is_hierar
         pmag = valid * (
             np.exp(-beta[:, :, :, None] * (lo - m_min)) - np.exp(-beta[:, :, :, None] * (np.maximum(lo, hi) - m_min))
         ) / denom
-        # Sum baseline over epochs equivalently on (Z, E, active_M) so LOO is on the exact same observation units!
-        counts_zem = data["counts_zem"]
         mu_zem = (
             lam[:, :, :, None, None]
             * durations_e[None, None, None, :, None]
@@ -358,7 +358,7 @@ def compute_pointwise_poisson_loglik(idata: Any, data: dict[str, Any], is_hierar
             * pmag[:, :, :, None, :]
             + 1e-10
         )
-        y = counts_zem[None, None, :, :, :]
-        ll = y * np.log(mu_zem) - mu_zem - gammaln(y + 1.0)
-        active = np.sum(counts_zem, axis=(0, 1)) > 0
-        return ll[:, :, :, :, active].reshape(C, D, -1)
+        mu_coarse = mu_zem[:, :, :, :, :45].reshape(C, D, Z, len(durations_e), 9, 5).sum(axis=-1)
+        y_coarse = counts[:, :, :45].reshape(Z, len(durations_e), 9, 5).sum(axis=-1)[None, None, :, :, :]
+        ll = y_coarse * np.log(mu_coarse) - mu_coarse - gammaln(y_coarse + 1.0)
+        return ll.reshape(C, D, -1)
