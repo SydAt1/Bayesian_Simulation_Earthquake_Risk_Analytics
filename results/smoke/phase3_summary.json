@@ -1,0 +1,373 @@
+{
+  "mode": "smoke",
+  "prior_predictive_checks": {
+    "rate_95ci_yr": [
+      1.046,
+      213.139
+    ],
+    "rate_median_yr": 14.242,
+    "max_mag_100yr_98ci": [
+      6.0,
+      8.68
+    ],
+    "etas_subcritical_fraction": 1.0,
+    "ktm_pga475_prior_median_g": 0.471,
+    "ktm_pga475_prior_95ci_g": [
+      0.126,
+      2.428
+    ],
+    "figure_saved": "D:\\projects\\bayesian_earthquake_sim\\figures\\priors\\prior_predictive_checks.pdf",
+    "all_ppc_passed": true
+  },
+  "equivalence_verification": {
+    "n_mc_catalogs": 8000,
+    "pga475_analytical_g": 0.5026,
+    "pga475_mc_g": 0.5039,
+    "rel_diff_pga475": 0.00247,
+    "max_abs_pexc50_diff": 0.00312,
+    "equivalence_passed": true
+  },
+  "mcmc_diagnostics": {
+    "gamma_poisson_baseline": {
+      "chains": 2,
+      "draws": 300,
+      "tune": 300,
+      "max_rhat": 1.01742,
+      "min_ess_bulk": 620.0,
+      "min_ess_tail": 295.6,
+      "n_divergences": 0,
+      "rhat_pass": false,
+      "ess_pass": true,
+      "divergence_pass": true
+    },
+    "hierarchical_truncated_gr": {
+      "chains": 2,
+      "draws": 300,
+      "tune": 300,
+      "max_rhat": 1.01665,
+      "min_ess_bulk": 75.6,
+      "min_ess_tail": 72.9,
+      "n_divergences": 0,
+      "rhat_pass": false,
+      "ess_pass": true,
+      "divergence_pass": true
+    },
+    "hierarchical_pre2015_train": {
+      "chains": 2,
+      "draws": 300,
+      "tune": 300,
+      "max_rhat": 1.0516,
+      "min_ess_bulk": 68.7,
+      "min_ess_tail": 96.0,
+      "n_divergences": 0,
+      "rhat_pass": false,
+      "ess_pass": true,
+      "divergence_pass": true
+    },
+    "hierarchical_reasenberg": {
+      "chains": 2,
+      "draws": 300,
+      "tune": 300,
+      "max_rhat": 1.02568,
+      "min_ess_bulk": 75.5,
+      "min_ess_tail": 116.0,
+      "n_divergences": 0,
+      "rhat_pass": false,
+      "ess_pass": true,
+      "divergence_pass": true
+    }
+  },
+  "hierarchical_posterior_summary": {
+    "zones": {
+      "MHT_W": {
+        "lambda_mean": 2.6878,
+        "lambda_sd": 0.2874,
+        "lambda_ci90": [
+          2.2351,
+          3.1705
+        ],
+        "b_mean": 1.2048,
+        "b_sd": 0.0852,
+        "b_ci90": [
+          1.0564,
+          1.3401
+        ],
+        "corr_lambda_b": 0.2929,
+        "mmax_mean": 8.633,
+        "mmax_sd": 0.208,
+        "mmax_ci90": [
+          8.281,
+          8.952
+        ]
+      },
+      "MHT_C": {
+        "lambda_mean": 1.5487,
+        "lambda_sd": 0.1942,
+        "lambda_ci90": [
+          1.245,
+          1.8688
+        ],
+        "b_mean": 1.3792,
+        "b_sd": 0.1004,
+        "b_ci90": [
+          1.227,
+          1.5495
+        ],
+        "corr_lambda_b": 0.018,
+        "mmax_mean": 8.597,
+        "mmax_sd": 0.222,
+        "mmax_ci90": [
+          8.254,
+          8.967
+        ]
+      },
+      "MHT_E": {
+        "lambda_mean": 1.2435,
+        "lambda_sd": 0.1804,
+        "lambda_ci90": [
+          0.98,
+          1.5542
+        ],
+        "b_mean": 1.3799,
+        "b_sd": 0.1059,
+        "b_ci90": [
+          1.2076,
+          1.5559
+        ],
+        "corr_lambda_b": 0.002,
+        "mmax_mean": 8.654,
+        "mmax_sd": 0.217,
+        "mmax_ci90": [
+          8.323,
+          8.993
+        ]
+      },
+      "THS_CRUST": {
+        "lambda_mean": 3.8736,
+        "lambda_sd": 0.3937,
+        "lambda_ci90": [
+          3.2851,
+          4.5572
+        ],
+        "b_mean": 1.2379,
+        "b_sd": 0.0778,
+        "b_ci90": [
+          1.1088,
+          1.3594
+        ],
+        "corr_lambda_b": 0.3256,
+        "mmax_mean": 7.271,
+        "mmax_sd": 0.233,
+        "mmax_ci90": [
+          6.924,
+          7.675
+        ]
+      },
+      "FORELAND_DEEP": {
+        "lambda_mean": 1.4853,
+        "lambda_sd": 0.2012,
+        "lambda_ci90": [
+          1.1608,
+          1.8379
+        ],
+        "b_mean": 1.3218,
+        "b_sd": 0.0933,
+        "b_ci90": [
+          1.1686,
+          1.4784
+        ],
+        "corr_lambda_b": 0.0409,
+        "mmax_mean": 7.22,
+        "mmax_sd": 0.202,
+        "mmax_ci90": [
+          6.956,
+          7.608
+        ]
+      }
+    },
+    "hyperparameters": {
+      "mu_b": {
+        "mean": 1.1513,
+        "sd": 0.0719,
+        "ci90": [
+          1.0297,
+          1.2641
+        ]
+      },
+      "tau_b": {
+        "mean": 0.135,
+        "sd": 0.0802,
+        "ci90": [
+          0.0182,
+          0.2823
+        ]
+      },
+      "mu_log_r": {
+        "mean": -10.5142,
+        "sd": 0.3472,
+        "ci90": [
+          -11.1129,
+          -9.9575
+        ]
+      },
+      "tau_log_r": {
+        "mean": 0.7311,
+        "sd": 0.3008,
+        "ci90": [
+          0.3688,
+          1.2463
+        ]
+      },
+      "sigma_c": {
+        "mean": 0.1613,
+        "sd": 0.0281,
+        "ci90": [
+          0.1187,
+          0.2108
+        ]
+      }
+    }
+  },
+  "gamma_poisson_posterior_summary": {
+    "zones": {
+      "MHT_W": {
+        "lambda_mean": 2.8646,
+        "lambda_sd": 0.2581,
+        "lambda_ci90": [
+          2.4547,
+          3.297
+        ],
+        "b_mean": 1.1046,
+        "b_sd": 0.0701,
+        "b_ci90": [
+          0.9948,
+          1.2271
+        ],
+        "corr_lambda_b": 0.3139
+      },
+      "MHT_C": {
+        "lambda_mean": 1.8715,
+        "lambda_sd": 0.2128,
+        "lambda_ci90": [
+          1.5501,
+          2.243
+        ],
+        "b_mean": 1.3416,
+        "b_sd": 0.1015,
+        "b_ci90": [
+          1.1761,
+          1.5166
+        ],
+        "corr_lambda_b": 0.2161
+      },
+      "MHT_E": {
+        "lambda_mean": 1.5358,
+        "lambda_sd": 0.1946,
+        "lambda_ci90": [
+          1.2325,
+          1.8765
+        ],
+        "b_mean": 1.3365,
+        "b_sd": 0.1064,
+        "b_ci90": [
+          1.1661,
+          1.5198
+        ],
+        "corr_lambda_b": 0.2894
+      },
+      "THS_CRUST": {
+        "lambda_mean": 4.2335,
+        "lambda_sd": 0.3097,
+        "lambda_ci90": [
+          3.7675,
+          4.7442
+        ],
+        "b_mean": 1.154,
+        "b_sd": 0.0575,
+        "b_ci90": [
+          1.0608,
+          1.2475
+        ],
+        "corr_lambda_b": 0.3787
+      },
+      "FORELAND_DEEP": {
+        "lambda_mean": 1.7061,
+        "lambda_sd": 0.2149,
+        "lambda_ci90": [
+          1.3621,
+          2.0582
+        ],
+        "b_mean": 1.2282,
+        "b_sd": 0.099,
+        "b_ci90": [
+          1.0746,
+          1.3996
+        ],
+        "corr_lambda_b": 0.2416
+      }
+    },
+    "hyperparameters": {}
+  },
+  "etas_posterior_full": {
+    "n_events_fitted": 801,
+    "window_years": "1994-2025",
+    "m0": 4.6,
+    "mu_yr_mean": 9.095,
+    "mu_yr_sd": 0.557,
+    "branching_ratio_mean": 0.683,
+    "branching_ratio_sd": 0.049,
+    "alpha_mean": 1.496,
+    "p_omori_mean": 1.134,
+    "c_days_mean": 0.0067,
+    "d0_km_mean": 9.43,
+    "q_spatial_mean": 2.119,
+    "effective_total_rate_yr_mean": 29.439,
+    "n_divergences": 0
+  },
+  "etas_posterior_train_pre2015": {
+    "n_events_fitted": 387,
+    "window_years": "1994-2014",
+    "m0": 4.6,
+    "mu_yr_mean": 9.205,
+    "mu_yr_sd": 0.707,
+    "branching_ratio_mean": 0.709,
+    "branching_ratio_sd": 0.086,
+    "alpha_mean": 1.684,
+    "p_omori_mean": 1.106,
+    "c_days_mean": 0.0232,
+    "d0_km_mean": 9.58,
+    "q_spatial_mean": 2.073,
+    "effective_total_rate_yr_mean": 35.495,
+    "n_divergences": 0
+  },
+  "bpt_mht_renewal_multipliers": {
+    "MHT_W_gap_since_1505": 2.2492,
+    "MHT_C_post_2015_partial": 0.0,
+    "MHT_E_since_1934": 0.021
+  },
+  "sbc_calibration": {
+    "n_replications": 12,
+    "ks_uniformity_tests": {
+      "mu_b": {
+        "ks_stat": 0.1583,
+        "ks_pvalue": 0.8791
+      },
+      "mu_log_r": {
+        "ks_stat": 0.295,
+        "ks_pvalue": 0.2022
+      },
+      "b_z_0": {
+        "ks_stat": 0.2483,
+        "ks_pvalue": 0.3859
+      },
+      "lambda_z_0": {
+        "ks_stat": 0.275,
+        "ks_pvalue": 0.2709
+      }
+    },
+    "sbc_passed": true,
+    "figure_saved": "D:\\projects\\bayesian_earthquake_sim\\figures\\diagnostics\\sbc_rank_ecdf.pdf"
+  },
+  "classical_kathmandu_pga475_g": 0.5199,
+  "classical_kathmandu_pga2475_g": 1.1072
+}

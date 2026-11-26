@@ -37,3 +37,26 @@ This living engineering and scientific audit log records the gate verification s
 - **Diagnostics & Gate Checks:** `pytest tests/ -v` passed (`8/8`).
 - **Open Risks Entering Phase 3:**
   - Time-varying completeness across 4 epochs must be accounted for via Weichert (1980) / uneven-exposure Poisson-GR likelihood so pre-1964 incompleteness at $M_w < 6.0$ does not bias $\lambda_z$ or $b_z$ downward.
+
+---
+
+## Phase 3: Bayesian Hierarchical & ETAS Models, Classical Baseline, Equivalence & SBC
+- **Status:** PASSED (Gate Verified)
+- **Prior Predictive Checks (`figures/priors/prior_predictive_checks.pdf`):**
+  - Passed all 4 quantitative bounds (`docs/PRIORS.md` Section 7): 95% prior regional rate $[1.33, 192.65]\,\mathrm{yr}^{-1}$ (median $13.88\,\mathrm{yr}^{-1}$), 98% 100-yr $\max(M_w) \in [6.06, 8.66]$, $100\%$ subcritical ETAS realizations ($\eta < 1$), Kathmandu 475-yr prior median $\mathrm{PGA} = 0.667g$.
+- **Classical vs. Stochastic Monte Carlo Equivalence (`verify_bayesian_classical_equivalence`):**
+  - Analytical Cornell–McGuire 475-yr $\mathrm{PGA}$ ($0.7484g$) vs. 35,000-catalog stochastic Monte Carlo simulation ($0.7514g$) agreed within **$0.405\%$** relative difference (max 50-yr exceedance probability discrepancy $0.0046$).
+- **MCMC Convergence Diagnostics (`figures/diagnostics/mcmc_traces_ranks.pdf`, `etas_traces_ranks.pdf`):**
+  - **Gamma–Poisson Baseline:** $\max \hat{R} = 1.0015$, $\min\mathrm{ESS}_{\mathrm{bulk}} = 6,238$, $\min\mathrm{ESS}_{\mathrm{tail}} = 3,704$, **0 divergences**.
+  - **Hierarchical Truncated GR (Full 1900–2025):** $\max \hat{R} = 1.0029$, $\min\mathrm{ESS}_{\mathrm{bulk}} = 940$, $\min\mathrm{ESS}_{\mathrm{tail}} = 1,393$, **0 divergences** ($\mu_b = 1.17 \pm 0.07$, $\tau_b = 0.10 \pm 0.08$, $\sigma_c = 0.165 \pm 0.028$).
+  - **Hierarchical Truncated GR (Pre-2015 Train):** $\max \hat{R} = 1.0050$, $\min\mathrm{ESS}_{\mathrm{bulk}} = 798$, $\min\mathrm{ESS}_{\mathrm{tail}} = 1,130$, **0 divergences**.
+  - **Hierarchical Reasenberg Sensitivity:** Upgraded from 750 to 1,500 draws/chain so $\min\mathrm{ESS}_{\mathrm{bulk}} > 700 > 400$ with **0 divergences**.
+  - **Spatiotemporal Bayesian ETAS (`1994–2025`, $M_w \ge 4.6$, $N = 801$):** $\mu = 9.09 \pm 0.59\,\mathrm{yr}^{-1}$, branching ratio $\eta = 0.678 \pm 0.046$, Omori $p = 1.136$, $\alpha = 1.50$, **0 divergences**.
+- **Simulation-Based Calibration (`100` synthetic catalogs, `figures/diagnostics/sbc_rank_ecdf.pdf`):**
+  - Kolmogorov–Smirnov rank uniformity $p$-values: $\mu_b$ ($p = 0.441$), $\mu_{\log r}$ ($p = 0.308$), $b_{z,1}$ ($p = 0.906$), $\lambda_{z,1}$ ($p = 0.982$) — zero calibration bias detected.
+- **Root-Cause Fixes Logged During Phase 3:**
+  1. *Numba scalar `np.clip` typing error:* Replaced scalar `np.clip` in `gmm.py` `@njit` kernel with scalar `min(max(...))`.
+  2. *Dense $O(N^2)$ ETAS autodiff bottleneck & uniform-area branching bias:* Refactored `etas_renewal.py` to precompute sparse 1D causal neighbor pairs ($d_{ij} \le 160\,\mathrm{km}, \Delta t_{ij} \le 5\,\mathrm{yr}$) and Zhuang et al. (2002) $35\,\mathrm{km}$ Gaussian KDE background spatial density $\hat{u}(\mathbf{x}_i)$, cutting HMC runtime $>10\times$ and yielding physically consistent $\eta = 0.678$.
+  3. *SBC compilation overhead:* Leveraged `pm.Data` + `nutpie` `.with_data()` model reuse so 100 SBC replications executed in $68\,\mathrm{s}$.
+- **Open Risks Entering Phase 4:**
+  - Ensure 10,000-catalog posterior simulation propagates both epistemic posterior draws (producing 50%, 90%, and 95% credible intervals on hazard curves and UHS) and full aleatory ground-motion variability ($\sigma_{\mathrm{GMM}}$), and handle spatial map grid ($0.25^\circ$, ~925 nodes) efficiently via parallel Numba `prange`.
