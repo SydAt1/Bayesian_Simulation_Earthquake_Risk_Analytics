@@ -93,3 +93,21 @@ This living engineering and scientific audit log records the gate verification s
   - **Sensitivities:** Declustering choice shifts Kathmandu 475-yr $\mathrm{PGA}$ by $+22.6\%$ (`Reasenberg`: $0.774g$ vs. `GK`: $0.631g$; naive undeclustered: $1.228g$), and fixing $M_c$ to Stepp (1972) underestimates Kathmandu 475-yr $\mathrm{PGA}$ by $-22.8\%$ ($0.488g$), whereas $3\times$ wider $b$-priors and $\pm 0.35$ shifts in $M_{\max}$ bounds alter 475-yr $\mathrm{PGA}$ by $< 2\%$.
 - **Open Risks Entering Phase 6:**
   - Verify every BibTeX DOI via live Crossref / `doi.org` API resolution (flagging any unverified DOI in `docs/CITATIONS_TO_VERIFY.md`), auto-generate all LaTeX tables and `paper/metrics.tex` directly from `results/prod/*.json`, and verify zero fatal LaTeX errors in `tectonic paper/main.tex`.
+
+---
+
+## Phase 6: Publication Vector Figures, Auto-Generated Tables/Macros, BSSA Manuscript & End-to-End Verification
+- **Status:** PASSED (Final Gate Verified)
+- **Programmatic Traceability & Manuscript (`paper/`):**
+  - Generated 36 LaTeX macros (`paper/metrics.tex`) and 5 booktabs tables (`paper/tables/table1_mc_zones.tex` through `table5_ablations_sensitivity.tex`) directly from `results/prod/*.json` and `data/raw/metadata.json` via `src/bayesian_psha/figures_tables.py` (zero hardcoded results in prose).
+  - Generated 8 dual-format vector publication figures (`PDF` + `SVG`, Okabe-Ito & Viridis/Cividis colorblind-safe palettes) in `figures/results/` plus 4 diagnostic/prior vector PDFs in `figures/priors/` and `figures/diagnostics/`.
+  - Compiled full 19-page *BSSA*-formatted IMRaD manuscript `paper/main.tex` to `paper/main.pdf` (`893,760` bytes) via standalone `Tectonic 0.17.0` with zero fatal LaTeX or BibTeX errors.
+- **Citation & DOI Audit (`docs/CITATIONS_TO_VERIFY.md`):**
+  - Audited all 49 BibTeX entries programmatically via `https://doi.org/api/handles/<DOI>` (`src/bayesian_psha/verify_citations.py`): **47/49 DOIs verified live (`responseCode == 1`)**; 2 classic pre-DOI papers (`Stepp1972` conference proceedings and `Aki1965` Bull. Earthq. Res. Inst.) flagged with `% VERIFY_DOI` in `paper/references.bib` and documented in `docs/CITATIONS_TO_VERIFY.md`.
+- **Root-Cause Fixes Logged During Phase 6:**
+  1. *Snakemake Windows `cmd.exe` executable path:* Updated `Snakefile` to invoke `f'"{sys.executable}"'` rather than forward-slash `.venv/Scripts/python.exe` so `snakemake --cores all` executes identically on Windows `cmd.exe` and POSIX shells.
+  2. *Visual PDF Inspection Fixes:* Wrapped wide booktabs tables in `\resizebox{\textwidth}{!}{...}`, shortened running header text to eliminate header overlap, and replaced three accidental Markdown `**...**` tokens on page 12 with `\textbf{...}`.
+- **Final End-to-End Reproducibility Gate:**
+  - `snakemake --cores all --config mode=smoke --forceall` executed `6/6` DAG rules from scratch (`0` errors).
+  - `pytest tests/ -v` passed **`16/16`** unit, synthetic recovery, equivalence, validation, and reproducibility tests.
+  - All Tracked Files < 50 MB verified; repository ready for Zenodo DOI minting (`CITATION.cff`, `LICENSE`, `README.md`).

@@ -4,10 +4,11 @@
 #   Fast smoke test:         snakemake --cores all --config mode=smoke
 
 import os
+import sys
 
 MODE = config.get("mode", os.environ.get("BES_MODE", "prod"))
 CFG_PATH = f"configs/{MODE}.yaml"
-PYTHON = ".venv/Scripts/python.exe" if os.name == "nt" and os.path.exists(".venv/Scripts/python.exe") else "python"
+PYTHON = f'"{sys.executable}"'
 
 rule all:
     input:

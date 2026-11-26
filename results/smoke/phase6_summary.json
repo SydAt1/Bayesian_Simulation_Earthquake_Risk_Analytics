@@ -1,0 +1,23 @@
+{
+  "mode": "smoke",
+  "metrics_source_mode": "prod",
+  "doi_verification": {
+    "note": "Using cached citation verification in smoke mode"
+  },
+  "figures_generated": [
+    "fig1_seismotectonic_catalog_mc.pdf",
+    "fig2_methods_dag.pdf",
+    "fig3_posterior_zones_etas.pdf",
+    "fig4_site_hazard_curves.pdf",
+    "fig5_uniform_hazard_spectra.pdf",
+    "fig6_spatial_hazard_uncertainty_maps.pdf",
+    "fig7_sobol_variance_decomposition.pdf",
+    "fig8_csep_ablations_sensitivity.pdf"
+  ],
+  "pdf_compilation": {
+    "compiler": "tectonic (.venv)",
+    "return_code": 0,
+    "pdf_path": "D:\\projects\\bayesian_earthquake_sim\\paper\\main.pdf",
+    "pdf_size_bytes": 893760
+  }
+}

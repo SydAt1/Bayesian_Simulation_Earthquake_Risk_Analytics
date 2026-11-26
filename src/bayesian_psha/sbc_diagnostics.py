@@ -337,7 +337,8 @@ def run_prior_predictive_checks(
     axes[2].legend(fontsize=8)
 
     fig.tight_layout()
-    out_pdf = fig_dir / "prior_predictive_checks.pdf"
+    fname = "prior_predictive_checks.pdf" if n_prior_draws >= 1000 else "prior_predictive_checks_smoke.pdf"
+    out_pdf = fig_dir / fname
     fig.savefig(out_pdf, bbox_inches="tight")
     plt.close(fig)
 
@@ -528,7 +529,8 @@ def run_sbc_calibration(
         ax.legend(loc="upper left", fontsize=8)
 
     fig.tight_layout()
-    out_pdf = fig_dir / "sbc_rank_ecdf.pdf"
+    fname_sbc = "sbc_rank_ecdf.pdf" if n_replications >= 50 else "sbc_rank_ecdf_smoke.pdf"
+    out_pdf = fig_dir / fname_sbc
     fig.savefig(out_pdf, bbox_inches="tight")
     plt.close(fig)
 
