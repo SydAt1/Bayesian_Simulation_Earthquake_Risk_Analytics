@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset workflow, please cite it as below."
+type: software
+title: "Bayesian Simulation for Earthquake Risk Under Uncertainty: Reproducible Himalayan PSHA Framework"
+authors:
+  - family-names: "Singh"
+    given-names: "Siddhartha"
+version: 1.0.0
+date-released: 2026-11-26
+license: MIT
+repository-code: "https://github.com/SydAt1/Bayesian_Simulation_Earthquake_Risk_Analytics"
+keywords:
+  - probabilistic seismic hazard analysis
+  - Bayesian hierarchical modeling
+  - earthquake catalog uncertainty
+  - Gutenberg-Richter
+  - ETAS
+  - Sobol sensitivity analysis
+  - CSEP forecast evaluation
+  - Himalayan seismotectonics
+  - Nepal
+abstract: >-
+  End-to-end reproducible codebase and manuscript workflow for joint Bayesian
+  Probabilistic Seismic Hazard Analysis (PSHA) across the Himalayan arc (Nepal),
+  propagating magnitude conversion uncertainty, time-varying completeness (Mc),
+  hierarchical Gutenberg-Richter occurrence rates, tectonic Mmax bounds,
+  spatiotemporal clustering (ETAS), ground-motion model epistemic ensembles,
+  and Sobol global variance decomposition, benchmarked against classical
+  Cornell-McGuire PSHA and prospective-style CSEP tests.

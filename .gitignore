@@ -1,0 +1,51 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Workflow caches
+.snakemake/
+.dvc/cache/
+
+# Large raw/intermediate data (>50MB) and large binary MCMC/MC caches
+# Note: data/raw/metadata.json, scripts, and processed GeoJSONs/summaries ARE tracked
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.json.gz
+data/raw/*.zip
+data/interim/*.parquet
+data/interim/*.npz
+data/interim/*.nc
+results/traces/*.nc
+results/simulations/*.npz
+results/simulations/*.parquet
+
+# Logs (keep directory via .gitkeep, exclude bulky runtime logs if transient)
+logs/*.tmp
+
+# LaTeX build artifacts (keep paper/main.tex, references.bib, tables/*.tex, metrics.tex, and paper/main.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/*.lof
+paper/*.lot
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

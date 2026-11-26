@@ -1,0 +1,73 @@
+# Global configuration: PRODUCTION (publication-grade run)
+mode: "prod"
+seed: 20261126
+
+region:
+  name: "Himalayan Arc - Nepal Focus"
+  bbox:
+    min_lat: 25.5
+    max_lat: 31.0
+    min_lon: 79.5
+    max_lon: 89.0
+  buffer_deg: 1.0
+  query_bbox:
+    min_lat: 24.5
+    max_lat: 32.0
+    min_lon: 78.5
+    max_lon: 90.0
+  map_grid_step_deg: 0.25  # 0.25 deg (~27 km) spatial grid across Nepal bbox (925 grid nodes)
+
+sites:
+  Kathmandu:
+    lat: 27.7172
+    lon: 85.3240
+    vs30: 300.0
+    z1p0: 0.45
+    z2p5: 2.20
+  Pokhara:
+    lat: 28.2096
+    lon: 83.9856
+    vs30: 420.0
+    z1p0: 0.20
+    z2p5: 1.20
+  Biratnagar:
+    lat: 26.4525
+    lon: 87.2718
+    vs30: 250.0
+    z1p0: 0.65
+    z2p5: 3.50
+  Dhangadhi:
+    lat: 28.6852
+    lon: 80.6216
+    vs30: 270.0
+    z1p0: 0.60
+    z2p5: 3.20
+
+catalog:
+  start_date: "1900-01-01"
+  end_date: "2025-12-31"
+  min_magnitude_raw: 3.8
+  train_end_year: 2014
+  test_start_year: 2015
+  test_end_year: 2025
+  mw_realizations: 100
+
+mcmc:
+  chains: 4
+  draws: 1500
+  tune: 1500
+  target_accept: 0.95
+  sbc_replications: 100       # Publication-grade SBC rank uniformity check
+
+simulation:
+  n_catalogs: 10000           # >= 10,000 joint posterior Monte Carlo realizations
+  horizon_years: 50.0
+  return_periods: [475.0, 2475.0]
+  iml_grid_g: [0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.075, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.75, 1.00, 1.25, 1.50, 2.00, 2.50, 3.00]
+  uhs_periods_s: [0.0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50, 0.75, 1.00, 1.50, 2.00, 3.00]
+  sobol_base_n: 2048          # Saltelli N*(2D+2) -> 2048*16 = 32,768 evaluations
+
+csep:
+  spatial_cell_deg: 0.5
+  mag_bins: [4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.5]
+  n_sim_forecasts: 2000

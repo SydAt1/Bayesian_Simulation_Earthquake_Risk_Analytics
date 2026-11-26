@@ -1,0 +1,73 @@
+# Global configuration: SMOKE TEST (fast end-to-end pipeline verification)
+mode: "smoke"
+seed: 20261126
+
+region:
+  name: "Himalayan Arc - Nepal Focus"
+  bbox:
+    min_lat: 25.5
+    max_lat: 31.0
+    min_lon: 79.5
+    max_lon: 89.0
+  buffer_deg: 1.0
+  query_bbox:
+    min_lat: 24.5
+    max_lat: 32.0
+    min_lon: 78.5
+    max_lon: 90.0
+  map_grid_step_deg: 1.0  # Coarse grid for fast smoke verification
+
+sites:
+  Kathmandu:
+    lat: 27.7172
+    lon: 85.3240
+    vs30: 300.0   # Basin soft/stiff soil transition (m/s)
+    z1p0: 0.45    # Basin depth to Vs=1.0 km/s (km)
+    z2p5: 2.20    # Basin depth to Vs=2.5 km/s (km)
+  Pokhara:
+    lat: 28.2096
+    lon: 83.9856
+    vs30: 420.0   # Gravelly valley-fill terrace (m/s)
+    z1p0: 0.20
+    z2p5: 1.20
+  Biratnagar:
+    lat: 26.4525
+    lon: 87.2718
+    vs30: 250.0   # Deep Indo-Gangetic alluvial foreland (m/s)
+    z1p0: 0.65
+    z2p5: 3.50
+  Dhangadhi:
+    lat: 28.6852
+    lon: 80.6216
+    vs30: 270.0   # Western Terai alluvial foreland (m/s)
+    z1p0: 0.60
+    z2p5: 3.20
+
+catalog:
+  start_date: "1900-01-01"
+  end_date: "2025-12-31"
+  min_magnitude_raw: 3.8
+  train_end_year: 2014        # Pre-Gorkha cutoff for prospective CSEP split
+  test_start_year: 2015       # 2015-2025 evaluation window (includes Gorkha sequence & post-2015 seismicity)
+  test_end_year: 2025
+  mw_realizations: 20         # Monte Carlo draws for Mw propagation in smoke
+
+mcmc:
+  chains: 2
+  draws: 300
+  tune: 300
+  target_accept: 0.92
+  sbc_replications: 12        # Fast SBC check in smoke mode
+
+simulation:
+  n_catalogs: 500             # Smoke catalog count (prod = 10000)
+  horizon_years: 50.0
+  return_periods: [475.0, 2475.0]
+  iml_grid_g: [0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.60, 0.80, 1.00, 1.50, 2.00, 3.00]
+  uhs_periods_s: [0.0, 0.1, 0.2, 0.5, 1.0, 2.0]  # 0.0 = PGA
+  sobol_base_n: 128
+
+csep:
+  spatial_cell_deg: 0.5
+  mag_bins: [4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.5]
+  n_sim_forecasts: 300
