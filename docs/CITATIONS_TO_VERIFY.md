@@ -1,7 +1,7 @@
 # Citations & DOI Verification Audit (`CITATIONS_TO_VERIFY.md`)
 
-- **Total BibTeX Entries Audited:** 54
-- **Programmatically Verified via `https://doi.org/api/handles/<DOI>` (`responseCode == 1`):** 52
+- **Total BibTeX Entries Audited:** 55
+- **Programmatically Verified via `https://doi.org/api/handles/<DOI>` (`responseCode == 1`):** 53
 - **Flagged with `% VERIFY_DOI` (No DOI assigned or unverified):** 2
 
 ## Entries Flagged (`% VERIFY_DOI`)
@@ -67,3 +67,4 @@
 | `Lave2005` | `https://doi.org/10.1126/science.1104804` |
 | `Zhao2006` | `https://doi.org/10.1785/0120050122` |
 | `Das2012` | `https://doi.org/10.1111/j.1365-246X.2012.05520.x` |
+| `Rhoades2011` | `https://doi.org/10.2478/s11600-011-0013-5` |

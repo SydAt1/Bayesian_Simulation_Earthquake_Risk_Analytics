@@ -1,6 +1,6 @@
 {
   "study_title": "Bayesian Simulation for Earthquake Risk Under Uncertainty",
-  "download_recorded_utc": "2026-11-26T18:09:04.773206+00:00",
+  "download_recorded_utc": "2026-11-29T15:09:29.019578+00:00",
   "query_bounding_box": {
     "min_lat": 24.5,
     "max_lat": 32.0,
@@ -52,7 +52,7 @@
     "nepal_dmg_nsc_audit": {
       "agency": "Department of Mines and Geology / National Seismological Center (DMG/NSC), Nepal",
       "url_probed": "https://seismonepal.gov.np",
-      "checked_utc": "2026-11-26T18:09:03.389056+00:00",
+      "checked_utc": "2026-11-29T15:09:27.511989+00:00",
       "public_fdsn_api_available": false,
       "http_status": 406,
       "accessible_without_credentials": false,

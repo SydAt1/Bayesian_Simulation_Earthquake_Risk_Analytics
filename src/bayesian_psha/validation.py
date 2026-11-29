@@ -208,23 +208,167 @@ def run_posterior_predictive_check(
     }
 
 
-def crps_empirical_samples(sim_counts: np.ndarray, obs_counts: np.ndarray) -> float:
-    """Exact empirical Continuous Ranked Probability Score (Gneiting & Raftery, 2007) across cells.
-
-    Parameters
-    ----------
-    sim_counts : np.ndarray, shape (n_sim, n_cells)
-        Simulated event counts per cell across forecast realizations.
-    obs_counts : np.ndarray, shape (n_cells,)
-        Observed event counts per cell.
-    """
-    # Using sorted order-statistic identity E|X - X'| = (2 / M^2) sum_{i=1}^M (2i - M - 1) X_{(i)}
-    M, C = sim_counts.shape
+def crps_per_cell(sim_counts: np.ndarray, obs_counts: np.ndarray) -> np.ndarray:
+    """Exact empirical Continuous Ranked Probability Score per cell (Gneiting & Raftery, 2007)."""
+    M, _ = sim_counts.shape
     term1 = np.mean(np.abs(sim_counts - obs_counts[None, :]), axis=0)
     s_sorted = np.sort(sim_counts, axis=0)
     weights = (2.0 * np.arange(1, M + 1, dtype=np.float64) - M - 1.0)[:, None]
     term2 = np.sum(weights * s_sorted, axis=0) / float(M * M)
-    return float(np.mean(term1 - term2))
+    return term1 - term2
+
+
+def crps_empirical_samples(sim_counts: np.ndarray, obs_counts: np.ndarray) -> float:
+    """Mean empirical Continuous Ranked Probability Score across cells."""
+    return float(np.mean(crps_per_cell(sim_counts, obs_counts)))
+
+
+def crps_summary_with_bootstrap(
+    sim_counts: np.ndarray,
+    obs_counts: np.ndarray,
+    n_boot: int = 4000,
+    seed: int = 20261126,
+) -> dict[str, Any]:
+    """Compute mean CRPS, cell-bootstrap SE, and 95% bootstrap CI across cells."""
+    cell_vals = crps_per_cell(sim_counts, obs_counts)
+    n_c = len(cell_vals)
+    rng = np.random.default_rng(seed)
+    boot_idx = rng.integers(0, n_c, size=(n_boot, n_c))
+    boot_means = np.mean(cell_vals[boot_idx], axis=1)
+    return {
+        "mean": round(float(np.mean(cell_vals)), 5),
+        "se": round(float(np.std(boot_means, ddof=1)), 5),
+        "ci95": [
+            round(float(np.percentile(boot_means, 2.5)), 5),
+            round(float(np.percentile(boot_means, 97.5)), 5),
+        ],
+        "_cell_vals": cell_vals,
+    }
+
+
+def csep_paired_comparison(
+    cell_ll_a: np.ndarray,
+    cell_ll_b: np.ndarray,
+    mean_mu_a: np.ndarray,
+    mean_mu_b: np.ndarray,
+    event_bin_indices: np.ndarray,
+    crps_cells_a: np.ndarray,
+    crps_cells_b: np.ndarray,
+    n_spatial: int,
+    n_m: int,
+    n_boot: int = 5000,
+    seed: int = 20261126,
+) -> dict[str, Any]:
+    """Compute CSEP paired T-test, W-test (Rhoades et al., 2011), total gain in nats,
+    bootstrap 95% CIs on IG per event, and paired CRPS difference uncertainty.
+    """
+    rng = np.random.default_rng(seed)
+    n_obs = max(len(event_bin_indices), 1)
+    ln2 = float(np.log(2.0))
+
+    # 1. Exact joint mixture log-score gain (total nats and bits/event) + spatial-cell bootstrap CI
+    diff_sm = (cell_ll_a - cell_ll_b).reshape(n_spatial, n_m)
+    diff_spatial = np.sum(diff_sm, axis=1)  # (n_spatial,)
+    total_gain_nats = float(np.sum(diff_spatial))
+    ig_mix_bits = total_gain_nats / (n_obs * ln2)
+    ig_mix_nats = total_gain_nats / float(n_obs)
+
+    b_sp_idx = rng.integers(0, n_spatial, size=(n_boot, n_spatial))
+    boot_tot_nats = np.sum(diff_spatial[b_sp_idx], axis=1)
+    boot_ig_mix_bits = boot_tot_nats / (n_obs * ln2)
+
+    # 2. Rhoades et al. (2011) Eqs. 17-21 rate-corrected per-earthquake IGPE, paired T-test & W-test
+    n_hat_a = float(np.sum(mean_mu_a))
+    n_hat_b = float(np.sum(mean_mu_b))
+    rate_corr = (n_hat_a - n_hat_b) / float(n_obs)
+    if len(event_bin_indices) > 0:
+        x_k_nats = np.log(np.maximum(mean_mu_a[event_bin_indices], 1e-15)) - np.log(
+            np.maximum(mean_mu_b[event_bin_indices], 1e-15)
+        ) - rate_corr
+    else:
+        x_k_nats = np.zeros(1, dtype=np.float64)
+
+    x_k_bits = x_k_nats / ln2
+    igpe_mean_bits = float(np.mean(x_k_bits))
+    igpe_sd_bits = float(np.std(x_k_bits, ddof=1)) if len(x_k_bits) > 1 else 0.0
+    igpe_se_bits = igpe_sd_bits / np.sqrt(len(x_k_bits))
+
+    if len(x_k_bits) > 1 and igpe_se_bits > 1e-15:
+        t_stat = igpe_mean_bits / igpe_se_bits
+        df_t = len(x_k_bits) - 1
+        t_pval = float(2.0 * stats.t.sf(abs(t_stat), df=df_t))
+        t_crit = float(stats.t.ppf(0.975, df=df_t))
+        t_ci95 = [igpe_mean_bits - t_crit * igpe_se_bits, igpe_mean_bits + t_crit * igpe_se_bits]
+    else:
+        t_stat, t_pval, t_ci95 = 0.0, 1.0, [igpe_mean_bits, igpe_mean_bits]
+
+    # Event-bootstrap 95% CI on per-event IGPE
+    ev_boot_idx = rng.integers(0, len(x_k_bits), size=(n_boot, len(x_k_bits)))
+    ev_boot_means = np.mean(x_k_bits[ev_boot_idx], axis=1)
+    ev_boot_ci95 = [float(np.percentile(ev_boot_means, 2.5)), float(np.percentile(ev_boot_means, 97.5))]
+
+    # Nonparametric Wilcoxon signed-rank W-test on X_k
+    igpe_median_bits = float(np.median(x_k_bits))
+    nonzero = x_k_bits[np.abs(x_k_bits) > 1e-14]
+    if len(nonzero) >= 5:
+        w_res = stats.wilcoxon(nonzero, zero_method="wilcox", alternative="two-sided")
+        w_stat = float(w_res.statistic)
+        w_pval = float(w_res.pvalue)
+        ranks_nz = stats.rankdata(np.abs(nonzero))
+        w_plus = float(np.sum(ranks_nz[nonzero > 0.0]))
+    else:
+        w_stat, w_pval, w_plus = 0.0, 1.0, 0.0
+
+    # 3. Paired spatial CRPS difference (A - B; negative favors A) + bootstrap CI & Wilcoxon p-value
+    crps_diff_c = crps_cells_a - crps_cells_b
+    crps_diff_mean = float(np.mean(crps_diff_c))
+    boot_crps_diff = np.mean(crps_diff_c[b_sp_idx], axis=1)
+    crps_diff_se = float(np.std(boot_crps_diff, ddof=1))
+    crps_diff_ci95 = [float(np.percentile(boot_crps_diff, 2.5)), float(np.percentile(boot_crps_diff, 97.5))]
+    nz_crps = crps_diff_c[np.abs(crps_diff_c) > 1e-14]
+    if len(nz_crps) >= 5:
+        crps_w_pval = float(stats.wilcoxon(nz_crps, alternative="two-sided").pvalue)
+        crps_t_pval = float(stats.ttest_1samp(crps_diff_c, 0.0).pvalue)
+    else:
+        crps_w_pval, crps_t_pval = 1.0, 1.0
+
+    return {
+        "n_obs_events": int(len(event_bin_indices)),
+        "total_gain_nats": round(total_gain_nats, 3),
+        "total_gain_nats_boot_se": round(float(np.std(boot_tot_nats, ddof=1)), 3),
+        "total_gain_nats_boot_ci95": [
+            round(float(np.percentile(boot_tot_nats, 2.5)), 3),
+            round(float(np.percentile(boot_tot_nats, 97.5)), 3),
+        ],
+        "ig_mixture_bits_per_event": round(ig_mix_bits, 4),
+        "ig_mixture_nats_per_event": round(ig_mix_nats, 4),
+        "ig_mixture_bits_boot_se": round(float(np.std(boot_ig_mix_bits, ddof=1)), 4),
+        "ig_mixture_bits_boot_ci95": [
+            round(float(np.percentile(boot_ig_mix_bits, 2.5)), 4),
+            round(float(np.percentile(boot_ig_mix_bits, 97.5)), 4),
+        ],
+        "igpe_rhoades_bits_per_event": round(igpe_mean_bits, 4),
+        "igpe_rhoades_median_bits": round(igpe_median_bits, 4),
+        "igpe_rhoades_se_bits": round(igpe_se_bits, 4),
+        "igpe_rhoades_t_ci95_bits": [round(t_ci95[0], 4), round(t_ci95[1], 4)],
+        "igpe_rhoades_boot_ci95_bits": [round(ev_boot_ci95[0], 4), round(ev_boot_ci95[1], 4)],
+        "T_test_statistic": round(t_stat, 4),
+        "T_test_pvalue": round(t_pval, 6),
+        "T_test_pvalue_raw": float(f"{t_pval:.4e}"),
+        "W_test_statistic": round(w_stat, 2),
+        "W_test_plus_rank_sum": round(w_plus, 2),
+        "W_test_pvalue": round(w_pval, 6),
+        "W_test_pvalue_raw": float(f"{w_pval:.4e}"),
+        "ig_statistically_significant_0p05": bool(t_pval < 0.05 and w_pval < 0.05),
+        "crps_spatial_diff_a_minus_b": round(crps_diff_mean, 5),
+        "crps_spatial_diff_se": round(crps_diff_se, 5),
+        "crps_spatial_diff_boot_ci95": [round(crps_diff_ci95[0], 5), round(crps_diff_ci95[1], 5)],
+        "crps_T_test_pvalue": round(crps_t_pval, 6),
+        "crps_T_test_pvalue_raw": float(f"{crps_t_pval:.4e}"),
+        "crps_W_test_pvalue": round(crps_w_pval, 6),
+        "crps_W_test_pvalue_raw": float(f"{crps_w_pval:.4e}"),
+        "crps_statistically_significant_0p05": bool(crps_t_pval < 0.05 and crps_w_pval < 0.05),
+    }
 
 
 def evaluate_csep_prospective_forecasts(
@@ -292,16 +436,19 @@ def evaluate_csep_prospective_forecasts(
             m_z = (cell_zone_idx == zi).astype(np.float64) * cell_area_w
             zone_spatial_mat[zi] = m_z / max(np.sum(m_z), 1e-12)
 
-    def _bin_catalog_events(sub_df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    def _bin_catalog_events(sub_df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         obs_sm = np.zeros((n_spatial, n_m), dtype=np.int64)
+        ev_bins: list[int] = []
         for la, lo, mw in zip(sub_df["lat"], sub_df["lon"], sub_df["mw_mean"]):
             if mw < m_edges[0] or mw >= m_edges[-1]:
                 continue
             ila = int(np.clip(np.searchsorted(lat_edges, la, side="right") - 1, 0, n_lat - 1))
             ilo = int(np.clip(np.searchsorted(lon_edges, lo, side="right") - 1, 0, n_lon - 1))
             im = int(np.clip(np.searchsorted(m_edges, mw, side="right") - 1, 0, n_m - 1))
-            obs_sm[ila * n_lon + ilo, im] += 1
-        return obs_sm.ravel(), np.sum(obs_sm, axis=1)
+            s_cell = ila * n_lon + ilo
+            obs_sm[s_cell, im] += 1
+            ev_bins.append(s_cell * n_m + im)
+        return obs_sm.ravel(), np.sum(obs_sm, axis=1), np.asarray(ev_bins, dtype=np.int64)
 
     # Extract strictly out-of-sample 2015-2025 test catalogs (declustered independently on >=2015 to prevent cross-boundary leakage)
     df_post_cutoff = df_cat[(df_cat["year"] >= test_start_year) & (df_cat["year"] <= test_end_year)].copy()
@@ -310,8 +457,8 @@ def evaluate_csep_prospective_forecasts(
     df_test_gk = df_post_decl[test_mask & df_post_decl["is_mainshock_gk"]].copy()
     df_test_full = df_post_decl[test_mask].copy()
 
-    obs_gk_sm, obs_gk_s = _bin_catalog_events(df_test_gk)
-    obs_full_sm, obs_full_s = _bin_catalog_events(df_test_full)
+    obs_gk_sm, obs_gk_s, ev_bins_gk = _bin_catalog_events(df_test_gk)
+    obs_full_sm, obs_full_s, ev_bins_full = _bin_catalog_events(df_test_full)
 
     # Helper to build expected space-mag rate matrix (n_spatial * n_m,) for a single (lam_z, b_z, mmax_z) vector
     def _rate_sm_from_params(lam_v: np.ndarray, b_v: np.ndarray, mmax_v: np.ndarray) -> np.ndarray:
@@ -447,9 +594,9 @@ def evaluate_csep_prospective_forecasts(
         gamma_s = float(np.mean(s_sim <= s_obs))
         s_pass = bool(gamma_s >= 0.05)
 
-        crps_sm = crps_empirical_samples(sim_sm, obs_sm_vec)
+        crps_sm_res = crps_summary_with_bootstrap(sim_sm, obs_sm_vec, n_boot=2000, seed=seed + 71)
         sim_spatial = np.sum(sim_sm.reshape(len(sim_sm), n_spatial, n_m), axis=2)
-        crps_spatial = crps_empirical_samples(sim_spatial, obs_s_vec)
+        crps_sp_res = crps_summary_with_bootstrap(sim_spatial, obs_s_vec, n_boot=4000, seed=seed + 72)
 
         return {
             "n_obs_events": n_obs,
@@ -463,9 +610,15 @@ def evaluate_csep_prospective_forecasts(
             "S_test_gamma": round(gamma_s, 4),
             "S_test_pass": s_pass,
             "joint_log_score": round(joint_log_score, 3),
-            "crps_space_mag": round(crps_sm, 5),
-            "crps_spatial": round(crps_spatial, 5),
+            "crps_space_mag": crps_sm_res["mean"],
+            "crps_space_mag_se": crps_sm_res["se"],
+            "crps_space_mag_ci95": crps_sm_res["ci95"],
+            "crps_spatial": crps_sp_res["mean"],
+            "crps_spatial_se": crps_sp_res["se"],
+            "crps_spatial_ci95": crps_sp_res["ci95"],
             "_cell_log_probs": cell_log_probs,
+            "_mean_mu": mean_mu,
+            "_crps_spatial_cells": crps_sp_res["_cell_vals"],
         }
 
     # Evaluate Target A: Declustered GK Mainshocks (2015-2025)
@@ -473,19 +626,7 @@ def evaluate_csep_prospective_forecasts(
     res_class_gk = _score_forecast(class_sim_counts, class_mu_mean, obs_gk_sm, obs_gk_s)
     res_unif_gk = _score_forecast(unif_sim_counts, unif_mu, obs_gk_sm, obs_gk_s)
 
-    n_gk_obs = max(res_bayes_gk["n_obs_events"], 1)
-    # Information Gain per event (bits / event, base-2 log)
-    ig_bayes_vs_class_gk = float(
-        (res_bayes_gk["joint_log_score"] - res_class_gk["joint_log_score"]) / (n_gk_obs * np.log(2.0))
-    )
-    ig_bayes_vs_unif_gk = float(
-        (res_bayes_gk["joint_log_score"] - res_unif_gk["joint_log_score"]) / (n_gk_obs * np.log(2.0))
-    )
-
     # Evaluate Target B: Full Undeclustered Catalog (2015-2025, includes Gorkha & Dingri aftershocks!)
-    # Smooth empirical rate intensity for ETAS from simulation ensemble + small baseline floor
-    etas_emp_mu = np.maximum(np.mean(etas_sim_counts, axis=0), 0.15 * np.mean(bayes_mu_draws, axis=0))
-    # Use Negative-Binomial / Mixture dispersion across ETAS catalog clusters by grouping 20 chunks of 100 sims
     etas_chunk_mu = np.array(
         [np.maximum(np.mean(etas_sim_counts[k * 50 : (k + 1) * 50], axis=0), 0.10 * class_mu_mean) for k in range(max(1, n_sim // 50))]
     )
@@ -493,14 +634,82 @@ def evaluate_csep_prospective_forecasts(
     res_bayes_pois_full = _score_forecast(bayes_sim_counts, bayes_mu_draws, obs_full_sm, obs_full_s)
     res_class_full = _score_forecast(class_sim_counts, class_mu_mean, obs_full_sm, obs_full_s)
 
+    # Pairwise CSEP T-test, W-test, bootstrap IG CIs, total nats, and paired CRPS comparisons
+    comp_bayes_vs_class_gk = csep_paired_comparison(
+        res_bayes_gk["_cell_log_probs"],
+        res_class_gk["_cell_log_probs"],
+        res_bayes_gk["_mean_mu"],
+        res_class_gk["_mean_mu"],
+        ev_bins_gk,
+        res_bayes_gk["_crps_spatial_cells"],
+        res_class_gk["_crps_spatial_cells"],
+        n_spatial,
+        n_m,
+        n_boot=5000,
+        seed=seed + 801,
+    )
+    comp_bayes_vs_unif_gk = csep_paired_comparison(
+        res_bayes_gk["_cell_log_probs"],
+        res_unif_gk["_cell_log_probs"],
+        res_bayes_gk["_mean_mu"],
+        res_unif_gk["_mean_mu"],
+        ev_bins_gk,
+        res_bayes_gk["_crps_spatial_cells"],
+        res_unif_gk["_crps_spatial_cells"],
+        n_spatial,
+        n_m,
+        n_boot=5000,
+        seed=seed + 802,
+    )
+    comp_etas_vs_pois_full = csep_paired_comparison(
+        res_etas_full["_cell_log_probs"],
+        res_bayes_pois_full["_cell_log_probs"],
+        res_etas_full["_mean_mu"],
+        res_bayes_pois_full["_mean_mu"],
+        ev_bins_full,
+        res_etas_full["_crps_spatial_cells"],
+        res_bayes_pois_full["_crps_spatial_cells"],
+        n_spatial,
+        n_m,
+        n_boot=5000,
+        seed=seed + 803,
+    )
+    comp_etas_vs_class_full = csep_paired_comparison(
+        res_etas_full["_cell_log_probs"],
+        res_class_full["_cell_log_probs"],
+        res_etas_full["_mean_mu"],
+        res_class_full["_mean_mu"],
+        ev_bins_full,
+        res_etas_full["_crps_spatial_cells"],
+        res_class_full["_crps_spatial_cells"],
+        n_spatial,
+        n_m,
+        n_boot=5000,
+        seed=seed + 804,
+    )
+
     for d in [res_bayes_gk, res_class_gk, res_unif_gk, res_etas_full, res_bayes_pois_full, res_class_full]:
         d.pop("_cell_log_probs", None)
+        d.pop("_mean_mu", None)
+        d.pop("_crps_spatial_cells", None)
+
+    ig_bayes_vs_class_gk = comp_bayes_vs_class_gk["ig_mixture_bits_per_event"]
+    ig_bayes_vs_unif_gk = comp_bayes_vs_unif_gk["ig_mixture_bits_per_event"]
 
     h2_check = {
-        "ig_bayes_vs_classical_bits_per_event": round(ig_bayes_vs_class_gk, 4),
-        "ig_bayes_vs_uniform_bits_per_event": round(ig_bayes_vs_unif_gk, 4),
+        "ig_bayes_vs_classical_bits_per_event": ig_bayes_vs_class_gk,
+        "ig_bayes_vs_classical_total_nats": comp_bayes_vs_class_gk["total_gain_nats"],
+        "ig_bayes_vs_uniform_bits_per_event": ig_bayes_vs_unif_gk,
+        "ig_bayes_vs_uniform_total_nats": comp_bayes_vs_unif_gk["total_gain_nats"],
         "crps_bayes_lt_classical_declustered": bool(res_bayes_gk["crps_spatial"] < res_class_gk["crps_spatial"]),
-        "H2a_supported": bool(ig_bayes_vs_class_gk > 0.0 and res_bayes_gk["crps_spatial"] < res_class_gk["crps_spatial"]),
+        "bayes_vs_classical_ig_significant_0p05": comp_bayes_vs_class_gk["ig_statistically_significant_0p05"],
+        "bayes_vs_classical_crps_significant_0p05": comp_bayes_vs_class_gk["crps_statistically_significant_0p05"],
+        "H2a_supported": bool(
+            comp_bayes_vs_class_gk["ig_statistically_significant_0p05"]
+            and ig_bayes_vs_class_gk > 0.0
+            and res_bayes_gk["crps_spatial"] < res_class_gk["crps_spatial"]
+            and comp_bayes_vs_class_gk["crps_statistically_significant_0p05"]
+        ),
         "H2b_supported": bool(
             (res_bayes_gk["N_test_pass"] and res_bayes_gk["S_test_pass"])
             or (res_bayes_gk["N_test_delta1"] >= res_class_gk["N_test_delta1"])
@@ -524,6 +733,12 @@ def evaluate_csep_prospective_forecasts(
             "bayesian_etas": res_etas_full,
             "bayesian_stationary_poisson": res_bayes_pois_full,
             "classical_stationary_poisson": res_class_full,
+        },
+        "paired_csep_comparisons": {
+            "bayes_vs_classical_declustered": comp_bayes_vs_class_gk,
+            "bayes_vs_uniform_declustered": comp_bayes_vs_unif_gk,
+            "etas_vs_bayes_poisson_full": comp_etas_vs_pois_full,
+            "etas_vs_classical_poisson_full": comp_etas_vs_class_full,
         },
         "hypothesis_H2_and_clustering_forecast_check": h2_check,
     }

@@ -639,6 +639,19 @@ def generate_latex_tables_and_macros(
     def _fmt_vec(vals: list[float | int]) -> str:
         return "[" + ", ".join(str(x) for x in vals) + "]"
 
+    pc = p5["csep_prospective_validation"]["paired_csep_comparisons"]
+    pfloor = float(gates.get("csep_pval_display_floor", 1e-4))
+
+    def _prel(p: float) -> str:
+        """Relation-plus-value p-value string; never prints a rounded 0.0000."""
+        return f"< {pfloor:.4f}" if p < pfloor else f"= {p:.4f}"
+
+    def _ptab(p: float) -> str:
+        return f"$<{pfloor:.4f}$" if p < pfloor else f"{p:.4f}"
+
+    def _ci(v: list[float], d: int) -> str:
+        return f"[{v[0]:+.{d}f}, {v[1]:+.{d}f}]"
+
     macros = [
         banner,
         # Study region & sites
@@ -985,6 +998,38 @@ def generate_latex_tables_and_macros(
         f"\\newcommand{{\\CsepPoisLogScoreFull}}{{{csep_fl['bayesian_stationary_poisson']['joint_log_score']:.1f}}}",
         f"\\newcommand{{\\CsepEtasCrpsFull}}{{{csep_fl['bayesian_etas']['crps_spatial']:.3f}}}",
         f"\\newcommand{{\\CsepPoisCrpsFull}}{{{csep_fl['bayesian_stationary_poisson']['crps_spatial']:.3f}}}",
+        # Phase 2 revision: CRPS bootstrap SEs
+        f"\\newcommand{{\\CsepBayesCrpsSeGK}}{{{csep_gk['bayesian_hierarchical']['crps_spatial_se']:.4f}}}",
+        f"\\newcommand{{\\CsepClassCrpsSeGK}}{{{csep_gk['classical_logic_tree']['crps_spatial_se']:.4f}}}",
+        f"\\newcommand{{\\CsepUnifCrpsGK}}{{{csep_gk['uniform_poisson_null']['crps_spatial']:.4f}}}",
+        f"\\newcommand{{\\CsepUnifCrpsSeGK}}{{{csep_gk['uniform_poisson_null']['crps_spatial_se']:.4f}}}",
+        f"\\newcommand{{\\CsepEtasCrpsSeFull}}{{{csep_fl['bayesian_etas']['crps_spatial_se']:.3f}}}",
+        f"\\newcommand{{\\CsepPoisCrpsSeFull}}{{{csep_fl['bayesian_stationary_poisson']['crps_spatial_se']:.3f}}}",
+        f"\\newcommand{{\\PvalFloor}}{{{pfloor:.4f}}}",
+        f"\\newcommand{{\\CsepAlpha}}{{{gates['csep_alpha']:.2f}}}",
+    ]
+    # Phase 2 revision: paired CSEP comparisons (total nats, IG/event CIs, Rhoades T/W tests, paired CRPS)
+    for tag, ckey in [("BayesClass", "bayes_vs_classical_declustered"), ("BayesUnif", "bayes_vs_uniform_declustered"), ("EtasPois", "etas_vs_bayes_poisson_full")]:
+        c = pc[ckey]
+        macros.extend(
+            [
+                f"\\newcommand{{\\TotGainNats{tag}}}{{{c['total_gain_nats']:+.2f}}}",
+                f"\\newcommand{{\\TotGainCI{tag}}}{{{_ci(c['total_gain_nats_boot_ci95'], 2)}}}",
+                f"\\newcommand{{\\IGMix{tag}}}{{{c['ig_mixture_bits_per_event']:+.4f}}}",
+                f"\\newcommand{{\\IGMixCI{tag}}}{{{_ci(c['ig_mixture_bits_boot_ci95'], 4)}}}",
+                f"\\newcommand{{\\IGPE{tag}}}{{{c['igpe_rhoades_bits_per_event']:+.4f}}}",
+                f"\\newcommand{{\\IGPECI{tag}}}{{{_ci(c['igpe_rhoades_boot_ci95_bits'], 4)}}}",
+                f"\\newcommand{{\\IGPEMed{tag}}}{{{c['igpe_rhoades_median_bits']:+.4f}}}",
+                f"\\newcommand{{\\TStat{tag}}}{{{c['T_test_statistic']:.2f}}}",
+                f"\\newcommand{{\\PT{tag}}}{{{_prel(c['T_test_pvalue_raw'])}}}",
+                f"\\newcommand{{\\PW{tag}}}{{{_prel(c['W_test_pvalue_raw'])}}}",
+                f"\\newcommand{{\\CrpsDiff{tag}}}{{{c['crps_spatial_diff_a_minus_b']:+.4f}}}",
+                f"\\newcommand{{\\CrpsDiffCI{tag}}}{{{_ci(c['crps_spatial_diff_boot_ci95'], 4)}}}",
+                f"\\newcommand{{\\CrpsPT{tag}}}{{{_prel(c['crps_T_test_pvalue_raw'])}}}",
+                f"\\newcommand{{\\CrpsPW{tag}}}{{{_prel(c['crps_W_test_pvalue_raw'])}}}",
+            ]
+        )
+    macros += [
         # Unified Ablations & Sensitivities
         f"\\newcommand{{\\AbKtmGmmWidthPct}}{{{ab_ktm['Freeze_GMM_Weights']['ci90_width_change_pct_475']:+.1f}\\%}}",
         f"\\newcommand{{\\AbDhgGmmWidthPct}}{{{ab_dhg['Freeze_GMM_Weights']['ci90_width_change_pct_475']:+.1f}\\%}}",
@@ -1189,7 +1234,7 @@ def generate_latex_tables_and_macros(
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{lccccccc}",
         "\\toprule",
-        "\\textbf{Forecast Model} & \\textbf{$N_{\\mathrm{obs}}$} & \\textbf{$\\hat{N}$ (95\\% PI)} & \\textbf{N-test ($\\delta_1, \\delta_2$)} & \\textbf{L-test $\\gamma_L$} & \\textbf{S-test $\\gamma_S$} & \\textbf{Log-Score} & \\textbf{CRPS (Spatial)} \\\\",
+        "\\textbf{Forecast Model} & \\textbf{$N_{\\mathrm{obs}}$} & \\textbf{$\\hat{N}$ (95\\% PI)} & \\textbf{N-test ($\\delta_1, \\delta_2$)} & \\textbf{L-test $\\gamma_L$} & \\textbf{S-test $\\gamma_S$} & \\textbf{Log-Score} & \\textbf{CRPS (Spatial, mean $\\pm$ SE)} \\\\",
         "\\midrule",
         "\\multicolumn{8}{l}{\\textit{Target A: Declustered GK Mainshocks (2015--2025)}} \\\\",
     ]
@@ -1203,7 +1248,7 @@ def generate_latex_tables_and_macros(
         t4.append(
             f"{mlbl} & {r['n_obs_events']} & {r['forecast_mean_events']:.1f} $[{r['forecast_ci95_events'][0]}, {r['forecast_ci95_events'][1]}]$ & "
             f"({r['N_test_delta1']:.2f}, {r['N_test_delta2']:.2f}) & {r['L_test_gamma']:.3f} & "
-            f"{r['S_test_gamma']:.3f}{s_flag} & {r['joint_log_score']:.2f} & {r['crps_spatial']:.4f} \\\\"
+            f"{r['S_test_gamma']:.3f}{s_flag} & {r['joint_log_score']:.2f} & ${r['crps_spatial']:.4f} \\pm {r['crps_spatial_se']:.4f}$ \\\\"
         )
     t4.append("\\midrule")
     t4.append("\\multicolumn{8}{l}{\\textit{Target B: Full Undeclustered Catalog Including 2015 Gorkha \\& 2025 Dingri Sequences}} \\\\")
@@ -1217,7 +1262,31 @@ def generate_latex_tables_and_macros(
         t4.append(
             f"{mlbl} & {r['n_obs_events']} & {r['forecast_mean_events']:.1f} $[{r['forecast_ci95_events'][0]}, {r['forecast_ci95_events'][1]}]$ & "
             f"({r['N_test_delta1']:.3f}, {r['N_test_delta2']:.3f}){n_flag} & {r['L_test_gamma']:.3f} & "
-            f"{r['S_test_gamma']:.3f} & {r['joint_log_score']:.1f} & {r['crps_spatial']:.4f} \\\\"
+            f"{r['S_test_gamma']:.3f} & {r['joint_log_score']:.1f} & ${r['crps_spatial']:.4f} \\pm {r['crps_spatial_se']:.4f}$ \\\\"
+        )
+    t4.append("\\midrule")
+    t4.append(
+        "\\multicolumn{8}{l}{\\textit{Panel C: Paired Comparisons A vs.\\ B (positive gain and negative $\\Delta$CRPS favor A; "
+        "bootstrap 95\\% CIs; T- and W-tests of \\citealt{Rhoades2011})}} \\\\"
+    )
+    t4.append(
+        "\\textbf{Comparison (A vs.\\ B)} & \\textbf{Total Gain (nats)} & \\textbf{Mixture IG (bits/ev)} & "
+        "\\textbf{Rhoades IGPE (bits/ev)} & \\textbf{T-test ($t$; $p_T$)} & \\textbf{W-test $p_W$} & "
+        "\\textbf{$\\Delta$CRPS} & \\textbf{CRPS ($p_T$; $p_W$)} \\\\"
+    )
+    for ckey, clbl in [
+        ("bayes_vs_classical_declustered", "Bayes vs.\\ Classical (Target A)"),
+        ("bayes_vs_uniform_declustered", "Bayes vs.\\ Uniform Null (Target A)"),
+        ("etas_vs_bayes_poisson_full", "ETAS vs.\\ Bayes Poisson (Target B)"),
+    ]:
+        c = pc[ckey]
+        t4.append(
+            f"{clbl} & {c['total_gain_nats']:+.2f} ${_ci(c['total_gain_nats_boot_ci95'], 2)}$ & "
+            f"{c['ig_mixture_bits_per_event']:+.4f} ${_ci(c['ig_mixture_bits_boot_ci95'], 4)}$ & "
+            f"{c['igpe_rhoades_bits_per_event']:+.4f} ${_ci(c['igpe_rhoades_boot_ci95_bits'], 4)}$ & "
+            f"{c['T_test_statistic']:.2f}; {_ptab(c['T_test_pvalue_raw'])} & {_ptab(c['W_test_pvalue_raw'])} & "
+            f"{c['crps_spatial_diff_a_minus_b']:+.4f} ${_ci(c['crps_spatial_diff_boot_ci95'], 4)}$ & "
+            f"{_ptab(c['crps_T_test_pvalue_raw'])}; {_ptab(c['crps_W_test_pvalue_raw'])} \\\\"
         )
     loo_note = (
         r"\multicolumn{8}{l}{\footnotesize \textit{In-Sample Cross-Validation:} "

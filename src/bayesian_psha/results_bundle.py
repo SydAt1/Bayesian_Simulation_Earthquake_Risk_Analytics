@@ -143,6 +143,7 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
                     "ess_min_gate": 400,
                     "pareto_k_gate": 0.5,
                     "csep_alpha": 0.05,
+                    "csep_pval_display_floor": 0.0001,
                     "h1a_threshold": 0.70,
                     "h3a_shift_threshold": 0.10,
                     "geom_shift_deg": 0.30,
@@ -269,8 +270,7 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
             },
             "n_csep_mag_bins": len(cfg["csep"]["mag_bins"]) - 1,
             "etas_minus_poisson_full_logscore_nats": round(
-                csep_fl["bayesian_etas"]["joint_log_score"]
-                - csep_fl["bayesian_stationary_poisson"]["joint_log_score"],
+                p5["csep_prospective_validation"]["paired_csep_comparisons"]["etas_vs_bayes_poisson_full"]["total_gain_nats"],
                 2,
             ),
             "csep_crps_rel_diff_pct": round(crps_rel_pct, 2),

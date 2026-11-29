@@ -139,3 +139,18 @@ This living engineering and scientific audit log records the gate verification s
   - Created `data/processed/zones/himalayan_zones_frozen2014.geojson` (`MHT` $M_{\max}$ prior $\mathcal{N}(8.45, 0.22^2)$ on $[8.00, 8.85]$, uniform $10^\circ$ dip, pre-2015 GPS locking belt) and added subduction model `Z06` (`Zhao et al., 2006`) to `gmm.py` for the strictly pre-2015 4-GMM set `(ASK14, BSSA14, CB14, Z06)`.
   - Eliminated cross-boundary declustering and $M_c(t)$ leaks: `pipeline.py`, `phase3_runner.py`, and `validation.py` now seed $M_w$ draws, decluster (`622` GK, `894` Reasenberg mainshocks), estimate 4-epoch completeness (`E4 = 2010-2014`, $M_{c,90} = 4.50 \pm 0.08$), and fit Weichert/Hierarchical/ETAS models strictly on `<= 2014-12-31`, while declustering the `2015-2025` test window (`N_obs = 133` GK mainshocks vs `131` previously) independently.
   - Split `table1_mc_zones.tex` into `Frozen-2014` (`1900-2014`, Panels A & B) vs `Non-Frozen Full` (`1900-2025`, Panel C), and added `table_freeze_protocol.tex` explicitly auditing frozen vs non-frozen components (including retrospective ISC-GEM/ComCat agency revisions flagged `Not Frozen`).
+
+
+---
+
+## Revision Phase 2: Information Gain, CSEP T/W-Tests, and CRPS Uncertainty
+- **Status:** PASSED (Gate Verified - Awaiting Co-Author Go-Ahead for Phase 3)
+- **Literature Verification:** `Rhoades et al. (2011)`, *Acta Geophysica* 59(4), 728-747, DOI `10.2478/s11600-011-0013-5` (live `doi.org` check passed); used for rate-corrected IGPE and paired T-/W-tests.
+- **Code:** `validation.py` adds `crps_per_cell`, `crps_summary_with_bootstrap`, `csep_paired_comparison` (total gain in nats + spatial-cell bootstrap CI; mixture IG bits/event + CI; Rhoades IGPE mean/median + t and event-bootstrap CIs; T-test; Wilcoxon W-test with W+ rank sum; paired CRPS difference + bootstrap CI + T/W p-values). Raw p-values stored in `*_pvalue_raw` (no rounding to 0.0); macros/tables print `< 0.0001` below the floor stored in `results.json` (`csep_pval_display_floor`).
+- **Results (frozen-2014 forecasts, 2015-2025 test):**
+  - Bayes vs Classical (declustered, N=133): +1.05 nats [-3.93, +5.88]; +0.0114 bits/ev [-0.0426, +0.0638]; IGPE +0.0048 (median +0.0694); p_T = 0.827, p_W = 0.020; dCRPS +0.0018 [-0.0097, +0.0134], p_T = 0.761, p_W = 0.124. **Tie. H2a not supported.** T and W disagree (median skew offset by a few large losses), so treated as inconclusive following Rhoades et al. (2011).
+  - Bayes vs Uniform null: +34.53 nats [+20.48, +49.51]; +0.3746 bits/ev; p_T, p_W < 1e-4; dCRPS -0.0666, p_T, p_W < 1e-4. **Significant.**
+  - ETAS vs Bayes Poisson (full, N=538): +295.95 nats [+80.34, +579.03]; +0.794 bits/ev; p_T, p_W < 1e-4; dCRPS -0.064 [-0.148, +0.015], p_T = 0.120 (n.s.), p_W = 0.009.
+- **Manuscript:** Abstract, Key Points, Methods (testing protocol + decision rule), Results 5.4, Discussion, Conclusions rewritten. Removed "positive information gain" / "outperforms" claims for Bayes vs Classical; ETAS CRPS claim qualified; "strongly outperforms" (LOO) softened to "is preferred". Table 4 now shows CRPS mean +/- SE and a Panel C of paired comparisons.
+- **Checks:** `audit_numbers --strict-zero-literals`: 411 macros, 0 unmatched, 0 table mismatches, 0 literals, 0 em-dashes. `pytest`: 17/17.
+- **Open:** ETAS gain dominated by Gorkha/Dingri cells (Phase 7); ELPD decomposition (Phase 3).

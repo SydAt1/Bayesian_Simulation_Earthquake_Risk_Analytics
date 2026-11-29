@@ -362,6 +362,7 @@
         "ess_min_gate": 400,
         "pareto_k_gate": 0.5,
         "csep_alpha": 0.05,
+        "csep_pval_display_floor": 0.0001,
         "h1a_threshold": 0.7,
         "h3a_shift_threshold": 0.1,
         "geom_shift_deg": 0.3,
@@ -5636,7 +5637,17 @@
           "S_test_pass": true,
           "joint_log_score": -301.724,
           "crps_space_mag": 0.06974,
-          "crps_spatial": 0.45101
+          "crps_space_mag_se": 0.00757,
+          "crps_space_mag_ci95": [
+            0.05572,
+            0.08451
+          ],
+          "crps_spatial": 0.45101,
+          "crps_spatial_se": 0.04903,
+          "crps_spatial_ci95": [
+            0.36035,
+            0.55095
+          ]
         },
         "classical_logic_tree": {
           "n_obs_events": 133,
@@ -5654,7 +5665,17 @@
           "S_test_pass": true,
           "joint_log_score": -302.773,
           "crps_space_mag": 0.06952,
-          "crps_spatial": 0.44921
+          "crps_space_mag_se": 0.00761,
+          "crps_space_mag_ci95": [
+            0.055,
+            0.0847
+          ],
+          "crps_spatial": 0.44921,
+          "crps_spatial_se": 0.04888,
+          "crps_spatial_ci95": [
+            0.35942,
+            0.54744
+          ]
         },
         "uniform_poisson_null": {
           "n_obs_events": 133,
@@ -5672,7 +5693,17 @@
           "S_test_pass": false,
           "joint_log_score": -336.256,
           "crps_space_mag": 0.07635,
-          "crps_spatial": 0.51758
+          "crps_space_mag_se": 0.00832,
+          "crps_space_mag_ci95": [
+            0.06049,
+            0.09269
+          ],
+          "crps_spatial": 0.51758,
+          "crps_spatial_se": 0.053,
+          "crps_spatial_ci95": [
+            0.41794,
+            0.6252
+          ]
         }
       },
       "full_undeclustered_evaluation": {
@@ -5692,7 +5723,17 @@
           "S_test_pass": true,
           "joint_log_score": -1203.159,
           "crps_space_mag": 0.32521,
-          "crps_spatial": 2.24699
+          "crps_space_mag_se": 0.07317,
+          "crps_space_mag_ci95": [
+            0.19874,
+            0.47901
+          ],
+          "crps_spatial": 2.24699,
+          "crps_spatial_se": 0.65312,
+          "crps_spatial_ci95": [
+            1.16047,
+            3.65047
+          ]
         },
         "bayesian_stationary_poisson": {
           "n_obs_events": 538,
@@ -5710,7 +5751,17 @@
           "S_test_pass": true,
           "joint_log_score": -1499.105,
           "crps_space_mag": 0.33374,
-          "crps_spatial": 2.31088
+          "crps_space_mag_se": 0.0756,
+          "crps_space_mag_ci95": [
+            0.20208,
+            0.49348
+          ],
+          "crps_spatial": 2.31088,
+          "crps_spatial_se": 0.67476,
+          "crps_spatial_ci95": [
+            1.18278,
+            3.74304
+          ]
         },
         "classical_stationary_poisson": {
           "n_obs_events": 538,
@@ -5728,13 +5779,213 @@
           "S_test_pass": true,
           "joint_log_score": -1548.43,
           "crps_space_mag": 0.33279,
-          "crps_spatial": 2.3037
+          "crps_space_mag_se": 0.07549,
+          "crps_space_mag_ci95": [
+            0.20122,
+            0.49219
+          ],
+          "crps_spatial": 2.3037,
+          "crps_spatial_se": 0.67362,
+          "crps_spatial_ci95": [
+            1.1788,
+            3.73506
+          ]
+        }
+      },
+      "paired_csep_comparisons": {
+        "bayes_vs_classical_declustered": {
+          "n_obs_events": 133,
+          "total_gain_nats": 1.049,
+          "total_gain_nats_boot_se": 2.495,
+          "total_gain_nats_boot_ci95": [
+            -3.93,
+            5.883
+          ],
+          "ig_mixture_bits_per_event": 0.0114,
+          "ig_mixture_nats_per_event": 0.0079,
+          "ig_mixture_bits_boot_se": 0.0271,
+          "ig_mixture_bits_boot_ci95": [
+            -0.0426,
+            0.0638
+          ],
+          "igpe_rhoades_bits_per_event": 0.0048,
+          "igpe_rhoades_median_bits": 0.0694,
+          "igpe_rhoades_se_bits": 0.0219,
+          "igpe_rhoades_t_ci95_bits": [
+            -0.0385,
+            0.0481
+          ],
+          "igpe_rhoades_boot_ci95_bits": [
+            -0.0379,
+            0.046
+          ],
+          "T_test_statistic": 0.2195,
+          "T_test_pvalue": 0.826586,
+          "T_test_pvalue_raw": 0.82659,
+          "W_test_statistic": 3421.0,
+          "W_test_plus_rank_sum": 5490.0,
+          "W_test_pvalue": 0.020114,
+          "W_test_pvalue_raw": 0.020114,
+          "ig_statistically_significant_0p05": false,
+          "crps_spatial_diff_a_minus_b": 0.00181,
+          "crps_spatial_diff_se": 0.00588,
+          "crps_spatial_diff_boot_ci95": [
+            -0.00971,
+            0.01343
+          ],
+          "crps_T_test_pvalue": 0.760683,
+          "crps_T_test_pvalue_raw": 0.76068,
+          "crps_W_test_pvalue": 0.123992,
+          "crps_W_test_pvalue_raw": 0.12399,
+          "crps_statistically_significant_0p05": false
+        },
+        "bayes_vs_uniform_declustered": {
+          "n_obs_events": 133,
+          "total_gain_nats": 34.532,
+          "total_gain_nats_boot_se": 7.491,
+          "total_gain_nats_boot_ci95": [
+            20.477,
+            49.507
+          ],
+          "ig_mixture_bits_per_event": 0.3746,
+          "ig_mixture_nats_per_event": 0.2596,
+          "ig_mixture_bits_boot_se": 0.0813,
+          "ig_mixture_bits_boot_ci95": [
+            0.2221,
+            0.537
+          ],
+          "igpe_rhoades_bits_per_event": 0.368,
+          "igpe_rhoades_median_bits": 0.42,
+          "igpe_rhoades_se_bits": 0.0509,
+          "igpe_rhoades_t_ci95_bits": [
+            0.2674,
+            0.4686
+          ],
+          "igpe_rhoades_boot_ci95_bits": [
+            0.2656,
+            0.4651
+          ],
+          "T_test_statistic": 7.2362,
+          "T_test_pvalue": 0.0,
+          "T_test_pvalue_raw": 3.3866e-11,
+          "W_test_statistic": 1278.0,
+          "W_test_plus_rank_sum": 7633.0,
+          "W_test_pvalue": 0.0,
+          "W_test_pvalue_raw": 9.0755e-13,
+          "ig_statistically_significant_0p05": true,
+          "crps_spatial_diff_a_minus_b": -0.06656,
+          "crps_spatial_diff_se": 0.0157,
+          "crps_spatial_diff_boot_ci95": [
+            -0.09725,
+            -0.03562
+          ],
+          "crps_T_test_pvalue": 4.1e-05,
+          "crps_T_test_pvalue_raw": 4.1323e-05,
+          "crps_W_test_pvalue": 0.0,
+          "crps_W_test_pvalue_raw": 7.3504e-08,
+          "crps_statistically_significant_0p05": true
+        },
+        "etas_vs_bayes_poisson_full": {
+          "n_obs_events": 538,
+          "total_gain_nats": 295.947,
+          "total_gain_nats_boot_se": 128.762,
+          "total_gain_nats_boot_ci95": [
+            80.345,
+            579.031
+          ],
+          "ig_mixture_bits_per_event": 0.7936,
+          "ig_mixture_nats_per_event": 0.5501,
+          "ig_mixture_bits_boot_se": 0.3453,
+          "ig_mixture_bits_boot_ci95": [
+            0.2155,
+            1.5527
+          ],
+          "igpe_rhoades_bits_per_event": 0.7039,
+          "igpe_rhoades_median_bits": 0.7053,
+          "igpe_rhoades_se_bits": 0.0108,
+          "igpe_rhoades_t_ci95_bits": [
+            0.6827,
+            0.7251
+          ],
+          "igpe_rhoades_boot_ci95_bits": [
+            0.6827,
+            0.7248
+          ],
+          "T_test_statistic": 65.2956,
+          "T_test_pvalue": 0.0,
+          "T_test_pvalue_raw": 1.3638e-257,
+          "W_test_statistic": 538.0,
+          "W_test_plus_rank_sum": 144453.0,
+          "W_test_pvalue": 0.0,
+          "W_test_pvalue_raw": 1.2632e-88,
+          "ig_statistically_significant_0p05": true,
+          "crps_spatial_diff_a_minus_b": -0.06389,
+          "crps_spatial_diff_se": 0.04105,
+          "crps_spatial_diff_boot_ci95": [
+            -0.14793,
+            0.01482
+          ],
+          "crps_T_test_pvalue": 0.119873,
+          "crps_T_test_pvalue_raw": 0.11987,
+          "crps_W_test_pvalue": 0.009367,
+          "crps_W_test_pvalue_raw": 0.0093666,
+          "crps_statistically_significant_0p05": false
+        },
+        "etas_vs_classical_poisson_full": {
+          "n_obs_events": 538,
+          "total_gain_nats": 345.272,
+          "total_gain_nats_boot_se": 151.13,
+          "total_gain_nats_boot_ci95": [
+            88.863,
+            673.618
+          ],
+          "ig_mixture_bits_per_event": 0.9259,
+          "ig_mixture_nats_per_event": 0.6418,
+          "ig_mixture_bits_boot_se": 0.4053,
+          "ig_mixture_bits_boot_ci95": [
+            0.2383,
+            1.8064
+          ],
+          "igpe_rhoades_bits_per_event": 0.6264,
+          "igpe_rhoades_median_bits": 0.5859,
+          "igpe_rhoades_se_bits": 0.0159,
+          "igpe_rhoades_t_ci95_bits": [
+            0.5952,
+            0.6577
+          ],
+          "igpe_rhoades_boot_ci95_bits": [
+            0.5939,
+            0.6568
+          ],
+          "T_test_statistic": 39.3565,
+          "T_test_pvalue": 0.0,
+          "T_test_pvalue_raw": 2.3278e-160,
+          "W_test_statistic": 908.0,
+          "W_test_plus_rank_sum": 144083.0,
+          "W_test_pvalue": 0.0,
+          "W_test_pvalue_raw": 9.7939e-88,
+          "ig_statistically_significant_0p05": true,
+          "crps_spatial_diff_a_minus_b": -0.0567,
+          "crps_spatial_diff_se": 0.04043,
+          "crps_spatial_diff_boot_ci95": [
+            -0.13861,
+            0.02043
+          ],
+          "crps_T_test_pvalue": 0.170122,
+          "crps_T_test_pvalue_raw": 0.17012,
+          "crps_W_test_pvalue": 0.002362,
+          "crps_W_test_pvalue_raw": 0.002362,
+          "crps_statistically_significant_0p05": false
         }
       },
       "hypothesis_H2_and_clustering_forecast_check": {
         "ig_bayes_vs_classical_bits_per_event": 0.0114,
+        "ig_bayes_vs_classical_total_nats": 1.049,
         "ig_bayes_vs_uniform_bits_per_event": 0.3746,
+        "ig_bayes_vs_uniform_total_nats": 34.532,
         "crps_bayes_lt_classical_declustered": false,
+        "bayes_vs_classical_ig_significant_0p05": false,
+        "bayes_vs_classical_crps_significant_0p05": false,
         "H2a_supported": false,
         "H2b_supported": true,
         "etas_beats_poisson_on_full_catalog": true
@@ -6478,7 +6729,7 @@
     "metrics_source_mode": "prod",
     "results_json": "D:\\projects\\bayesian_earthquake_sim\\results\\prod\\results.json",
     "doi_verification": {
-      "n_verified": 52,
+      "n_verified": 53,
       "n_flagged": 2,
       "flagged": [
         {
@@ -6507,7 +6758,7 @@
       "compiler": "tectonic (.venv)",
       "return_code": 0,
       "pdf_path": "D:\\projects\\bayesian_earthquake_sim\\paper\\main.pdf",
-      "pdf_size_bytes": 894295
+      "pdf_size_bytes": 901932
     }
   },
   "derived": {

@@ -3,7 +3,7 @@
   "metrics_source_mode": "prod",
   "results_json": "D:\\projects\\bayesian_earthquake_sim\\results\\prod\\results.json",
   "doi_verification": {
-    "n_verified": 52,
+    "n_verified": 53,
     "n_flagged": 2,
     "flagged": [
       {
@@ -32,6 +32,6 @@
     "compiler": "tectonic (.venv)",
     "return_code": 0,
     "pdf_path": "D:\\projects\\bayesian_earthquake_sim\\paper\\main.pdf",
-    "pdf_size_bytes": 894295
+    "pdf_size_bytes": 901932
   }
 }
