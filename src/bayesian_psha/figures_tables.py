@@ -499,7 +499,7 @@ def generate_all_publication_figures(
     ax1.set_xticks(xc)
     ax1.set_xticklabels(models_c, fontsize=7.6)
     ax1.set_ylabel("2015-2025 Event Count ($M_w \\geq 4.5$)")
-    ax1.set_title("(a) Prospective CSEP N-Test (2015-2025)")
+    ax1.set_title("(a) Pseudo-Prospective CSEP N-Test (2015-2025)")
     ax1.grid(True, ls=":", alpha=0.5)
     ax1.legend(fontsize=7.4, loc="upper left")
 
@@ -630,6 +630,11 @@ def generate_latex_tables_and_macros(
     gmm_c = pm_c["gmm_config"]
     gates = pm_c["validation_gates"]
     mc_ep = p2["mc_comparison_gk"]
+    f14_p2 = p2["frozen_2014"]
+    mc_ep_f14 = f14_p2["mc_comparison_gk"]
+    z_post_f14 = p3["hierarchical_frozen2014_posterior_summary"]["zones"]
+    f14_haz = p3["frozen2014_sites_hazard"]
+    etas_tr = p3["etas_posterior_train_pre2015"]
 
     def _fmt_vec(vals: list[float | int]) -> str:
         return "[" + ", ".join(str(x) for x in vals) + "]"
@@ -752,6 +757,31 @@ def generate_latex_tables_and_macros(
         f"\\newcommand{{\\NReasMain}}{{{p2['n_mainshocks_reasenberg']}}}",
         f"\\newcommand{{\\PctRemovedGK}}{{{100.0 * p2['fraction_removed_gk']:.1f}\\%}}",
         f"\\newcommand{{\\PctRemovedReas}}{{{100.0 * p2['fraction_removed_reas']:.1f}\\%}}",
+        # Strictly Frozen 2014 catalog, Mc(t), priors, ETAS & site hazard macros
+        f"\\newcommand{{\\NFrozenTotal}}{{{f14_p2['n_total_with_buffer']}}}",
+        f"\\newcommand{{\\NFrozenStudy}}{{{f14_p2['n_study_bbox']}}}",
+        f"\\newcommand{{\\NFrozenGKMain}}{{{f14_p2['n_mainshocks_gardner_knopoff']}}}",
+        f"\\newcommand{{\\NFrozenReasMain}}{{{f14_p2['n_mainshocks_reasenberg']}}}",
+        f"\\newcommand{{\\PctRemovedGKFrozen}}{{{100.0 * f14_p2['fraction_removed_gk']:.1f}\\%}}",
+        f"\\newcommand{{\\FrozenEpFourEnd}}{{{mc_ep_f14[3]['end_year']}}}",
+        f"\\newcommand{{\\McNinetyFrozenEpOne}}{{{mc_ep_f14[0]['mc_bayes_90']:.2f} \\pm {mc_ep_f14[0]['mc_bayes_90_sd']:.2f}}}",
+        f"\\newcommand{{\\McNinetyFrozenEpTwo}}{{{mc_ep_f14[1]['mc_bayes_90']:.2f} \\pm {mc_ep_f14[1]['mc_bayes_90_sd']:.2f}}}",
+        f"\\newcommand{{\\McNinetyFrozenEpThree}}{{{mc_ep_f14[2]['mc_bayes_90']:.2f} \\pm {mc_ep_f14[2]['mc_bayes_90_sd']:.2f}}}",
+        f"\\newcommand{{\\McNinetyFrozenEpFour}}{{{mc_ep_f14[3]['mc_bayes_90']:.2f} \\pm {mc_ep_f14[3]['mc_bayes_90_sd']:.2f}}}",
+        f"\\newcommand{{\\MmaxFrozenMhtMean}}{{{pm_c['mmax_priors']['frozen2014_mht_mean']:.2f}}}",
+        f"\\newcommand{{\\MmaxFrozenMhtSd}}{{{pm_c['mmax_priors']['frozen2014_mht_sd']:.2f}}}",
+        f"\\newcommand{{\\MmaxFrozenMhtMin}}{{{pm_c['mmax_priors']['frozen2014_mht_support'][0]:.1f}}}",
+        f"\\newcommand{{\\MmaxFrozenMhtMax}}{{{pm_c['mmax_priors']['frozen2014_mht_support'][1]:.2f}}}",
+        f"\\newcommand{{\\ZZeroSixMaxMw}}{{{gmm_c['z06_max_mw']:.1f}}}",
+        f"\\newcommand{{\\ZZeroSixMaxDepthKm}}{{{gmm_c['z06_max_depth_km']}}}",
+        f"\\newcommand{{\\NEtasFrozenEvents}}{{{etas_tr['n_events_fitted']}}}",
+        f"\\newcommand{{\\EtasFrozenMuYr}}{{{etas_tr['mu_yr_mean']:.2f}}}",
+        f"\\newcommand{{\\EtasFrozenBranch}}{{{etas_tr['branching_ratio_mean']:.3f}}}",
+        f"\\newcommand{{\\FrozenKtmPGAFourSevenFive}}{{{f14_haz['Kathmandu']['pga_475_mean_curve_g']:.3f}}}",
+        f"\\newcommand{{\\FrozenKtmPGAFourSevenFiveCI}}{{{f14_haz['Kathmandu']['pga_475_ci90_g'][0]:.3f}\\text{{--}}{f14_haz['Kathmandu']['pga_475_ci90_g'][1]:.3f}}}",
+        f"\\newcommand{{\\FrozenDhgPGAFourSevenFive}}{{{f14_haz['Dhangadhi']['pga_475_mean_curve_g']:.3f}}}",
+        f"\\newcommand{{\\ClassFrozenKtmPGAFourSevenFive}}{{{f14_haz['Kathmandu']['classical_frozen2014_pga475_g']:.3f}}}",
+        f"\\newcommand{{\\FrozenVsFullKtmShiftPct}}{{{drv['frozen_vs_full_ktm_pga475_shift_pct']:+.1f}\\%}}",
         # Priors, ETAS, BPT, GMMs, Logic Tree
         f"\\newcommand{{\\GrMinMw}}{{{pm_c['gr_m0']:.1f}}}",
         f"\\newcommand{{\\BaseGamAlpha}}{{{pm_c['unpooled_gamma_prior'][0]:.1f}}}",
@@ -987,21 +1017,22 @@ def generate_latex_tables_and_macros(
     (paper_dir / "metrics.tex").write_text("\n".join(macros) + "\n", encoding="utf-8")
 
     # -------------------------------------------------------------------------
-    # TABLE 1: Epoch Completeness Mc(t) & Tectonic Zone Posterior Summaries
+    # TABLE 1: Strictly Frozen 2014 Epoch Mc(t) & Zone Posteriors vs Non-Frozen 1900-2025
     # -------------------------------------------------------------------------
     t1 = [
         banner,
         "\\begin{table}[htbp]",
         "\\centering",
-        "\\caption{Time-varying magnitude of completeness ($M_c$) estimates across historical-to-modern epochs (top, Gardner--Knopoff mainshocks) and posterior recurrence parameters across the five Himalayan tectonic zones (bottom, $M_w \\geq 4.5$, 90\\% credible intervals).}",
+        "\\caption{Time-varying completeness $M_c(t)$ and zone recurrence posteriors ($M_w \\geq 4.5$, 90\\% credible intervals), strictly separating the \\textbf{Frozen-2014} dataset (1900--2014, $T_{\\mathrm{freeze}} = \\text{31 Dec 2014}$, used in all pseudo-prospective 2015--2025 evaluations; Panels A and B) from the clearly labeled \\textbf{Non-Frozen Full} retrospective model (1900--2025; Panel C).}",
         "\\label{tab:mc_zones}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{lccccc}",
         "\\toprule",
-        "\\textbf{Observational Epoch} & \\textbf{Events ($N$)} & \\textbf{Stepp (1972)} & \\textbf{MAXC+0.2} & \\textbf{MBS} & \\textbf{Bayesian $M_{c,90}$ ($\\mu_c$)} \\\\",
+        "\\multicolumn{6}{l}{\\textit{Panel A: Strictly Frozen Pre-2015 Epoch Completeness $M_c(t)$ (1900--2014 GK Mainshocks, Zero Post-2014 Leakage)}} \\\\",
+        "\\textbf{Frozen Epoch} & \\textbf{Events ($N$)} & \\textbf{Stepp (1972)} & \\textbf{MAXC+0.2} & \\textbf{MBS} & \\textbf{Bayesian $M_{c,90}$ ($\\mu_c$)} \\\\",
         "\\midrule",
     ]
-    for r in p2["mc_comparison_gk"]:
+    for r in mc_ep_f14:
         ep_lbl = f"{r['start_year']}--{r['end_year']}"
         t1.append(
             f"{ep_lbl} & {r['n_events']} & {r['mc_stepp']:.2f} & "
@@ -1012,22 +1043,69 @@ def generate_latex_tables_and_macros(
     t1.extend(
         [
             "\\midrule",
+            "\\multicolumn{6}{l}{\\textit{Panel B: Strictly Frozen Pre-2015 Zone Posteriors (1900--2014, Frozen Zones \\& Pre-2015 $M_{\\max}$ Priors)}} \\\\",
             "\\textbf{Tectonic Zone} & \\textbf{Area ($\\mathrm{km}^2$)} & \\textbf{$N_{\\mathrm{GK}}$ ($M_w\\geq 4.5$)} & "
             "\\textbf{$\\lambda_z$ ($\\mathrm{yr}^{-1}$, 90\\% CI)} & \\textbf{$b_z$ (90\\% CI)} & \\textbf{$M_{\\max,z}$ (90\\% CI)} \\\\",
             "\\midrule",
+        ]
+    )
+    for zid, zstat in f14_p2["zone_statistics"].items():
+        zp = z_post_f14[zid]
+        z_tex = zid.replace("_", "\\_")
+        t1.append(
+            f"\\texttt{{{z_tex}}} (Frozen) & {zstat['area_km2']:,.0f} & {zstat['n_mw_ge_4p5_gk']} & "
+            f"${zp['lambda_mean']:.2f}$ $[{zp['lambda_ci90'][0]:.2f}, {zp['lambda_ci90'][1]:.2f}]$ & "
+            f"${zp['b_mean']:.2f}$ $[{zp['b_ci90'][0]:.2f}, {zp['b_ci90'][1]:.2f}]$ & "
+            f"${zp['mmax_mean']:.2f}$ $[{zp['mmax_ci90'][0]:.2f}, {zp['mmax_ci90'][1]:.2f}]$ \\\\"
+        )
+    t1.extend(
+        [
+            "\\midrule",
+            "\\multicolumn{6}{l}{\\textit{Panel C: Non-Frozen Full-Catalog Zone Posteriors (1900--2025, Post-2015 Supercycle $M_{\\max}$ Priors)}} \\\\",
         ]
     )
     for zid, zstat in p2["zone_statistics"].items():
         zp = z_post[zid]
         z_tex = zid.replace("_", "\\_")
         t1.append(
-            f"\\texttt{{{z_tex}}} & {zstat['area_km2']:,.0f} & {zstat['n_mw_ge_4p5_gk']} & "
+            f"\\texttt{{{z_tex}}} (Full) & {zstat['area_km2']:,.0f} & {zstat['n_mw_ge_4p5_gk']} & "
             f"${zp['lambda_mean']:.2f}$ $[{zp['lambda_ci90'][0]:.2f}, {zp['lambda_ci90'][1]:.2f}]$ & "
             f"${zp['b_mean']:.2f}$ $[{zp['b_ci90'][0]:.2f}, {zp['b_ci90'][1]:.2f}]$ & "
             f"${zp['mmax_mean']:.2f}$ $[{zp['mmax_ci90'][0]:.2f}, {zp['mmax_ci90'][1]:.2f}]$ \\\\"
         )
     t1.extend(["\\bottomrule", "\\end{tabular}%", "}", "\\end{table}"])
     (tab_dir / "table1_mc_zones.tex").write_text("\n".join(t1) + "\n", encoding="utf-8")
+
+    # -------------------------------------------------------------------------
+    # TABLE FREEZE PROTOCOL: Explicit Inventory of Frozen vs Non-Frozen Components
+    # -------------------------------------------------------------------------
+    tf = [
+        banner,
+        "\\begin{table}[htbp]",
+        "\\centering",
+        "\\caption{Pseudo-prospective freeze protocol and provenance audit (cutoff $T_{\\mathrm{freeze}} = \\text{31 December 2014}$), documenting every model component that was strictly frozen at 2014 versus components not frozen or updated in the non-frozen 1900--2025 variant.}",
+        "\\label{tab:freeze_protocol}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{llp{5.8cm}p{5.8cm}}",
+        "\\toprule",
+        "\\textbf{Pipeline Component} & \\textbf{2014 Test Status} & \\textbf{Frozen-2014 Specification ($\\leq 2014$ Sources)} & \\textbf{Non-Frozen Full Variant (1900--2025)} \\\\",
+        "\\midrule",
+        f"Event origin window & \\textbf{{Frozen}} & {cat_c['start_year']}--{cfg['catalog']['train_end_year']} ($N = {f14_p2['n_study_bbox']}$ study events; zero $\\geq {cfg['catalog']['test_start_year']}$ events) & {cat_c['start_year']}--{cat_c['end_year']} ($N = {p2['n_study_bbox']}$ study events, incl.\\ {hist['gorkha_2015']['year']} Gorkha \\& {hist['dingri_2025']['year']} Dingri) \\\\",
+        "Catalog agency revisions & \\textbf{Not Frozen} & Retrospective \\citealt{DiGiacomo2018} ISC-GEM \\& ComCat re-locations retained (no 2014 FDSN vintage snapshot; motivates \\textit{pseudo-prospective} label) & Same authoritative USGS ComCat + ISC/ISC-GEM bulletin \\\\",
+        f"$M_w$ harmonization & \\textbf{{Frozen}} & \\citealt{{Scordilis2006}}, \\citealt{{Ader2012}}, \\citealt{{Das2012}}; {cfg['catalog']['mw_realizations']} draws seeded independently pre-{cfg['catalog']['test_start_year']} & Same conversion equations applied to {cat_c['start_year']}--{cat_c['end_year']} \\\\",
+        f"Window declustering & \\textbf{{Frozen}} & \\citealt{{GardnerKnopoff1974}} ($N = {f14_p2['n_mainshocks_gardner_knopoff']}$) \\& \\citealt{{Reasenberg1985}} ($N = {f14_p2['n_mainshocks_reasenberg']}$) run strictly on $\\leq {cfg['catalog']['train_end_year']}$ & Run on {cat_c['start_year']}--{cat_c['end_year']} ($N = {p2['n_mainshocks_gardner_knopoff']}$ GK; $N = {p2['n_mainshocks_reasenberg']}$ Reasenberg) \\\\",
+        f"Completeness $M_c(t)$ & \\textbf{{Frozen}} & 4 epochs ending at {mc_ep_f14[3]['start_year']}--{mc_ep_f14[3]['end_year']} ($M_{{c,90}} = {mc_ep_f14[3]['mc_bayes_90']:.2f}$); \\citealt{{Stepp1972}}, \\citealt{{WoessnerWiemer2005}}, \\citealt{{OgataKatsura1993}} & Epoch 4 extended to {mc_ep[3]['start_year']}--{mc_ep[3]['end_year']} ($M_{{c,90}} = {mc_ep[3]['mc_bayes_90']:.2f}$) \\\\",
+        f"Tectonic zone geometry & \\textbf{{Frozen}} & 5 zones from $\\leq 2014$ GPS/paleoseismology (\\citealt{{Monsalve2006,Elliott2010,Ader2012,Sapkota2013,Bollinger2014}}); uniform MHT dip ${zon['mht_w_dip_deg']}^\\circ$ & Updated MHT ramp/locking notes incorporating \\citealt{{Avouac2015,Hubbard2016}} \\\\",
+        f"MHT $M_{{\\max}}$ priors & \\textbf{{Frozen}} & $\\mathcal{{N}}({pm_c['mmax_priors']['frozen2014_mht_mean']:.2f}, {pm_c['mmax_priors']['frozen2014_mht_sd']:.2f}^2)$ on $[{pm_c['mmax_priors']['frozen2014_mht_support'][0]:.1f}, {pm_c['mmax_priors']['frozen2014_mht_support'][1]:.2f}]$ (\\citealt{{Bilham2001,AmbraseysDouglas2004,Lave2005,Bollinger2014}}) & Supercycle prior ${pm_c['mmax_priors']['mht_mean_range'][0]:.2f}$--${pm_c['mmax_priors']['mht_mean_range'][1]:.2f}$ on $[{pm_c['mmax_priors']['mht_support'][0]:.1f}, {pm_c['mmax_priors']['mht_support'][1]:.1f}]$ (\\citealt{{StevensAvouac2015,StevensAvouac2016,Bilham2019}}) \\\\",
+        f"ETAS triggering \\& KDE & \\textbf{{Frozen}} & Fit strictly on {pm_c['etas_config']['start_year']}--{cfg['catalog']['train_end_year']} ($N = {etas_tr['n_events_fitted']}$, $M_w \\geq {pm_c['etas_config']['m0']:.1f}$; \\citealt{{Ogata1998,Zhuang2002}}) & Fit on {pm_c['etas_config']['start_year']}--{pm_c['etas_config']['end_year']} ($N = {etas_f['n_events_fitted']}$, dominated by {hist['gorkha_2015']['year']} Gorkha) \\\\",
+        "Ground motion models & \\textbf{Frozen} & Pre-2015 4-GMM set: ASK14, BSSA14, CB14 (\\citealt{Abrahamson2014,Boore2014,CampbellBozorgnia2014}) + Z06 subduction (\\citealt{Zhao2006}) & Replaces Z06 with BCHydro AGA16 (\\citealt{Abrahamson2016,Chadha2016}) \\\\",
+        f"CSEP grid \\& tests & \\textbf{{Frozen}} & ${cfg['csep']['spatial_cell_deg']:.1f}^\\circ$ cells, $M_w \\geq {pm_c['gr_m0']:.1f}$ (\\citealt{{Zechar2010}}); test catalog declustered separately on {cfg['catalog']['test_start_year']}--{cfg['catalog']['test_end_year']} & Pseudo-prospective evaluation methodology following \\citealt{{Savran2020}} \\\\",
+        "\\bottomrule",
+        "\\end{tabular}%",
+        "}",
+        "\\end{table}",
+    ]
+    (tab_dir / "table_freeze_protocol.tex").write_text("\n".join(tf) + "\n", encoding="utf-8")
 
     # -------------------------------------------------------------------------
     # TABLE 2: Focus-Site Hazard Comparison (Bayesian CIs vs Classical, ETAS, BPT)
@@ -1106,7 +1184,7 @@ def generate_latex_tables_and_macros(
         banner,
         "\\begin{table}[htbp]",
         "\\centering",
-        "\\caption{Out-of-sample prospective CSEP evaluation on the 2015--2025 test catalog ($M_w \\geq 4.5$, trained strictly on 1900--2014 data) and in-sample PSIS-LOO-CV / WAIC model comparison (RQ2 and RQ3).}",
+        "\\caption{Out-of-sample pseudo-prospective CSEP evaluation on the 2015--2025 test catalog ($M_w \\geq 4.5$, using models strictly frozen at 31 December 2014; Table~\\ref{tab:freeze_protocol}) and in-sample PSIS-LOO-CV / WAIC model comparison (RQ2 and RQ3).}",
         "\\label{tab:csep_loo}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{lccccccc}",

@@ -40,9 +40,13 @@ def run_phase5(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
     p2_summary = json.loads((res_dir / "phase2_summary.json").read_text(encoding="utf-8"))
     classical_data = json.loads((res_dir / "classical_baseline.json").read_text(encoding="utf-8"))
 
+    step_deg = 0.25 if mode == "prod" else 0.50
     zones = load_tectonic_zones(root / "data" / "processed" / "zones" / "himalayan_zones.geojson")
-    grids = discretize_zones(zones, step_deg=0.25 if mode == "prod" else 0.50)
+    grids = discretize_zones(zones, step_deg=step_deg)
     packed = pack_zone_grids(grids)
+
+    zones_2014 = load_tectonic_zones(root / "data" / "processed" / "zones" / "himalayan_zones_frozen2014.geojson")
+    packed_2014 = pack_zone_grids(discretize_zones(zones_2014, step_deg=step_deg))
     iml_grid = np.asarray(cfg["simulation"]["iml_grid_g"], dtype=np.float64)
 
     # 1. Posterior Predictive Check (PPC)
@@ -82,8 +86,8 @@ def run_phase5(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
         "hierarchical_preferred": bool(delta_elpd_loo > 0.0),
     }
 
-    # 3. Prospective CSEP Forecast Validation (2015-2025 Holdout: N-test, L-test, S-test, Log-Score, CRPS)
-    logger.info("Running CSEP prospective forecast validation (2015-2025 out-of-sample holdout)...")
+    # 3. Pseudo-Prospective CSEP Forecast Validation (2015-2025 Holdout, strictly frozen at 2014)
+    logger.info("Running CSEP pseudo-prospective forecast validation (2015-2025 out-of-sample holdout)...")
     etas_train_dict = {
         "mu_yr": p3["etas_train_mu_yr"],
         "k0": p3["etas_train_k0"],
@@ -93,14 +97,14 @@ def run_phase5(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
     }
     csep_res = evaluate_csep_prospective_forecasts(
         df_cat,
-        zones,
+        zones_2014,
         cfg["region"]["bbox"],
         p3["train_lambda"],
         p3["train_b"],
         p3["train_mmax"],
         classical_data["weichert_train_pre2015"],
         etas_train_dict,
-        packed,
+        packed_2014,
         cell_deg=float(cfg["csep"]["spatial_cell_deg"]),
         mag_bins=[float(m) for m in cfg["csep"]["mag_bins"]],
         test_start_year=int(cfg["catalog"]["test_start_year"]),

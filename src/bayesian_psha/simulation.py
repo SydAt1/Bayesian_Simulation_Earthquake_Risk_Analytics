@@ -13,7 +13,12 @@ from bayesian_psha.classical_psha import (
 )
 from bayesian_psha.declustering import haversine_km
 from bayesian_psha.etas_renewal import simulate_etas_catalog_single
-from bayesian_psha.gmm import dirichlet_alpha_for_regime, evaluate_gmm_single, period_index
+from bayesian_psha.gmm import (
+    dirichlet_alpha_for_regime,
+    dirichlet_alpha_for_regime_frozen2014,
+    evaluate_gmm_single,
+    period_index,
+)
 from bayesian_psha.zones import TectonicZone
 
 
@@ -30,6 +35,23 @@ def sample_gmm_weight_ensemble(
     reg_draws = {r: rng.dirichlet(dirichlet_alpha_for_regime(r), size=n_draws) for r in regimes}
     for zi, z in enumerate(zones):
         out[:, zi, :] = reg_draws[z.regime]
+    return out
+
+
+def sample_gmm_weight_ensemble_frozen2014(
+    zones: list[TectonicZone],
+    n_draws: int,
+    seed: int = 20261126,
+) -> np.ndarray:
+    """Sample strictly pre-2015 GMM weights of shape (n_draws, n_zones, 5) with AGA16 (col 3) = 0 and Z06 (col 4)."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((n_draws, len(zones), 5), dtype=np.float64)
+    regimes = ["interface", "crustal", "deep_slab"]
+    reg_draws = {r: rng.dirichlet(dirichlet_alpha_for_regime_frozen2014(r), size=n_draws) for r in regimes}
+    for zi, z in enumerate(zones):
+        d4 = reg_draws[z.regime]
+        out[:, zi, 0:3] = d4[:, 0:3]
+        out[:, zi, 4] = d4[:, 3]
     return out
 
 

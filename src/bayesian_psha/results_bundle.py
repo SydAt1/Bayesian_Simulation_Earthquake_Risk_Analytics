@@ -95,6 +95,9 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
                 },
                 "hier_log_r_prior": {"mu_mean": -10.8, "mu_sd": 1.2, "tau_sd": 0.80},
                 "mmax_priors": {
+                    "frozen2014_mht_mean": 8.45,
+                    "frozen2014_mht_sd": 0.22,
+                    "frozen2014_mht_support": [8.0, 8.85],
                     "mht_mean_range": [8.60, 8.65],
                     "sd": 0.25,
                     "mht_support": [8.1, 9.1],
@@ -124,6 +127,8 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
                     "nga_max_rrup_km": 300,
                     "aga_max_mw": 9.5,
                     "aga_max_depth_km": 120,
+                    "z06_max_mw": 9.0,
+                    "z06_max_depth_km": 130,
                     "dirichlet_mht": [2.5, 2.5, 2.5, 5.5],
                     "dirichlet_crust": [4, 4, 4, 1],
                     "dirichlet_deep": [2, 2, 2, 6],
@@ -156,6 +161,10 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
     if zones_path.exists():
         z_raw = json.loads(zones_path.read_text(encoding="utf-8"))
         unified["zones_geojson_properties"] = [f["properties"] for f in z_raw["features"]]
+    zones_2014_path = root / "data" / "processed" / "zones" / "himalayan_zones_frozen2014.geojson"
+    if zones_2014_path.exists():
+        z14_raw = json.loads(zones_2014_path.read_text(encoding="utf-8"))
+        unified["zones_frozen2014_geojson_properties"] = [f["properties"] for f in z14_raw["features"]]
 
     for key, fname in [
         ("phase2", "phase2_summary.json"),
@@ -232,6 +241,17 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
             ),
             "regional_hier_lambda_m45": round(lam45_tot, 2),
             "regional_hier_lambda_m46_equiv": round(lam46_equiv, 2),
+            "frozen_vs_full_ktm_pga475_shift_pct": round(
+                100.0
+                * (
+                    p4["focus_sites_hazard"]["Kathmandu"]["pga_475_mean_curve_g"]
+                    - p3["frozen2014_sites_hazard"]["Kathmandu"]["pga_475_mean_curve_g"]
+                )
+                / max(p3["frozen2014_sites_hazard"]["Kathmandu"]["pga_475_mean_curve_g"], 1e-6),
+                2,
+            )
+            if "frozen2014_sites_hazard" in p3
+            else 0.0,
             "zone_b_min_max": [round(min(zone_bs), 4), round(max(zone_bs), 4)],
             "ktm_uhs_peak_period_s": round(float(ktm_peak_T), 2),
             "ktm_uhs_peak_475_g": round(float(ktm_peak_sa), 4),

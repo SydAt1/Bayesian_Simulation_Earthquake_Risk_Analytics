@@ -32,6 +32,7 @@ def prepare_binned_catalog_tensors(
     m_min: float = 4.5,
     m_grid_max: float = 9.1,
     dm: float = 0.1,
+    epochs: list[tuple[str, int, int, float, float]] | None = None,
 ) -> dict[str, Any]:
     """Construct zone x epoch x magnitude-bin event counts and Mw-error expected counts."""
     m_edges = np.round(np.arange(m_min, m_grid_max + 0.5 * dm, dm), 4)
@@ -39,8 +40,9 @@ def prepare_binned_catalog_tensors(
     n_m = len(m_centers)
     n_z = len(zones)
 
+    ep_defs = EPOCHS_DEFAULT if epochs is None else epochs
     epochs_used = []
-    for ep_id, y0, y1, p_mu, p_sd in EPOCHS_DEFAULT:
+    for ep_id, y0, y1, p_mu, p_sd in ep_defs:
         y1_c = min(y1, max_year)
         if y1_c >= y0:
             epochs_used.append((ep_id, y0, y1_c, float(y1_c - y0 + 1), p_mu, p_sd))

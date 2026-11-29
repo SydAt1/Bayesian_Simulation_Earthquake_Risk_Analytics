@@ -68,11 +68,12 @@ $$f(m \mid b_z, M_0, M_{\max,z}) = \frac{\beta_z \exp\!\left(-\beta_z (m - M_0)\
 
 Because instrumental catalogs poorly constrain the upper truncation point $M_{\max,z}$ from below alone (Holschneider et al., 2011; Zöller et al., 2013), $M_{\max,z}$ requires an informed geodetic/paleoseismic tectonic prior:
 
-| Tectonic Zone(s) | Prior on $M_{\max,z}$ | Bounds $[M_{\min,\mathrm{prior}}, M_{\max,\mathrm{prior}}]$ | Geodetic & Paleoseismic Justification |
-| :--- | :--- | :--- | :--- |
-| **MHT Interface** (`MHT_W`, `MHT_C`, `MHT_E`) | $\mathrm{TruncatedNormal}(8.65,\, 0.25^2)$ | $[\max(M_{\mathrm{obs},z}+0.1, 8.10),\, 9.10]$ | Geodetic interseismic coupling of $17\text{–}21\,\mathrm{mm/yr}$ along the $100\,\mathrm{km}$-wide locked MHT (Ader et al., 2012; Stevens & Avouac, 2015) plus paleoseismic megathrust ruptures: 1505 $M_w \approx 8.6$ (Western Nepal), 1934 $M_w\,8.2\text{–}8.4$ (Bihar–Nepal), and 1950 $M_w\,8.6$ (Assam) (Bilham, 2019; Bollinger et al., 2014). |
-| **Tibetan Shallow Crustal** (`THS_CRUST`) | $\mathrm{TruncatedNormal}(7.30,\, 0.25^2)$ | $[\max(M_{\mathrm{obs},z}+0.1, 6.80),\, 7.90]$ | N–S trending South Tibetan rifts (Thakkhola, Pumqu–Xainza) host normal-faulting events up to $M_w\,7.1\text{–}7.5$ limited by $\sim 15\text{–}18\,\mathrm{km}$ seismogenic crust (Elliott et al., 2010; Wells & Coppersmith, 1994). |
-| **Foreland & Deep Intraslab** (`FORELAND_DEEP`) | $\mathrm{TruncatedNormal}(7.20,\, 0.25^2)$ | $[\max(M_{\mathrm{obs},z}+0.1, 6.90),\, 7.80]$ | Constrained by deep Indian lower-crust/Moho events such as 1988 Udayapur ($M_w\,6.9$, $57\,\mathrm{km}$) and 2011 Sikkim ($M_w\,6.9$, $50\,\mathrm{km}$) without megathrust rupture area (Monsalve et al., 2006). |
+| Tectonic Zone(s) | Variant | Prior on $M_{\max,z}$ | Bounds $[M_{\min,\mathrm{prior}}, M_{\max,\mathrm{prior}}]$ | Geodetic & Paleoseismic Justification |
+| :--- | :--- | :--- | :--- | :--- |
+| **MHT Interface** (`MHT_W`, `MHT_C`, `MHT_E`) | **Frozen-2014** ($\le 2014$) | $\mathrm{TruncatedNormal}(8.45,\, 0.22^2)$ | $[8.00,\, 8.85]$ | Strictly pre-2015 GPS coupling ($17\text{-}21\,\mathrm{mm/yr}$, Ader et al., 2012) and historical/paleoseismic constraints on 1505, 1934, and medieval ruptures (Bilham et al., 2001; Ambraseys & Douglas, 2004; Lavé et al., 2005; Sapkota et al., 2013; Bollinger et al., 2014), excluding post-2015 supercycle studies. |
+| **MHT Interface** (`MHT_W`, `MHT_C`, `MHT_E`) | **Non-Frozen Full** (`1900-2025`) | $\mathrm{TruncatedNormal}(8.60\text{-}8.65,\, 0.25^2)$ | $[8.10,\, 9.10]$ | Incorporates post-2015 geodetic moment-budget supercycle models requiring millenary $M_w \ge 9.0$ ruptures (Stevens & Avouac, 2015, 2016; Bilham, 2019). |
+| **Tibetan Shallow Crustal** (`THS_CRUST`) | Both (`Frozen-2014` & `Full`) | $\mathrm{TruncatedNormal}(7.30,\, 0.25^2)$ | $[6.80,\, 7.90]$ | N-S trending South Tibetan rifts (Thakkhola, Pumqu-Xainza) host normal-faulting events up to $M_w\,7.1\text{-}7.5$ limited by $\sim 15\text{-}18\,\mathrm{km}$ seismogenic crust (Elliott et al., 2010; Wells & Coppersmith, 1994). |
+| **Foreland & Deep Intraslab** (`FORELAND_DEEP`) | Both (`Frozen-2014` & `Full`) | $\mathrm{TruncatedNormal}(7.20,\, 0.25^2)$ | $[6.90,\, 7.80]$ | Constrained by deep Indian lower-crust/Moho events such as 1988 Udayapur ($M_w\,6.84$, $58.1\,\mathrm{km}$) and 2011 Sikkim ($M_w\,6.9$) without megathrust rupture area (Monsalve et al., 2006). |
 
 ---
 

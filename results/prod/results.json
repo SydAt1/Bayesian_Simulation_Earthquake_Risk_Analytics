@@ -268,6 +268,12 @@
         "tau_sd": 0.8
       },
       "mmax_priors": {
+        "frozen2014_mht_mean": 8.45,
+        "frozen2014_mht_sd": 0.22,
+        "frozen2014_mht_support": [
+          8.0,
+          8.85
+        ],
         "mht_mean_range": [
           8.6,
           8.65
@@ -318,6 +324,8 @@
         "nga_max_rrup_km": 300,
         "aga_max_mw": 9.5,
         "aga_max_depth_km": 120,
+        "z06_max_mw": 9.0,
+        "z06_max_depth_km": 130,
         "dirichlet_mht": [
           2.5,
           2.5,
@@ -367,7 +375,7 @@
   },
   "raw_metadata": {
     "study_title": "Bayesian Simulation for Earthquake Risk Under Uncertainty",
-    "download_recorded_utc": "2026-11-26T18:09:04.773206+00:00",
+    "download_recorded_utc": "2026-11-29T15:09:29.019578+00:00",
     "query_bounding_box": {
       "min_lat": 24.5,
       "max_lat": 32.0,
@@ -419,7 +427,7 @@
       "nepal_dmg_nsc_audit": {
         "agency": "Department of Mines and Geology / National Seismological Center (DMG/NSC), Nepal",
         "url_probed": "https://seismonepal.gov.np",
-        "checked_utc": "2026-11-26T18:09:03.389056+00:00",
+        "checked_utc": "2026-11-29T15:09:27.511989+00:00",
         "public_fdsn_api_available": false,
         "http_status": 406,
         "accessible_without_credentials": false,
@@ -532,6 +540,88 @@
       "mmax_prior_min": 6.9,
       "mmax_prior_max": 7.8,
       "notes": "Foreland basement south of MFT plus sub-MHT Indian lower-crust/Moho seismicity >38 km across the Himalayan arc (e.g., 1988 Mw 6.9 Udayapur 57 km, 2011 Mw 6.9 Sikkim 50 km; Monsalve et al. 2006)."
+    }
+  ],
+  "zones_frozen2014_geojson_properties": [
+    {
+      "zone_id": "MHT_W",
+      "name": "Western Nepal - Kumaon Main Himalayan Thrust Interface (Frozen 2014)",
+      "regime": "interface",
+      "rake_deg": 90.0,
+      "dip_deg": 10.0,
+      "strike_deg": 295.0,
+      "z_tor_km": 5.0,
+      "default_depth_km": 15.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 8.45,
+      "mmax_prior_sd": 0.22,
+      "mmax_prior_min": 8.0,
+      "mmax_prior_max": 8.85,
+      "notes": "Strictly pre-2015 zonation and Mmax prior: ~100 km GPS-locked MHT belt and 1505 rupture constraints (Bilham et al. 2001; Ambraseys & Douglas 2004; Ader et al. 2012)."
+    },
+    {
+      "zone_id": "MHT_C",
+      "name": "Central Nepal Main Himalayan Thrust Interface (Frozen 2014)",
+      "regime": "interface",
+      "rake_deg": 90.0,
+      "dip_deg": 10.0,
+      "strike_deg": 288.0,
+      "z_tor_km": 5.0,
+      "default_depth_km": 15.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 8.45,
+      "mmax_prior_sd": 0.22,
+      "mmax_prior_min": 8.0,
+      "mmax_prior_max": 8.85,
+      "notes": "Strictly pre-2015 zonation and Mmax prior: ~100 km GPS interseismic coupling belt and medieval paleoseismic rupture constraints without post-2015 Gorkha structural tuning (Lave et al. 2005; Ader et al. 2012)."
+    },
+    {
+      "zone_id": "MHT_E",
+      "name": "Eastern Nepal - Sikkim Main Himalayan Thrust Interface (Frozen 2014)",
+      "regime": "interface",
+      "rake_deg": 90.0,
+      "dip_deg": 10.0,
+      "strike_deg": 280.0,
+      "z_tor_km": 5.0,
+      "default_depth_km": 15.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 8.45,
+      "mmax_prior_sd": 0.22,
+      "mmax_prior_min": 8.0,
+      "mmax_prior_max": 8.85,
+      "notes": "Strictly pre-2015 zonation and Mmax prior: 1934 Bihar-Nepal surface rupture and MFT return-time constraints (Sapkota et al. 2013; Bollinger et al. 2014)."
+    },
+    {
+      "zone_id": "THS_CRUST",
+      "name": "Tibetan-Tethyan Shallow Crustal Extension & Strike-Slip Zone (Frozen 2014)",
+      "regime": "crustal",
+      "rake_deg": -90.0,
+      "dip_deg": 55.0,
+      "strike_deg": 0.0,
+      "z_tor_km": 2.0,
+      "default_depth_km": 12.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 7.3,
+      "mmax_prior_sd": 0.25,
+      "mmax_prior_min": 6.8,
+      "mmax_prior_max": 7.9,
+      "notes": "Southern Tibetan N-S normal-faulting grabens north of High Himalaya (Elliott et al. 2010)."
+    },
+    {
+      "zone_id": "FORELAND_DEEP",
+      "name": "Indo-Gangetic Foreland & Deep Indian-Plate Intraslab Zone (Frozen 2014)",
+      "regime": "deep_slab",
+      "rake_deg": 45.0,
+      "dip_deg": 45.0,
+      "strike_deg": 290.0,
+      "z_tor_km": 30.0,
+      "default_depth_km": 45.0,
+      "max_depth_km": 120.0,
+      "mmax_prior_mean": 7.2,
+      "mmax_prior_sd": 0.25,
+      "mmax_prior_min": 6.9,
+      "mmax_prior_max": 7.8,
+      "notes": "Foreland basement south of MFT plus sub-MHT Indian lower-crust/Moho seismicity >38 km (1988 Udayapur, 2011 Sikkim; Monsalve et al. 2006)."
     }
   ],
   "phase2": {
@@ -734,6 +824,205 @@
         "max_mw_obs": 6.84
       }
     },
+    "frozen_2014": {
+      "freeze_cutoff_utc": "2014-12-31T23:59:59Z",
+      "n_total_with_buffer": 1492,
+      "n_study_bbox": 1121,
+      "n_mainshocks_gardner_knopoff": 622,
+      "n_mainshocks_reasenberg": 894,
+      "fraction_removed_gk": 0.4451,
+      "fraction_removed_reas": 0.2025,
+      "mc_comparison_full": [
+        {
+          "epoch_id": "E1_1900_1963",
+          "start_year": 1900,
+          "end_year": 1963,
+          "n_events": 41,
+          "mc_stepp": 5.5,
+          "mc_maxc": 5.975,
+          "mc_maxc_sd": 0.099,
+          "mc_mbs": 5.657,
+          "mc_mbs_sd": 0.202,
+          "mc_bayes_mu": 5.839,
+          "mc_bayes_sigma": 0.342,
+          "mc_bayes_90": 6.278,
+          "mc_bayes_90_sd": 0.187,
+          "mc_bayes_95": 6.402,
+          "mc_bayes_95_sd": 0.203,
+          "b_bayes_mean": 1.024
+        },
+        {
+          "epoch_id": "E2_1964_1993",
+          "start_year": 1964,
+          "end_year": 1993,
+          "n_events": 284,
+          "mc_stepp": 5.0,
+          "mc_maxc": 5.1,
+          "mc_maxc_sd": 0.08,
+          "mc_mbs": 5.048,
+          "mc_mbs_sd": 0.104,
+          "mc_bayes_mu": 4.948,
+          "mc_bayes_sigma": 0.239,
+          "mc_bayes_90": 5.254,
+          "mc_bayes_90_sd": 0.067,
+          "mc_bayes_95": 5.341,
+          "mc_bayes_95_sd": 0.072,
+          "b_bayes_mean": 1.392
+        },
+        {
+          "epoch_id": "E3_1994_2009",
+          "start_year": 1994,
+          "end_year": 2009,
+          "n_events": 674,
+          "mc_stepp": 5.0,
+          "mc_maxc": 4.646,
+          "mc_maxc_sd": 0.095,
+          "mc_mbs": 4.568,
+          "mc_mbs_sd": 0.111,
+          "mc_bayes_mu": 4.452,
+          "mc_bayes_sigma": 0.173,
+          "mc_bayes_90": 4.673,
+          "mc_bayes_90_sd": 0.034,
+          "mc_bayes_95": 4.736,
+          "mc_bayes_95_sd": 0.038,
+          "b_bayes_mean": 1.516
+        },
+        {
+          "epoch_id": "E4_2010_2014",
+          "start_year": 2010,
+          "end_year": 2014,
+          "n_events": 122,
+          "mc_stepp": 4.0,
+          "mc_maxc": 4.6,
+          "mc_maxc_sd": 0.08,
+          "mc_mbs": 4.534,
+          "mc_mbs_sd": 0.113,
+          "mc_bayes_mu": 4.345,
+          "mc_bayes_sigma": 0.097,
+          "mc_bayes_90": 4.47,
+          "mc_bayes_90_sd": 0.05,
+          "mc_bayes_95": 4.505,
+          "mc_bayes_95_sd": 0.056,
+          "b_bayes_mean": 1.243
+        }
+      ],
+      "mc_comparison_gk": [
+        {
+          "epoch_id": "E1_1900_1963",
+          "start_year": 1900,
+          "end_year": 1963,
+          "n_events": 31,
+          "mc_stepp": 5.5,
+          "mc_maxc": 6.062,
+          "mc_maxc_sd": 0.192,
+          "mc_mbs": 5.761,
+          "mc_mbs_sd": 0.298,
+          "mc_bayes_mu": 5.901,
+          "mc_bayes_sigma": 0.383,
+          "mc_bayes_90": 6.392,
+          "mc_bayes_90_sd": 0.234,
+          "mc_bayes_95": 6.531,
+          "mc_bayes_95_sd": 0.254,
+          "b_bayes_mean": 0.979
+        },
+        {
+          "epoch_id": "E2_1964_1993",
+          "start_year": 1964,
+          "end_year": 1993,
+          "n_events": 194,
+          "mc_stepp": 5.0,
+          "mc_maxc": 5.11,
+          "mc_maxc_sd": 0.08,
+          "mc_mbs": 4.994,
+          "mc_mbs_sd": 0.133,
+          "mc_bayes_mu": 4.891,
+          "mc_bayes_sigma": 0.21,
+          "mc_bayes_90": 5.161,
+          "mc_bayes_90_sd": 0.075,
+          "mc_bayes_95": 5.238,
+          "mc_bayes_95_sd": 0.082,
+          "b_bayes_mean": 1.278
+        },
+        {
+          "epoch_id": "E3_1994_2009",
+          "start_year": 1994,
+          "end_year": 2009,
+          "n_events": 317,
+          "mc_stepp": 4.0,
+          "mc_maxc": 4.729,
+          "mc_maxc_sd": 0.08,
+          "mc_mbs": 4.46,
+          "mc_mbs_sd": 0.119,
+          "mc_bayes_mu": 4.478,
+          "mc_bayes_sigma": 0.201,
+          "mc_bayes_90": 4.736,
+          "mc_bayes_90_sd": 0.05,
+          "mc_bayes_95": 4.809,
+          "mc_bayes_95_sd": 0.054,
+          "b_bayes_mean": 1.388
+        },
+        {
+          "epoch_id": "E4_2010_2014",
+          "start_year": 2010,
+          "end_year": 2014,
+          "n_events": 80,
+          "mc_stepp": 4.0,
+          "mc_maxc": 4.604,
+          "mc_maxc_sd": 0.08,
+          "mc_mbs": 4.494,
+          "mc_mbs_sd": 0.153,
+          "mc_bayes_mu": 4.357,
+          "mc_bayes_sigma": 0.109,
+          "mc_bayes_90": 4.497,
+          "mc_bayes_90_sd": 0.076,
+          "mc_bayes_95": 4.536,
+          "mc_bayes_95_sd": 0.086,
+          "b_bayes_mean": 1.144
+        }
+      ],
+      "zone_statistics": {
+        "MHT_W": {
+          "area_km2": 68257.5,
+          "n_all": 216,
+          "n_gk_main": 141,
+          "n_reas_main": 192,
+          "n_mw_ge_4p5_gk": 116,
+          "max_mw_obs": 6.96
+        },
+        "MHT_C": {
+          "area_km2": 64020.9,
+          "n_all": 102,
+          "n_gk_main": 82,
+          "n_reas_main": 95,
+          "n_mw_ge_4p5_gk": 66,
+          "max_mw_obs": 6.87
+        },
+        "MHT_E": {
+          "area_km2": 44556.3,
+          "n_all": 109,
+          "n_gk_main": 77,
+          "n_reas_main": 98,
+          "n_mw_ge_4p5_gk": 62,
+          "max_mw_obs": 8.0
+        },
+        "THS_CRUST": {
+          "area_km2": 202538.5,
+          "n_all": 560,
+          "n_gk_main": 226,
+          "n_reas_main": 382,
+          "n_mw_ge_4p5_gk": 169,
+          "max_mw_obs": 6.7
+        },
+        "FORELAND_DEEP": {
+          "area_km2": 189418.7,
+          "n_all": 134,
+          "n_gk_main": 96,
+          "n_reas_main": 127,
+          "n_mw_ge_4p5_gk": 67,
+          "max_mw_obs": 6.84
+        }
+      }
+    },
     "top10_largest_events": [
       {
         "time": "1934-01-15 08:43:25.820+00:00",
@@ -891,9 +1180,9 @@
         "chains": 4,
         "draws": 1500,
         "tune": 1500,
-        "max_rhat": 1.00151,
-        "min_ess_bulk": 6237.8,
-        "min_ess_tail": 3704.2,
+        "max_rhat": 1.00105,
+        "min_ess_bulk": 6520.1,
+        "min_ess_tail": 4329.4,
         "n_divergences": 0,
         "rhat_pass": true,
         "ess_pass": true,
@@ -915,9 +1204,9 @@
         "chains": 4,
         "draws": 1500,
         "tune": 1500,
-        "max_rhat": 1.00495,
-        "min_ess_bulk": 797.6,
-        "min_ess_tail": 1129.9,
+        "max_rhat": 1.00356,
+        "min_ess_bulk": 631.2,
+        "min_ess_tail": 1146.1,
         "n_divergences": 0,
         "rhat_pass": true,
         "ess_pass": true,
@@ -1087,82 +1376,287 @@
         }
       }
     },
+    "hierarchical_frozen2014_posterior_summary": {
+      "zones": {
+        "MHT_W": {
+          "lambda_mean": 2.7709,
+          "lambda_sd": 0.3413,
+          "lambda_ci90": [
+            2.2469,
+            3.3673
+          ],
+          "b_mean": 1.2343,
+          "b_sd": 0.0803,
+          "b_ci90": [
+            1.099,
+            1.365
+          ],
+          "corr_lambda_b": 0.2939,
+          "mmax_mean": 8.444,
+          "mmax_sd": 0.197,
+          "mmax_ci90": [
+            8.117,
+            8.756
+          ]
+        },
+        "MHT_C": {
+          "lambda_mean": 1.5265,
+          "lambda_sd": 0.2244,
+          "lambda_ci90": [
+            1.1873,
+            1.9184
+          ],
+          "b_mean": 1.3137,
+          "b_sd": 0.0907,
+          "b_ci90": [
+            1.1766,
+            1.4747
+          ],
+          "corr_lambda_b": 0.1619,
+          "mmax_mean": 8.444,
+          "mmax_sd": 0.201,
+          "mmax_ci90": [
+            8.114,
+            8.756
+          ]
+        },
+        "MHT_E": {
+          "lambda_mean": 1.3976,
+          "lambda_sd": 0.2178,
+          "lambda_ci90": [
+            1.0667,
+            1.7823
+          ],
+          "b_mean": 1.2961,
+          "b_sd": 0.0893,
+          "b_ci90": [
+            1.1565,
+            1.4525
+          ],
+          "corr_lambda_b": 0.2049,
+          "mmax_mean": 8.445,
+          "mmax_sd": 0.197,
+          "mmax_ci90": [
+            8.121,
+            8.755
+          ]
+        },
+        "THS_CRUST": {
+          "lambda_mean": 3.9156,
+          "lambda_sd": 0.4274,
+          "lambda_ci90": [
+            3.2614,
+            4.6571
+          ],
+          "b_mean": 1.2612,
+          "b_sd": 0.075,
+          "b_ci90": [
+            1.1379,
+            1.3849
+          ],
+          "corr_lambda_b": 0.3519,
+          "mmax_mean": 7.274,
+          "mmax_sd": 0.237,
+          "mmax_ci90": [
+            6.926,
+            7.684
+          ]
+        },
+        "FORELAND_DEEP": {
+          "lambda_mean": 1.6729,
+          "lambda_sd": 0.235,
+          "lambda_ci90": [
+            1.3112,
+            2.0833
+          ],
+          "b_mean": 1.3057,
+          "b_sd": 0.0898,
+          "b_ci90": [
+            1.1717,
+            1.4658
+          ],
+          "corr_lambda_b": 0.1607,
+          "mmax_mean": 7.222,
+          "mmax_sd": 0.21,
+          "mmax_ci90": [
+            6.95,
+            7.615
+          ]
+        }
+      },
+      "hyperparameters": {
+        "mu_b": {
+          "mean": 1.1418,
+          "sd": 0.0701,
+          "ci90": [
+            1.0294,
+            1.26
+          ]
+        },
+        "tau_b": {
+          "mean": 0.0846,
+          "sd": 0.0666,
+          "ci90": [
+            0.0066,
+            0.2125
+          ]
+        },
+        "mu_log_r": {
+          "mean": -10.4543,
+          "sd": 0.3239,
+          "ci90": [
+            -10.9743,
+            -9.9328
+          ]
+        },
+        "tau_log_r": {
+          "mean": 0.6937,
+          "sd": 0.2665,
+          "ci90": [
+            0.376,
+            1.1896
+          ]
+        },
+        "sigma_c": {
+          "mean": 0.1653,
+          "sd": 0.0283,
+          "ci90": [
+            0.1208,
+            0.2138
+          ]
+        }
+      }
+    },
+    "frozen2014_sites_hazard": {
+      "Kathmandu": {
+        "pga_475_mean_curve_g": 0.5985,
+        "pga_475_ci90_g": [
+          0.4316,
+          0.8116
+        ],
+        "pga_2475_mean_curve_g": 1.3773,
+        "pga_2475_ci90_g": [
+          0.9327,
+          1.7763
+        ],
+        "classical_frozen2014_pga475_g": 0.683
+      },
+      "Pokhara": {
+        "pga_475_mean_curve_g": 0.4259,
+        "pga_475_ci90_g": [
+          0.3469,
+          0.5147
+        ],
+        "pga_2475_mean_curve_g": 0.8798,
+        "pga_2475_ci90_g": [
+          0.6793,
+          1.0908
+        ],
+        "classical_frozen2014_pga475_g": 0.4753
+      },
+      "Biratnagar": {
+        "pga_475_mean_curve_g": 0.2285,
+        "pga_475_ci90_g": [
+          0.1902,
+          0.2671
+        ],
+        "pga_2475_mean_curve_g": 0.4443,
+        "pga_2475_ci90_g": [
+          0.3578,
+          0.5332
+        ],
+        "classical_frozen2014_pga475_g": 0.2795
+      },
+      "Dhangadhi": {
+        "pga_475_mean_curve_g": 0.6549,
+        "pga_475_ci90_g": [
+          0.5415,
+          0.7987
+        ],
+        "pga_2475_mean_curve_g": 1.367,
+        "pga_2475_ci90_g": [
+          1.0674,
+          1.7066
+        ],
+        "classical_frozen2014_pga475_g": 0.8314
+      }
+    },
     "gamma_poisson_posterior_summary": {
       "zones": {
         "MHT_W": {
-          "lambda_mean": 2.8428,
-          "lambda_sd": 0.2581,
+          "lambda_mean": 3.2542,
+          "lambda_sd": 0.2765,
           "lambda_ci90": [
-            2.4373,
-            3.2769
+            2.8085,
+            3.7169
           ],
-          "b_mean": 1.1253,
-          "b_sd": 0.0717,
+          "b_mean": 1.1892,
+          "b_sd": 0.0725,
           "b_ci90": [
-            1.0078,
-            1.2464
+            1.0722,
+            1.3121
           ],
-          "corr_lambda_b": 0.2564
+          "corr_lambda_b": 0.2868
         },
         "MHT_C": {
-          "lambda_mean": 1.8454,
-          "lambda_sd": 0.2093,
+          "lambda_mean": 1.9737,
+          "lambda_sd": 0.2131,
           "lambda_ci90": [
-            1.5148,
-            2.2014
+            1.6328,
+            2.3379
           ],
-          "b_mean": 1.295,
-          "b_sd": 0.0985,
+          "b_mean": 1.2155,
+          "b_sd": 0.0904,
           "b_ci90": [
-            1.1398,
-            1.4605
+            1.0697,
+            1.3645
           ],
-          "corr_lambda_b": 0.2647
+          "corr_lambda_b": 0.2644
         },
         "MHT_E": {
-          "lambda_mean": 1.4807,
-          "lambda_sd": 0.1843,
+          "lambda_mean": 1.5964,
+          "lambda_sd": 0.1917,
           "lambda_ci90": [
-            1.1933,
-            1.7939
+            1.2918,
+            1.9252
           ],
-          "b_mean": 1.2766,
-          "b_sd": 0.1042,
+          "b_mean": 1.1578,
+          "b_sd": 0.0943,
           "b_ci90": [
-            1.1099,
-            1.4514
+            1.0092,
+            1.3185
           ],
-          "corr_lambda_b": 0.2685
+          "corr_lambda_b": 0.2631
         },
         "THS_CRUST": {
-          "lambda_mean": 4.3328,
-          "lambda_sd": 0.3237,
+          "lambda_mean": 4.9295,
+          "lambda_sd": 0.3492,
           "lambda_ci90": [
-            3.822,
-            4.8721
+            4.3618,
+            5.5253
           ],
-          "b_mean": 1.1663,
-          "b_sd": 0.0624,
+          "b_mean": 1.2893,
+          "b_sd": 0.0651,
           "b_ci90": [
-            1.0658,
-            1.2706
+            1.1848,
+            1.3983
           ],
-          "corr_lambda_b": 0.2965
+          "corr_lambda_b": 0.2915
         },
         "FORELAND_DEEP": {
-          "lambda_mean": 1.716,
-          "lambda_sd": 0.1978,
+          "lambda_mean": 1.8359,
+          "lambda_sd": 0.2094,
           "lambda_ci90": [
-            1.4011,
-            2.0509
+            1.5027,
+            2.1951
           ],
-          "b_mean": 1.2619,
-          "b_sd": 0.0996,
+          "b_mean": 1.2704,
+          "b_sd": 0.098,
           "b_ci90": [
-            1.1011,
-            1.4278
+            1.1085,
+            1.4319
           ],
-          "corr_lambda_b": 0.2706
+          "corr_lambda_b": 0.2556
         }
       },
       "hyperparameters": {}
@@ -1292,54 +1786,54 @@
       {
         "zone_id": "MHT_W",
         "n_complete_events": 60.0,
-        "lambda_mle": 2.3602367037425753,
-        "lambda_sd": 0.3047052482234161,
+        "lambda_mle": 2.360454497786076,
+        "lambda_sd": 0.30473336531352885,
         "b_mle": 1.055,
         "b_sd": 0.13619991434162748,
-        "mmax_low": 8.35,
-        "mmax_mid": 8.65,
-        "mmax_high": 8.950000000000001
+        "mmax_low": 8.149999999999999,
+        "mmax_mid": 8.45,
+        "mmax_high": 8.75
       },
       {
         "zone_id": "MHT_C",
-        "n_complete_events": 35.0,
-        "lambda_mle": 1.6053352147229778,
-        "lambda_sd": 0.2713511773977283,
+        "n_complete_events": 36.0,
+        "lambda_mle": 1.6512214572819897,
+        "lambda_sd": 0.2752035762136649,
         "b_mle": 1.295,
-        "b_sd": 0.21889495197468578,
-        "mmax_low": 8.299999999999999,
-        "mmax_mid": 8.6,
-        "mmax_high": 8.9
+        "b_sd": 0.21583333333333332,
+        "mmax_low": 8.149999999999999,
+        "mmax_mid": 8.45,
+        "mmax_high": 8.75
       },
       {
         "zone_id": "MHT_E",
-        "n_complete_events": 44.0,
-        "lambda_mle": 1.8603157195321574,
-        "lambda_sd": 0.2804531469676453,
+        "n_complete_events": 45.0,
+        "lambda_mle": 1.9026752500861557,
+        "lambda_sd": 0.2836340798866038,
         "b_mle": 1.16,
-        "b_sd": 0.17487657985510288,
-        "mmax_low": 8.35,
-        "mmax_mid": 8.65,
-        "mmax_high": 8.950000000000001
+        "b_sd": 0.17292259025998372,
+        "mmax_low": 8.149999999999999,
+        "mmax_mid": 8.45,
+        "mmax_high": 8.75
       },
       {
         "zone_id": "THS_CRUST",
-        "n_complete_events": 94.0,
-        "lambda_mle": 3.9191359274004416,
-        "lambda_sd": 0.4042280062496975,
-        "b_mle": 1.135,
-        "b_sd": 0.11706631145037305,
+        "n_complete_events": 93.0,
+        "lambda_mle": 3.9026955708322975,
+        "lambda_sd": 0.40469067861914754,
+        "b_mle": 1.145,
+        "b_sd": 0.1187309690466337,
         "mmax_low": 7.0,
         "mmax_mid": 7.3,
         "mmax_high": 7.6
       },
       {
         "zone_id": "FORELAND_DEEP",
-        "n_complete_events": 40.0,
-        "lambda_mle": 1.7173234839290907,
-        "lambda_sd": 0.2715326844255747,
-        "b_mle": 1.18,
-        "b_sd": 0.18657438194993436,
+        "n_complete_events": 41.0,
+        "lambda_mle": 1.7874330306780197,
+        "lambda_sd": 0.2791501405249386,
+        "b_mle": 1.205,
+        "b_sd": 0.18818938307577032,
         "mmax_low": 6.9,
         "mmax_mid": 7.2,
         "mmax_high": 7.5
@@ -1937,6 +2431,484 @@
             8.65,
             8.6,
             8.65,
+            7.3,
+            7.2
+          ]
+        }
+      }
+    },
+    "sites_hazard_frozen2014": {
+      "Kathmandu": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.3467816397234946,
+          0.7165782569762386,
+          0.47285007968344084,
+          0.34508546126625717,
+          0.2151722958927313,
+          0.11276685995774946,
+          0.06454069308412824,
+          0.04237575479094096,
+          0.022766997193204463,
+          0.014506742680945608,
+          0.010238951189601553,
+          0.007724650941147144,
+          0.004968809034318996,
+          0.003514037582523303,
+          0.0026224323848711957,
+          0.001796208725688297,
+          0.0010527596972641454,
+          0.0006648904224096266,
+          0.0004414408594713585,
+          0.0002154257794330252,
+          0.00011534205705935015,
+          6.584330191991518e-05
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          0.9999999999999998,
+          0.9999999999460252,
+          0.9999999678956102,
+          0.9999787385459701,
+          0.9964412396031517,
+          0.9603250254569298,
+          0.8798227736587805,
+          0.6796527962470605,
+          0.5158386858258479,
+          0.4006727839477111,
+          0.320387534576168,
+          0.21998369191513034,
+          0.1611319698666872,
+          0.12288890568380861,
+          0.08589555011567962,
+          0.051276597445299776,
+          0.03269799510117999,
+          0.021830237745621428,
+          0.010713486360955704,
+          0.005750505037740106,
+          0.003286751862534909
+        ],
+        "pga_475_mean_curve": 0.683,
+        "pga_2475_mean_curve": 1.5542,
+        "pga_475_ci90": [
+          0.3381,
+          1.4339
+        ],
+        "pga_2475_ci90": [
+          0.6059,
+          2.6701
+        ],
+        "uhs_periods_s": [
+          0.0,
+          1.0
+        ],
+        "uhs_475_g": [
+          0.683,
+          0.5114
+        ],
+        "uhs_2475_g": [
+          1.5542,
+          1.2338
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.360454497786076,
+            1.6512214572819897,
+            1.9026752500861557,
+            3.9026955708322975,
+            1.7874330306780197
+          ],
+          "b": [
+            1.055,
+            1.295,
+            1.16,
+            1.145,
+            1.205
+          ],
+          "mmax": [
+            8.45,
+            8.45,
+            8.45,
+            7.3,
+            7.2
+          ]
+        }
+      },
+      "Pokhara": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.2243277918877085,
+          0.6357529503322187,
+          0.4135388426671962,
+          0.2988185871983932,
+          0.1839200211536079,
+          0.09525598911871834,
+          0.05427511250843944,
+          0.03548387665765858,
+          0.01862690813429123,
+          0.01135353698819527,
+          0.007555475658138406,
+          0.005337032080016067,
+          0.0030085346848844987,
+          0.0018952845363526868,
+          0.0012879284268737293,
+          0.0007958139156758104,
+          0.00042189204799284786,
+          0.00025385417094544327,
+          0.00016486788305007614,
+          7.960266037578363e-05,
+          4.2801590461237276e-05,
+          2.4609966370368223e-05
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          0.9999999999999843,
+          0.9999999989525866,
+          0.9999996754834692,
+          0.9998985557384572,
+          0.9914583361157316,
+          0.9337126119530685,
+          0.8303798634277468,
+          0.6059767679050512,
+          0.4331592332827958,
+          0.31461447094780515,
+          0.2342132972831249,
+          0.1396592387855351,
+          0.09041263450350212,
+          0.06236677197761997,
+          0.03900944252044991,
+          0.020873667512686267,
+          0.012612495852914796,
+          0.008209510548152554,
+          0.003972222787436475,
+          0.0021377911855784415,
+          0.0012297415658886202
+        ],
+        "pga_475_mean_curve": 0.4753,
+        "pga_2475_mean_curve": 1.0192,
+        "pga_475_ci90": [
+          0.2956,
+          0.7652
+        ],
+        "pga_2475_ci90": [
+          0.5272,
+          1.5882
+        ],
+        "uhs_periods_s": [
+          0.0,
+          1.0
+        ],
+        "uhs_475_g": [
+          0.4753,
+          0.3693
+        ],
+        "uhs_2475_g": [
+          1.0192,
+          0.9128
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.360454497786076,
+            1.6512214572819897,
+            1.9026752500861557,
+            3.9026955708322975,
+            1.7874330306780197
+          ],
+          "b": [
+            1.055,
+            1.295,
+            1.16,
+            1.145,
+            1.205
+          ],
+          "mmax": [
+            8.45,
+            8.45,
+            8.45,
+            7.3,
+            7.2
+          ]
+        }
+      },
+      "Biratnagar": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.1399618202130342,
+          0.5947771632430989,
+          0.3733275605756701,
+          0.25732232825215623,
+          0.14336026866100968,
+          0.062285729382414334,
+          0.030060498213560473,
+          0.01740703430688732,
+          0.007783857724542526,
+          0.0042988366381914635,
+          0.0026787486866190397,
+          0.0018064518961175982,
+          0.000959608431726213,
+          0.0005845732593123135,
+          0.0003901073960362909,
+          0.00023896634376752266,
+          0.0001286177578406572,
+          8.010894229126616e-05,
+          5.429469710074652e-05,
+          2.8655146418740104e-05,
+          1.671483959053154e-05,
+          1.0314432457929557e-05
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          0.9999999999998785,
+          0.9999999921784104,
+          0.9999974158564304,
+          0.9992291474386096,
+          0.9555898161174647,
+          0.7775437688541986,
+          0.5811957765308902,
+          0.3223964429855921,
+          0.1934116434827442,
+          0.12535521437232044,
+          0.08636359663196014,
+          0.04684755189223444,
+          0.028805637108837767,
+          0.019316370902203728,
+          0.011877219494214386,
+          0.0064102539876287334,
+          0.003997436010856226,
+          0.0027110532946110766,
+          0.0014317314141836235,
+          0.0008353928444674308,
+          0.0005155886613583682
+        ],
+        "pga_475_mean_curve": 0.2795,
+        "pga_2475_mean_curve": 0.5906,
+        "pga_475_ci90": [
+          0.1082,
+          0.4815
+        ],
+        "pga_2475_ci90": [
+          0.1953,
+          1.0608
+        ],
+        "uhs_periods_s": [
+          0.0,
+          1.0
+        ],
+        "uhs_475_g": [
+          0.2795,
+          0.4375
+        ],
+        "uhs_2475_g": [
+          0.5906,
+          1.0458
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.360454497786076,
+            1.6512214572819897,
+            1.9026752500861557,
+            3.9026955708322975,
+            1.7874330306780197
+          ],
+          "b": [
+            1.055,
+            1.295,
+            1.16,
+            1.145,
+            1.205
+          ],
+          "mmax": [
+            8.45,
+            8.45,
+            8.45,
+            7.3,
+            7.2
+          ]
+        }
+      },
+      "Dhangadhi": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.4884425082441202,
+          0.8927672561066038,
+          0.6279063545660756,
+          0.4777755333960968,
+          0.31473851007852477,
+          0.17637950304208955,
+          0.1064335637014141,
+          0.07234818032041707,
+          0.040214447074161205,
+          0.025683400223009814,
+          0.01782798203989996,
+          0.01309848967147816,
+          0.007934986048725268,
+          0.005330032629147369,
+          0.0038346470432270917,
+          0.002551144692669701,
+          0.0014922190954107797,
+          0.0009688515222804744,
+          0.0006688065688130035,
+          0.0003545042563914494,
+          0.00020437158815605347,
+          0.00012416270971662654
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          1.0,
+          0.9999999999999768,
+          0.9999999999578074,
+          0.9999998536003321,
+          0.9998521001425543,
+          0.9951154503351256,
+          0.9731478400452536,
+          0.8661080775982936,
+          0.7231197041523001,
+          0.5899183947914436,
+          0.48051870952366704,
+          0.32749740073548295,
+          0.23394524606049838,
+          0.1744722103455295,
+          0.11975696599498697,
+          0.07189550927496169,
+          0.04728795383701323,
+          0.03288738137233893,
+          0.017569045296990216,
+          0.0101665471081267,
+          0.006188904828813624
+        ],
+        "pga_475_mean_curve": 0.8314,
+        "pga_2475_mean_curve": 1.8849,
+        "pga_475_ci90": [
+          0.4874,
+          1.2594
+        ],
+        "pga_2475_ci90": [
+          0.9809,
+          2.73
+        ],
+        "uhs_periods_s": [
+          0.0,
+          1.0
+        ],
+        "uhs_475_g": [
+          0.8314,
+          0.9807
+        ],
+        "uhs_2475_g": [
+          1.8849,
+          2.5764
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.360454497786076,
+            1.6512214572819897,
+            1.9026752500861557,
+            3.9026955708322975,
+            1.7874330306780197
+          ],
+          "b": [
+            1.055,
+            1.295,
+            1.16,
+            1.145,
+            1.205
+          ],
+          "mmax": [
+            8.45,
+            8.45,
+            8.45,
             7.3,
             7.2
           ]
@@ -4629,121 +5601,105 @@
       },
       "gamma_poisson_baseline": {
         "n_obs_cells": 180,
-        "lppd": -341.89,
-        "elpd_loo": -394.97,
-        "se_elpd_loo": 71.87,
-        "p_loo": 53.08,
-        "max_pareto_k": 0.4956,
+        "lppd": -329.14,
+        "elpd_loo": -373.34,
+        "se_elpd_loo": 61.58,
+        "p_loo": 44.2,
+        "max_pareto_k": 0.483,
         "frac_pareto_k_lt_0p7": 1.0,
-        "elpd_waic": -394.98,
-        "se_elpd_waic": 72.26,
-        "p_waic": 53.08
+        "elpd_waic": -373.98,
+        "se_elpd_waic": 62.19,
+        "p_waic": 44.84
       },
-      "delta_elpd_loo_hier_minus_base": 132.14,
-      "se_delta_elpd_loo": 57.76,
+      "delta_elpd_loo_hier_minus_base": 110.51,
+      "se_delta_elpd_loo": 48.57,
       "hierarchical_preferred": true
     },
     "csep_prospective_validation": {
+      "evaluation_design": "pseudo-prospective",
+      "freeze_cutoff_utc": "2014-12-31T23:59:59Z",
       "test_window": "2015-2025",
       "declustered_mainshock_evaluation": {
         "bayesian_hierarchical": {
-          "n_obs_events": 131,
-          "forecast_mean_events": 121.15,
+          "n_obs_events": 133,
+          "forecast_mean_events": 123.95,
           "forecast_ci95_events": [
-            92,
-            155
+            95,
+            154
           ],
-          "N_test_delta1": 0.2625,
-          "N_test_delta2": 0.7595,
+          "N_test_delta1": 0.2765,
+          "N_test_delta2": 0.75,
           "N_test_pass": true,
-          "L_test_gamma": 0.1135,
+          "L_test_gamma": 0.109,
           "L_test_pass": true,
-          "S_test_gamma": 0.98,
+          "S_test_gamma": 0.9765,
           "S_test_pass": true,
-          "joint_log_score": -297.826,
-          "crps_space_mag": 0.06881,
-          "crps_spatial": 0.4442
+          "joint_log_score": -301.724,
+          "crps_space_mag": 0.06974,
+          "crps_spatial": 0.45101
         },
         "classical_logic_tree": {
-          "n_obs_events": 131,
-          "forecast_mean_events": 125.89,
+          "n_obs_events": 133,
+          "forecast_mean_events": 127.22,
           "forecast_ci95_events": [
             105,
-            148
+            150
           ],
-          "N_test_delta1": 0.3465,
-          "N_test_delta2": 0.6845,
+          "N_test_delta1": 0.3215,
+          "N_test_delta2": 0.7115,
           "N_test_pass": true,
-          "L_test_gamma": 0.2385,
+          "L_test_gamma": 0.2295,
           "L_test_pass": true,
-          "S_test_gamma": 0.9675,
+          "S_test_gamma": 0.9865,
           "S_test_pass": true,
-          "joint_log_score": -298.997,
-          "crps_space_mag": 0.06859,
-          "crps_spatial": 0.44197
+          "joint_log_score": -302.773,
+          "crps_space_mag": 0.06952,
+          "crps_spatial": 0.44921
         },
         "uniform_poisson_null": {
-          "n_obs_events": 131,
-          "forecast_mean_events": 126.35,
+          "n_obs_events": 133,
+          "forecast_mean_events": 127.94,
           "forecast_ci95_events": [
-            105,
-            149
+            107,
+            150
           ],
-          "N_test_delta1": 0.352,
-          "N_test_delta2": 0.677,
+          "N_test_delta1": 0.3225,
+          "N_test_delta2": 0.701,
           "N_test_pass": true,
-          "L_test_gamma": 0.074,
+          "L_test_gamma": 0.053,
           "L_test_pass": true,
           "S_test_gamma": 0.0,
           "S_test_pass": false,
-          "joint_log_score": -331.068,
-          "crps_space_mag": 0.07494,
-          "crps_spatial": 0.50685
+          "joint_log_score": -336.256,
+          "crps_space_mag": 0.07635,
+          "crps_spatial": 0.51758
         }
       },
       "full_undeclustered_evaluation": {
         "bayesian_etas": {
           "n_obs_events": 538,
-          "forecast_mean_events": 313.19,
+          "forecast_mean_events": 313.04,
           "forecast_ci95_events": [
-            206,
-            495
+            203,
+            494
           ],
-          "N_test_delta1": 0.017,
-          "N_test_delta2": 0.983,
+          "N_test_delta1": 0.0155,
+          "N_test_delta2": 0.9845,
           "N_test_pass": false,
-          "L_test_gamma": 0.0045,
+          "L_test_gamma": 0.005,
           "L_test_pass": false,
-          "S_test_gamma": 0.9915,
+          "S_test_gamma": 0.9895,
           "S_test_pass": true,
-          "joint_log_score": -1203.833,
-          "crps_space_mag": 0.32573,
-          "crps_spatial": 2.25119
+          "joint_log_score": -1203.159,
+          "crps_space_mag": 0.32521,
+          "crps_spatial": 2.24699
         },
         "bayesian_stationary_poisson": {
           "n_obs_events": 538,
-          "forecast_mean_events": 121.15,
+          "forecast_mean_events": 123.95,
           "forecast_ci95_events": [
-            92,
-            155
-          ],
-          "N_test_delta1": 0.0,
-          "N_test_delta2": 1.0,
-          "N_test_pass": false,
-          "L_test_gamma": 0.0,
-          "L_test_pass": false,
-          "S_test_gamma": 0.997,
-          "S_test_pass": true,
-          "joint_log_score": -1509.032,
-          "crps_space_mag": 0.33454,
-          "crps_spatial": 2.31651
-        },
-        "classical_stationary_poisson": {
-          "n_obs_events": 538,
-          "forecast_mean_events": 125.89,
-          "forecast_ci95_events": [
-            105,
-            148
+            95,
+            154
           ],
           "N_test_delta1": 0.0,
           "N_test_delta2": 1.0,
@@ -4752,14 +5708,32 @@
           "L_test_pass": false,
           "S_test_gamma": 1.0,
           "S_test_pass": true,
-          "joint_log_score": -1563.07,
-          "crps_space_mag": 0.3336,
-          "crps_spatial": 2.30864
+          "joint_log_score": -1499.105,
+          "crps_space_mag": 0.33374,
+          "crps_spatial": 2.31088
+        },
+        "classical_stationary_poisson": {
+          "n_obs_events": 538,
+          "forecast_mean_events": 127.22,
+          "forecast_ci95_events": [
+            105,
+            150
+          ],
+          "N_test_delta1": 0.0,
+          "N_test_delta2": 1.0,
+          "N_test_pass": false,
+          "L_test_gamma": 0.0,
+          "L_test_pass": false,
+          "S_test_gamma": 1.0,
+          "S_test_pass": true,
+          "joint_log_score": -1548.43,
+          "crps_space_mag": 0.33279,
+          "crps_spatial": 2.3037
         }
       },
       "hypothesis_H2_and_clustering_forecast_check": {
-        "ig_bayes_vs_classical_bits_per_event": 0.0129,
-        "ig_bayes_vs_uniform_bits_per_event": 0.3661,
+        "ig_bayes_vs_classical_bits_per_event": 0.0114,
+        "ig_bayes_vs_uniform_bits_per_event": 0.3746,
         "crps_bayes_lt_classical_declustered": false,
         "H2a_supported": false,
         "H2b_supported": true,
@@ -5504,7 +6478,7 @@
     "metrics_source_mode": "prod",
     "results_json": "D:\\projects\\bayesian_earthquake_sim\\results\\prod\\results.json",
     "doi_verification": {
-      "n_verified": 47,
+      "n_verified": 52,
       "n_flagged": 2,
       "flagged": [
         {
@@ -5533,15 +6507,16 @@
       "compiler": "tectonic (.venv)",
       "return_code": 0,
       "pdf_path": "D:\\projects\\bayesian_earthquake_sim\\paper\\main.pdf",
-      "pdf_size_bytes": 877503
+      "pdf_size_bytes": 894295
     }
   },
   "derived": {
     "sbc_min_ks_pvalue": 0.3078,
     "sbc_max_ks_pvalue": 0.982,
-    "min_ess_across_all_models": 735.3,
+    "min_ess_across_all_models": 631.2,
     "regional_hier_lambda_m45": 11.43,
     "regional_hier_lambda_m46_equiv": 8.47,
+    "frozen_vs_full_ktm_pga475_shift_pct": 5.66,
     "zone_b_min_max": [
       1.2587,
       1.3564
@@ -5579,8 +6554,8 @@
       ]
     },
     "n_csep_mag_bins": 7,
-    "etas_minus_poisson_full_logscore_nats": 305.2,
-    "csep_crps_rel_diff_pct": 0.5,
+    "etas_minus_poisson_full_logscore_nats": 295.95,
+    "csep_crps_rel_diff_pct": 0.4,
     "sens_prior_mmax_max_abs_pct_ktm": 1.33,
     "site_ci90_widths_475_g": {
       "Kathmandu": 0.3957,

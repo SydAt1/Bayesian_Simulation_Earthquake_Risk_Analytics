@@ -2,25 +2,34 @@
 
 \begin{table}[htbp]
 \centering
-\caption{Time-varying magnitude of completeness ($M_c$) estimates across historical-to-modern epochs (top, Gardner--Knopoff mainshocks) and posterior recurrence parameters across the five Himalayan tectonic zones (bottom, $M_w \geq 4.5$, 90\% credible intervals).}
+\caption{Time-varying completeness $M_c(t)$ and zone recurrence posteriors ($M_w \geq 4.5$, 90\% credible intervals), strictly separating the \textbf{Frozen-2014} dataset (1900--2014, $T_{\mathrm{freeze}} = \text{31 Dec 2014}$, used in all pseudo-prospective 2015--2025 evaluations; Panels A and B) from the clearly labeled \textbf{Non-Frozen Full} retrospective model (1900--2025; Panel C).}
 \label{tab:mc_zones}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Observational Epoch} & \textbf{Events ($N$)} & \textbf{Stepp (1972)} & \textbf{MAXC+0.2} & \textbf{MBS} & \textbf{Bayesian $M_{c,90}$ ($\mu_c$)} \\
+\multicolumn{6}{l}{\textit{Panel A: Strictly Frozen Pre-2015 Epoch Completeness $M_c(t)$ (1900--2014 GK Mainshocks, Zero Post-2014 Leakage)}} \\
+\textbf{Frozen Epoch} & \textbf{Events ($N$)} & \textbf{Stepp (1972)} & \textbf{MAXC+0.2} & \textbf{MBS} & \textbf{Bayesian $M_{c,90}$ ($\mu_c$)} \\
 \midrule
-1900--1963 & 31 & 5.00 & $6.03 \pm 0.17$ & $5.71 \pm 0.33$ & $6.38 \pm 0.23$ ($5.89$) \\
-1964--1993 & 194 & 5.00 & $5.11 \pm 0.08$ & $5.02 \pm 0.13$ & $5.16 \pm 0.07$ ($4.89$) \\
-1994--2009 & 317 & 4.50 & $4.73 \pm 0.08$ & $4.47 \pm 0.12$ & $4.74 \pm 0.05$ ($4.48$) \\
-2010--2025 & 345 & 4.00 & $4.64 \pm 0.08$ & $4.48 \pm 0.13$ & $4.69 \pm 0.07$ ($4.37$) \\
+1900--1963 & 31 & 5.50 & $6.06 \pm 0.19$ & $5.76 \pm 0.30$ & $6.39 \pm 0.23$ ($5.90$) \\
+1964--1993 & 194 & 5.00 & $5.11 \pm 0.08$ & $4.99 \pm 0.13$ & $5.16 \pm 0.07$ ($4.89$) \\
+1994--2009 & 317 & 4.00 & $4.73 \pm 0.08$ & $4.46 \pm 0.12$ & $4.74 \pm 0.05$ ($4.48$) \\
+2010--2014 & 80 & 4.00 & $4.60 \pm 0.08$ & $4.49 \pm 0.15$ & $4.50 \pm 0.08$ ($4.36$) \\
 \midrule
+\multicolumn{6}{l}{\textit{Panel B: Strictly Frozen Pre-2015 Zone Posteriors (1900--2014, Frozen Zones \& Pre-2015 $M_{\max}$ Priors)}} \\
 \textbf{Tectonic Zone} & \textbf{Area ($\mathrm{km}^2$)} & \textbf{$N_{\mathrm{GK}}$ ($M_w\geq 4.5$)} & \textbf{$\lambda_z$ ($\mathrm{yr}^{-1}$, 90\% CI)} & \textbf{$b_z$ (90\% CI)} & \textbf{$M_{\max,z}$ (90\% CI)} \\
 \midrule
-\texttt{MHT\_W} & 68,258 & 149 & $2.78$ $[2.30, 3.32]$ & $1.26$ $[1.12, 1.39]$ & $8.64$ $[8.26, 8.99]$ \\
-\texttt{MHT\_C} & 62,132 & 89 & $1.64$ $[1.31, 2.02]$ & $1.36$ $[1.22, 1.52]$ & $8.60$ $[8.23, 8.97]$ \\
-\texttt{MHT\_E} & 42,514 & 73 & $1.30$ $[1.02, 1.62]$ & $1.35$ $[1.21, 1.52]$ & $8.65$ $[8.30, 9.00]$ \\
-\texttt{THS\_CRUST} & 206,469 & 219 & $4.16$ $[3.54, 4.89]$ & $1.28$ $[1.16, 1.40]$ & $7.27$ $[6.92, 7.70]$ \\
-\texttt{FORELAND\_DEEP} & 189,419 & 81 & $1.56$ $[1.24, 1.92]$ & $1.35$ $[1.21, 1.51]$ & $7.22$ $[6.95, 7.60]$ \\
+\texttt{MHT\_W} (Frozen) & 68,258 & 116 & $2.77$ $[2.25, 3.37]$ & $1.23$ $[1.10, 1.36]$ & $8.44$ $[8.12, 8.76]$ \\
+\texttt{MHT\_C} (Frozen) & 64,021 & 66 & $1.53$ $[1.19, 1.92]$ & $1.31$ $[1.18, 1.47]$ & $8.44$ $[8.11, 8.76]$ \\
+\texttt{MHT\_E} (Frozen) & 44,556 & 62 & $1.40$ $[1.07, 1.78]$ & $1.30$ $[1.16, 1.45]$ & $8.45$ $[8.12, 8.76]$ \\
+\texttt{THS\_CRUST} (Frozen) & 202,538 & 169 & $3.92$ $[3.26, 4.66]$ & $1.26$ $[1.14, 1.38]$ & $7.27$ $[6.93, 7.68]$ \\
+\texttt{FORELAND\_DEEP} (Frozen) & 189,419 & 67 & $1.67$ $[1.31, 2.08]$ & $1.31$ $[1.17, 1.47]$ & $7.22$ $[6.95, 7.62]$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel C: Non-Frozen Full-Catalog Zone Posteriors (1900--2025, Post-2015 Supercycle $M_{\max}$ Priors)}} \\
+\texttt{MHT\_W} (Full) & 68,258 & 149 & $2.78$ $[2.30, 3.32]$ & $1.26$ $[1.12, 1.39]$ & $8.64$ $[8.26, 8.99]$ \\
+\texttt{MHT\_C} (Full) & 62,132 & 89 & $1.64$ $[1.31, 2.02]$ & $1.36$ $[1.22, 1.52]$ & $8.60$ $[8.23, 8.97]$ \\
+\texttt{MHT\_E} (Full) & 42,514 & 73 & $1.30$ $[1.02, 1.62]$ & $1.35$ $[1.21, 1.52]$ & $8.65$ $[8.30, 9.00]$ \\
+\texttt{THS\_CRUST} (Full) & 206,469 & 219 & $4.16$ $[3.54, 4.89]$ & $1.28$ $[1.16, 1.40]$ & $7.27$ $[6.92, 7.70]$ \\
+\texttt{FORELAND\_DEEP} (Full) & 189,419 & 81 & $1.56$ $[1.24, 1.92]$ & $1.35$ $[1.21, 1.51]$ & $7.22$ $[6.95, 7.60]$ \\
 \bottomrule
 \end{tabular}%
 }

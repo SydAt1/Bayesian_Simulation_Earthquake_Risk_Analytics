@@ -21,6 +21,7 @@ def test_phase6_outputs_and_traceability():
 
     for tname in [
         "table1_mc_zones.tex",
+        "table_freeze_protocol.tex",
         "table2_site_hazard.tex",
         "table3_sobol_indices.tex",
         "table4_csep_loo_validation.tex",
@@ -60,3 +61,5 @@ def test_phase6_outputs_and_traceability():
     assert len(audit_rep["unmatched_table_numbers"]) == 0
     assert audit_rep["n_literal_numbers_in_main_tex"] == 0
     assert len(audit_rep["em_dash_lines_in_main_tex"]) == 0
+    assert len(audit_rep["unprefixed_prospective_lines"]) == 0
+    assert res["phase2"]["frozen_2014"]["mc_comparison_gk"][-1]["end_year"] == 2014

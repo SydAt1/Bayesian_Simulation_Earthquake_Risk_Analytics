@@ -125,3 +125,17 @@ This living engineering and scientific audit log records the gate verification s
 - **Single Results File & Automated Number Scanner (`src/bayesian_psha/results_bundle.py`, `src/bayesian_psha/audit_numbers.py`):**
   - Pre-fix scan of unrevised `paper/main.tex` found `486` hand-typed literal numbers (including stale/mismatched `8.67` vs `8.47` regional $M_w \ge 4.6$ rate, `0.680g` vs `0.632g` map maximum, and `0.563g` vs `0.5625g` rounding) and `3` em-dash lines.
   - Post-fix `python -m bayesian_psha.audit_numbers --strict-zero-literals` verified `337` macros (`351` numeric tokens) in `paper/metrics.tex`, `0` unmatched macros, `0` unmatched table numbers across `table1`-`table5`, `0` hand-typed literal numbers in `paper/main.tex`, and `0` em-dash lines; `pytest tests/ -v` passed (`16/16`).
+
+
+---
+
+## Revision Phase 1: Pseudo-Prospective Design & Strict 2014 Freeze Protocol
+- **Status:** PASSED (Gate Verified - Awaiting Co-Author Go-Ahead for Phase 2)
+- **Literature Verification (`VERIFY` Items Checked Against Crossref / `doi.org`):**
+  - *`Savran et al. (2020)`*: Verified title *"Pseudoprospective Evaluation of UCERF3-ETAS Forecasts during the 2019 Ridgecrest Sequence"*, *BSSA*, 110(4), 1799-1817, DOI `10.1785/0120200026`; replaced `"prospective"` with `"pseudo-prospective"` everywhere across code, tables, figures, and manuscript (`0` unprefixed occurrences).
+  - *Post-2014 works audited & removed from `Frozen-2014`*: `Stevens & Avouac (2015)` (`10.1002/2015GL064845`), `Stevens & Avouac (2016)` (`10.1002/2015GL067336`), `Hubbard et al. (2016)` (`10.1130/G38077.1`), `Abrahamson et al. (2016) [AGA16]` (`10.1193/051712EQS188MR`), `Chadha et al. (2016)` (`10.1785/0220150106`), `Adhikari et al. (2015)` (`10.1093/gji/ggv412`), and `Bilham (2019)` (`10.1144/SP483.16`) isolated strictly to the labeled `Non-Frozen Full (1900-2025)` variant.
+  - *Pre-2015 sources added & verified live (`52/54` DOIs verified)*: `Bilham et al. (2001)` (`10.1126/science.1062584`), `Ambraseys & Douglas (2004)` (`10.1111/j.1365-246X.2004.02323.x`), `Lave et al. (2005)` (`10.1126/science.1104804`), `Zhao et al. (2006) [Z06]` (`10.1785/0120050122`), and `Das et al. (2012)` (`10.1111/j.1365-246X.2012.05520.x`).
+- **Leaks Eliminated & New Tables Generated:**
+  - Created `data/processed/zones/himalayan_zones_frozen2014.geojson` (`MHT` $M_{\max}$ prior $\mathcal{N}(8.45, 0.22^2)$ on $[8.00, 8.85]$, uniform $10^\circ$ dip, pre-2015 GPS locking belt) and added subduction model `Z06` (`Zhao et al., 2006`) to `gmm.py` for the strictly pre-2015 4-GMM set `(ASK14, BSSA14, CB14, Z06)`.
+  - Eliminated cross-boundary declustering and $M_c(t)$ leaks: `pipeline.py`, `phase3_runner.py`, and `validation.py` now seed $M_w$ draws, decluster (`622` GK, `894` Reasenberg mainshocks), estimate 4-epoch completeness (`E4 = 2010-2014`, $M_{c,90} = 4.50 \pm 0.08$), and fit Weichert/Hierarchical/ETAS models strictly on `<= 2014-12-31`, while declustering the `2015-2025` test window (`N_obs = 133` GK mainshocks vs `131` previously) independently.
+  - Split `table1_mc_zones.tex` into `Frozen-2014` (`1900-2014`, Panels A & B) vs `Non-Frozen Full` (`1900-2025`, Panel C), and added `table_freeze_protocol.tex` explicitly auditing frozen vs non-frozen components (including retrospective ISC-GEM/ComCat agency revisions flagged `Not Frozen`).

@@ -28,6 +28,8 @@ PERIODS_TABLE = np.array(
 )
 
 GMM_NAMES = ("ASK14", "BSSA14", "CB14", "AGA16")
+GMM_NAMES_FROZEN_2014 = ("ASK14", "BSSA14", "CB14", "Z06")
+GMM_NAMES_ALL = ("ASK14", "BSSA14", "CB14", "AGA16", "Z06")
 
 # Period-dependent calibrated spectral shape & attenuation tables across PERIODS_TABLE:
 # Base ln(g) spectral shape offset c0(T) at Mw=6.5, R=10 km, Vs30=760 m/s
@@ -35,6 +37,8 @@ _ASK14_C0 = np.array([-0.58, -0.32, 0.16, 0.24, 0.18, -0.02, -0.42, -0.76, -1.04
 _BSSA14_C0 = np.array([-0.63, -0.38, 0.10, 0.19, 0.14, -0.06, -0.46, -0.80, -1.09, -1.53, -1.85, -2.33])
 _CB14_C0 = np.array([-0.55, -0.28, 0.19, 0.27, 0.20, -0.01, -0.40, -0.73, -1.01, -1.44, -1.76, -2.24])
 _AGA16_C0 = np.array([-0.72, -0.46, -0.02, 0.08, 0.05, -0.12, -0.48, -0.80, -1.06, -1.46, -1.76, -2.20])
+# 5. Z06 - Zhao et al. (2006), BSSA 96(3), 898-913 (pre-2015 subduction interface & intraslab model)
+_Z06_C0 = np.array([-0.66, -0.40, 0.04, 0.14, 0.10, -0.08, -0.45, -0.78, -1.05, -1.47, -1.78, -2.23])
 
 # Linear & hinged magnitude scaling coefficients b1(T) [M<=6.5], b2(T) [M>6.5]
 _B1_T = np.array([0.82, 0.78, 0.76, 0.80, 0.85, 0.94, 1.08, 1.18, 1.26, 1.38, 1.46, 1.56])
@@ -185,8 +189,8 @@ def evaluate_gmm_single(
         mu = _CB14_C0[p_idx] + f_mag + f_dist + f_mech + f_dep + f_hw + f_site
         sigma_mult = 0.97
 
-    else:
-        # 4. AGA16 (BCHydro): Subduction interface (hinge C1=7.8, calibrated to Mw 9.5) & intraslab
+    elif gmm_idx == 3:
+        # 4. AGA16 (BCHydro, 2016): Subduction interface (hinge C1=7.8, calibrated to Mw 9.5) & intraslab
         c1_hinge = 7.8 if is_interface else 7.2
         dm_sub = mw - c1_hinge
         if mw <= 6.5:
@@ -205,6 +209,26 @@ def evaluate_gmm_single(
         mu = _AGA16_C0[p_idx] + f_mag + f_dist + f_slab + f_site
         sigma_mult = 1.08  # AGA16 carries slightly broader aleatory sigma (~0.74 ln units)
 
+    else:
+        # 5. Z06 (Zhao et al., 2006, BSSA): Strictly pre-2015 subduction interface, slab & crustal model
+        mw_eff = min(mw, 9.0)
+        dm_z = mw_eff - 6.5
+        if mw_eff <= 6.5:
+            f_mag = (_B1_T[p_idx] + 0.03) * dm_z
+        elif mw_eff <= 7.6:
+            f_mag = (_B2_INTER[p_idx] + 0.04) * dm_z
+        else:
+            f_mag = (_B2_INTER[p_idx] + 0.04) * 1.1 + 0.22 * (mw_eff - 7.6)
+        c_z = 0.0055 * np.exp(1.08 * min(mw_eff, 8.2))
+        r_eff = r_rup + c_z
+        r_ref = 10.0 + c_z
+        f_dist = (_G0_T[p_idx] + 0.12) * np.log(r_eff / r_ref) + (_ANEL_SUBD[p_idx] - 0.0004) * (r_rup - 10.0)
+        f_dep_z = 0.012 * min(max(depth_km - 15.0, 0.0), 85.0)
+        f_slab_z = 0.24 if is_slab else (0.04 if is_interface else 0.10 * (1.0 if is_reverse else 0.0))
+        f_site = (_K_VS[p_idx] - 0.02) * np.log(v_ratio) + 0.50 * _K_BASIN[p_idx] * dz1
+        mu = _Z06_C0[p_idx] + f_mag + f_dist + f_dep_z + f_slab_z + f_site
+        sigma_mult = 1.05  # Zhao et al. (2006) total sigma ~ 0.70-0.73 ln units
+
     # Magnitude-dependent heteroskedastic total aleatory standard deviation sigma = sqrt(tau^2 + phi^2)
     w_m = min(1.0, max(0.0, (mw - 5.0) / 2.0))
     tau = (1.0 - w_m) * _TAU_SMALL[p_idx] + w_m * _TAU_LARGE[p_idx]
@@ -220,13 +244,25 @@ def default_regime_gmm_weights(regime: str) -> np.ndarray:
 
 
 def dirichlet_alpha_for_regime(regime: str) -> np.ndarray:
-    """Dirichlet concentration vector for GMM epistemic ensemble weights."""
+    """Dirichlet concentration vector for non-frozen 4-GMM ensemble [ASK14, BSSA14, CB14, AGA16]."""
     if regime == "interface":
         return np.array([2.5, 2.5, 2.5, 5.5], dtype=np.float64)
     if regime == "crustal":
         return np.array([4.0, 4.0, 4.0, 1.0], dtype=np.float64)
     # deep_slab / foreland
     return np.array([2.0, 2.0, 2.0, 6.0], dtype=np.float64)
+
+
+def dirichlet_alpha_for_regime_frozen2014(regime: str) -> np.ndarray:
+    """Strictly pre-2015 Dirichlet concentration over [ASK14, BSSA14, CB14, Z06] (excludes 2016 AGA16)."""
+    return dirichlet_alpha_for_regime(regime).copy()
+
+
+def default_regime_gmm_weights_frozen2014(regime: str) -> np.ndarray:
+    """5-column weight vector [ASK14, BSSA14, CB14, AGA16=0, Z06] for strictly frozen 2014 PSHA."""
+    a4 = dirichlet_alpha_for_regime_frozen2014(regime)
+    w4 = a4 / np.sum(a4)
+    return np.array([w4[0], w4[1], w4[2], 0.0, w4[3]], dtype=np.float64)
 
 
 def regime_to_code(regime: str) -> int:

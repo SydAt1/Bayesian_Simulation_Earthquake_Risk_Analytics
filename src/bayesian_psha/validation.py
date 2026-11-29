@@ -22,6 +22,7 @@ from scipy import special, stats
 from shapely.geometry import Point
 
 from bayesian_psha.classical_psha import truncated_gr_bin_probs
+from bayesian_psha.declustering import decluster_catalog
 from bayesian_psha.etas_renewal import simulate_etas_catalog_single
 from bayesian_psha.sbc_diagnostics import OKABE_ITO
 from bayesian_psha.zones import TectonicZone
@@ -243,7 +244,7 @@ def evaluate_csep_prospective_forecasts(
     n_sim: int = 2000,
     seed: int = 20261126,
 ) -> dict[str, Any]:
-    """Run CSEP N-test, L-test, S-test, joint Log-Score, Information Gain, and CRPS on 2015-2025."""
+    """Run pseudo-prospective CSEP N-test, L-test, S-test, joint Log-Score, Information Gain, and CRPS on 2015-2025."""
     if mag_bins is None:
         mag_bins = [4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.8]
     m_edges = np.asarray(mag_bins, dtype=np.float64)
@@ -302,15 +303,12 @@ def evaluate_csep_prospective_forecasts(
             obs_sm[ila * n_lon + ilo, im] += 1
         return obs_sm.ravel(), np.sum(obs_sm, axis=1)
 
-    # Extract strictly out-of-sample 2015-2025 test catalogs (Declustered GK Mainshocks & Full Undeclustered)
-    test_mask = (
-        df_cat["in_study_bbox"]
-        & (df_cat["year"] >= test_start_year)
-        & (df_cat["year"] <= test_end_year)
-        & (df_cat["mw_mean"] >= m_edges[0])
-    )
-    df_test_gk = df_cat[test_mask & df_cat["is_mainshock_gk"]].copy()
-    df_test_full = df_cat[test_mask].copy()
+    # Extract strictly out-of-sample 2015-2025 test catalogs (declustered independently on >=2015 to prevent cross-boundary leakage)
+    df_post_cutoff = df_cat[(df_cat["year"] >= test_start_year) & (df_cat["year"] <= test_end_year)].copy()
+    df_post_decl = decluster_catalog(df_post_cutoff, mag_col="mw_mean")
+    test_mask = df_post_decl["in_study_bbox"] & (df_post_decl["mw_mean"] >= m_edges[0])
+    df_test_gk = df_post_decl[test_mask & df_post_decl["is_mainshock_gk"]].copy()
+    df_test_full = df_post_decl[test_mask].copy()
 
     obs_gk_sm, obs_gk_s = _bin_catalog_events(df_test_gk)
     obs_full_sm, obs_full_s = _bin_catalog_events(df_test_full)
@@ -514,6 +512,8 @@ def evaluate_csep_prospective_forecasts(
     }
 
     return {
+        "evaluation_design": "pseudo-prospective",
+        "freeze_cutoff_utc": f"{test_start_year - 1}-12-31T23:59:59Z",
         "test_window": f"{test_start_year}-{test_end_year}",
         "declustered_mainshock_evaluation": {
             "bayesian_hierarchical": res_bayes_gk,

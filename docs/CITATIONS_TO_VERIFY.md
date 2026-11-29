@@ -1,7 +1,7 @@
 # Citations & DOI Verification Audit (`CITATIONS_TO_VERIFY.md`)
 
-- **Total BibTeX Entries Audited:** 49
-- **Programmatically Verified via `https://doi.org/api/handles/<DOI>` (`responseCode == 1`):** 47
+- **Total BibTeX Entries Audited:** 54
+- **Programmatically Verified via `https://doi.org/api/handles/<DOI>` (`responseCode == 1`):** 52
 - **Flagged with `% VERIFY_DOI` (No DOI assigned or unverified):** 2
 
 ## Entries Flagged (`% VERIFY_DOI`)
@@ -62,3 +62,8 @@
 | `Savran2020` | `https://doi.org/10.1785/0120200026` |
 | `Vehtari2021` | `https://doi.org/10.1214/20-BA1221` |
 | `AbrilPla2023` | `https://doi.org/10.7717/peerj-cs.1516` |
+| `Bilham2001` | `https://doi.org/10.1126/science.1062584` |
+| `AmbraseysDouglas2004` | `https://doi.org/10.1111/j.1365-246X.2004.02323.x` |
+| `Lave2005` | `https://doi.org/10.1126/science.1104804` |
+| `Zhao2006` | `https://doi.org/10.1785/0120050122` |
+| `Das2012` | `https://doi.org/10.1111/j.1365-246X.2012.05520.x` |

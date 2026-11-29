@@ -24,6 +24,13 @@ EPOCHS_DEFAULT = [
     ("E4_2010_2025", 2010, 2025, 4.25, 0.20),
 ]
 
+EPOCHS_FROZEN_2014 = [
+    ("E1_1900_1963", 1900, 1963, 5.70, 0.35),
+    ("E2_1964_1993", 1964, 1993, 4.85, 0.25),
+    ("E3_1994_2009", 1994, 2009, 4.45, 0.20),
+    ("E4_2010_2014", 2010, 2014, 4.25, 0.20),
+]
+
 
 def aki_utsu_b_value(mags: np.ndarray, mc: float, dm: float = 0.1) -> tuple[float, float]:
     """Aki (1965) / Utsu (1965) MLE b-value and Shi & Bolt (1982) standard error."""

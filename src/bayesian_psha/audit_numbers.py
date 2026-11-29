@@ -55,6 +55,7 @@ def _strip_structural_latex(tex: str, strip_equation_identities: bool = False) -
     body = re.sub(r"\\includegraphics\[[^\]]*\]\{[^}]*\}", " ", body)
     body = re.sub(r"\[[0-9.]+(?:em|pt|in|cm|mm|\\textwidth)\]", " ", body)
     body = re.sub(r"\{[0-9.]*\\textwidth\}", " ", body)
+    body = re.sub(r"p\{[0-9.]+(?:cm|mm|in|em)\}", " ", body)
 
     # Normalize LaTeX en-dashes / em-dashes so ranges like 1900--2025 do not parse as negative -2025
     body = body.replace("\\text{--}", " ").replace("---", " ").replace("--", " ")
@@ -208,6 +209,10 @@ def audit_manuscript(
     em_dash_lines = [
         i + 1 for i, ln in enumerate(tex_lines) if not ln.strip().startswith("%") and ("---" in ln or "\u2014" in ln)
     ]
+    prosp_re = re.compile(r"(?<!pseudo-)(?<!pseudo)\bprospective(?:ly)?\b", re.IGNORECASE)
+    unprefixed_prospective_lines = [
+        i + 1 for i, ln in enumerate(tex_lines) if not ln.strip().startswith("%") and prosp_re.search(ln)
+    ]
 
     report = {
         "results_file": str(results_path),
@@ -221,6 +226,7 @@ def audit_manuscript(
         "unmatched_literals_in_main_tex": literal_in_main_unmatched,
         "all_literals_in_main_tex": literal_in_main_all,
         "em_dash_lines_in_main_tex": em_dash_lines,
+        "unprefixed_prospective_lines": unprefixed_prospective_lines,
     }
     return report
 
@@ -246,6 +252,7 @@ def main() -> None:
     print(f"Unmatched table numbers: {len(rep['unmatched_table_numbers'])}")
     print(f"Literal numbers remaining in main.tex: {rep['n_literal_numbers_in_main_tex']} (unmatched: {rep['n_unmatched_literals_in_main_tex']})")
     print(f"Em-dash lines in main.tex: {len(rep['em_dash_lines_in_main_tex'])}")
+    print(f"Unprefixed 'prospective' lines in main.tex: {len(rep['unprefixed_prospective_lines'])}")
     if rep["unmatched_macros"]:
         print("UNMATCHED MACROS:", rep["unmatched_macros"][:15])
     if rep["unmatched_table_numbers"]:
@@ -256,11 +263,14 @@ def main() -> None:
             print(f"  L{item['line']}: '{item['token']}' -> {item['snippet']}")
     if rep["em_dash_lines_in_main_tex"]:
         print("EM-DASH LINES IN MAIN.TEX:", rep["em_dash_lines_in_main_tex"])
+    if rep["unprefixed_prospective_lines"]:
+        print("UNPREFIXED PROSPECTIVE LINES:", rep["unprefixed_prospective_lines"])
     if args.strict_zero_literals and (
         rep["unmatched_macros"]
         or rep["unmatched_table_numbers"]
         or rep["n_literal_numbers_in_main_tex"] > 0
         or rep["em_dash_lines_in_main_tex"]
+        or rep["unprefixed_prospective_lines"]
     ):
         sys.exit(1)
 

@@ -21,6 +21,7 @@ from bayesian_psha.declustering import haversine_km
 from bayesian_psha.gmm import (
     GMM_NAMES,
     default_regime_gmm_weights,
+    default_regime_gmm_weights_frozen2014,
     evaluate_gmm_single,
     period_index,
     regime_to_code,
@@ -177,7 +178,8 @@ def compute_site_annual_exceedance_rates(
                     continue
                 rate_ijk = lam_z * w_spatial * pk
                 mw = m_centers[k]
-                for g in range(4):
+                n_gmms = zone_gmm_weights.shape[1]
+                for g in range(n_gmms):
                     wg = zone_gmm_weights[z, g]
                     if wg <= 1e-9:
                         continue
@@ -339,10 +341,13 @@ def run_classical_logic_tree_psha(
     zones: list[TectonicZone],
     packed_grids: dict[str, np.ndarray],
     weichert_params: list[dict[str, float]],
+    frozen_2014: bool = False,
 ) -> dict[str, Any]:
     """Evaluate classical 108-branch discrete logic tree (27 source parameter branches x 4 GMMs)."""
     ln_iml = np.log(iml_grid)
     n_z = len(zones)
+    active_gmms = (0, 1, 2, 4) if frozen_2014 else (0, 1, 2, 3)
+    n_cols = 5 if frozen_2014 else 4
 
     # Construct 3x3x3 = 27 correlated/discrete logic-tree branches (b: [0.2,0.6,0.2], lam: [0.2,0.6,0.2], Mmax: [0.2,0.5,0.3])
     b_mults = [(-1.28, 0.20), (0.0, 0.60), (1.28, 0.20)]
@@ -353,12 +358,15 @@ def run_classical_logic_tree_psha(
     for db, wb in b_mults:
         for dl, wl in l_mults:
             for mk, wm in m_keys:
-                for g_idx in range(4):
-                    # Mean regime GMM weight across zones applied per zone
-                    g_weights = np.zeros((n_z, 4), dtype=np.float64)
+                for g_idx in active_gmms:
+                    g_weights = np.zeros((n_z, n_cols), dtype=np.float64)
                     w_g_avg = 0.0
                     for zi, z in enumerate(zones):
-                        rw = default_regime_gmm_weights(z.regime)
+                        rw = (
+                            default_regime_gmm_weights_frozen2014(z.regime)
+                            if frozen_2014
+                            else default_regime_gmm_weights(z.regime)
+                        )
                         g_weights[zi, g_idx] = 1.0
                         w_g_avg += rw[g_idx] / n_z
                     lam_vec = np.array(

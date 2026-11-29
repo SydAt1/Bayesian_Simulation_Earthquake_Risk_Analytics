@@ -2,8 +2,8 @@
 
 Implements documented orthogonal regression conversions:
 - Scordilis (2006), J. Seismol. 10, 225-236 (DOI: 10.1007/s10950-006-9012-4)
-- Das et al. (2011), Geophys. J. Int. 185, 499-515 (alternative regional sensitivity)
-- Adhikari et al. (2015), Nat. Hazards Earth Syst. Sci. / regional Himalayan ML-Mw scaling
+- Das et al. (2012), Geophys. J. Int. 190, 1091-1096 (DOI: 10.1111/j.1365-246X.2012.05520.x)
+- Ader et al. (2012), J. Geophys. Res. 117, B04403 (pre-2015 regional Himalayan ML-Mw scaling)
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def harmonize_single_magnitude(
         # Scordilis (2006) global mb -> Mw
         return 0.85 * m + 1.03, 0.29, "mb_Scordilis2006"
 
-    # Regional Himalayan ML / Md / uncategorized instrumental scale (Adhikari et al., 2015)
+    # Regional Himalayan ML / Md / uncategorized instrumental scale (Ader et al., 2012; Das et al., 2012)
     if m >= 6.5 and year < 1964:
         # Historical pre-WWSSN large events listed as generic 'uk'/'M' behave like surface-wave Ms
         if m <= 6.1:

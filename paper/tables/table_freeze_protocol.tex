@@ -1,0 +1,25 @@
+% AUTO-GENERATED from results.json by src/bayesian_psha/figures_tables.py -- DO NOT EDIT MANUALLY
+
+\begin{table}[htbp]
+\centering
+\caption{Pseudo-prospective freeze protocol and provenance audit (cutoff $T_{\mathrm{freeze}} = \text{31 December 2014}$), documenting every model component that was strictly frozen at 2014 versus components not frozen or updated in the non-frozen 1900--2025 variant.}
+\label{tab:freeze_protocol}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llp{5.8cm}p{5.8cm}}
+\toprule
+\textbf{Pipeline Component} & \textbf{2014 Test Status} & \textbf{Frozen-2014 Specification ($\leq 2014$ Sources)} & \textbf{Non-Frozen Full Variant (1900--2025)} \\
+\midrule
+Event origin window & \textbf{Frozen} & 1900--2014 ($N = 1121$ study events; zero $\geq 2015$ events) & 1900--2025 ($N = 2104$ study events, incl.\ 2015 Gorkha \& 2025 Dingri) \\
+Catalog agency revisions & \textbf{Not Frozen} & Retrospective \citealt{DiGiacomo2018} ISC-GEM \& ComCat re-locations retained (no 2014 FDSN vintage snapshot; motivates \textit{pseudo-prospective} label) & Same authoritative USGS ComCat + ISC/ISC-GEM bulletin \\
+$M_w$ harmonization & \textbf{Frozen} & \citealt{Scordilis2006}, \citealt{Ader2012}, \citealt{Das2012}; 100 draws seeded independently pre-2015 & Same conversion equations applied to 1900--2025 \\
+Window declustering & \textbf{Frozen} & \citealt{GardnerKnopoff1974} ($N = 622$) \& \citealt{Reasenberg1985} ($N = 894$) run strictly on $\leq 2014$ & Run on 1900--2025 ($N = 887$ GK; $N = 1427$ Reasenberg) \\
+Completeness $M_c(t)$ & \textbf{Frozen} & 4 epochs ending at 2010--2014 ($M_{c,90} = 4.50$); \citealt{Stepp1972}, \citealt{WoessnerWiemer2005}, \citealt{OgataKatsura1993} & Epoch 4 extended to 2010--2025 ($M_{c,90} = 4.69$) \\
+Tectonic zone geometry & \textbf{Frozen} & 5 zones from $\leq 2014$ GPS/paleoseismology (\citealt{Monsalve2006,Elliott2010,Ader2012,Sapkota2013,Bollinger2014}); uniform MHT dip $10^\circ$ & Updated MHT ramp/locking notes incorporating \citealt{Avouac2015,Hubbard2016} \\
+MHT $M_{\max}$ priors & \textbf{Frozen} & $\mathcal{N}(8.45, 0.22^2)$ on $[8.0, 8.85]$ (\citealt{Bilham2001,AmbraseysDouglas2004,Lave2005,Bollinger2014}) & Supercycle prior $8.60$--$8.65$ on $[8.1, 9.1]$ (\citealt{StevensAvouac2015,StevensAvouac2016,Bilham2019}) \\
+ETAS triggering \& KDE & \textbf{Frozen} & Fit strictly on 1994--2014 ($N = 387$, $M_w \geq 4.6$; \citealt{Ogata1998,Zhuang2002}) & Fit on 1994--2025 ($N = 801$, dominated by 2015 Gorkha) \\
+Ground motion models & \textbf{Frozen} & Pre-2015 4-GMM set: ASK14, BSSA14, CB14 (\citealt{Abrahamson2014,Boore2014,CampbellBozorgnia2014}) + Z06 subduction (\citealt{Zhao2006}) & Replaces Z06 with BCHydro AGA16 (\citealt{Abrahamson2016,Chadha2016}) \\
+CSEP grid \& tests & \textbf{Frozen} & $0.5^\circ$ cells, $M_w \geq 4.5$ (\citealt{Zechar2010}); test catalog declustered separately on 2015--2025 & Pseudo-prospective evaluation methodology following \citealt{Savran2020} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
