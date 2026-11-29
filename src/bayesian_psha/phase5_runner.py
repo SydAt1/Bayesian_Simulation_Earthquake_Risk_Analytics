@@ -109,8 +109,9 @@ def run_phase5(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
         seed=seed + 502,
     )
 
-    # 4. Single-Source Uncertainty Ablations
+    # 4. Single-Source Uncertainty Ablations (unified on exact Phase 4 nominal step_deg, n_draws, and GMM seed)
     logger.info("Running single-source uncertainty ablations across all 4 focus sites...")
+    step_deg = 0.25 if mode == "prod" else 0.50
     ablations_res = run_uncertainty_ablations(
         cfg["sites"],
         zones,
@@ -119,8 +120,10 @@ def run_phase5(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
         p3["hier_b"],
         p3["hier_mmax"],
         p3["hier_mu_c"],
-        n_draws=120 if mode == "smoke" else 500,
-        seed=seed + 503,
+        step_deg=step_deg,
+        n_draws=250 if mode == "smoke" else 1500,
+        gmm_seed=seed + 400,
+        geom_seed=seed + 503,
     )
 
     # 5. Sensitivity Analyses (Prior, Mc method, Declustering, Mmax prior bounds)
@@ -137,6 +140,7 @@ def run_phase5(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
         (p3["hier_lambda"], p3["hier_b"], p3["hier_mmax"]),
         mode=mode,
         seed=seed + 504,
+        gmm_seed=seed + 400,
     )
 
     summary = {

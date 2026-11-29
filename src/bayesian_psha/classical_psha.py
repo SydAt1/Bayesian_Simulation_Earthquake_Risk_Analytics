@@ -340,7 +340,7 @@ def run_classical_logic_tree_psha(
     packed_grids: dict[str, np.ndarray],
     weichert_params: list[dict[str, float]],
 ) -> dict[str, Any]:
-    """Evaluate classical 3-branch discrete logic tree (27 source parameter branches x 4 GMMs)."""
+    """Evaluate classical 108-branch discrete logic tree (27 source parameter branches x 4 GMMs)."""
     ln_iml = np.log(iml_grid)
     n_z = len(zones)
 

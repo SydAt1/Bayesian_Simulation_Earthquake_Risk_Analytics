@@ -107,7 +107,7 @@ def run_phase3(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
     )
 
     # 2. Classical Cornell-McGuire Baseline (Full 1900-2025 & Pre-2015 CSEP Train Split)
-    logger.info("Running classical Weichert + 3-branch Logic-Tree Cornell-McGuire PSHA...")
+    logger.info("Running classical Weichert + 108-branch Logic-Tree Cornell-McGuire PSHA...")
     df_gk = df_cat[df_cat["is_mainshock_gk"]].reset_index(drop=True)
     mw_gk = mw_draws[df_cat["is_mainshock_gk"].to_numpy()]
 

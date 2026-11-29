@@ -111,3 +111,17 @@ This living engineering and scientific audit log records the gate verification s
   - `snakemake --cores all --config mode=smoke --forceall` executed `6/6` DAG rules from scratch (`0` errors).
   - `pytest tests/ -v` passed **`16/16`** unit, synthetic recovery, equivalence, validation, and reproducibility tests.
   - All Tracked Files < 50 MB verified; repository ready for Zenodo DOI minting (`CITATION.cff`, `LICENSE`, `README.md`).
+
+
+---
+
+## Revision Phase 0: Adversarial Consistency Audit & Single-Source-of-Truth Pipeline
+- **Status:** PASSED (Gate Verified - Awaiting Co-Author Go-Ahead for Phase 1)
+- **Root-Cause Trace of All 4 Internal-Review Mismatches:**
+  1. *Kathmandu 475-yr PGA (`0.632g` headline/Table 2 vs `0.562g` Table 5 Panel A) & Dhangadhi (`0.664g` vs `0.765g`):* `phase4_runner.py` evaluated nominal GeoJSON polygons ($\delta\phi = 0^\circ$) at `step_deg = 0.25` (`1,500` draws, `seed + 400`), whereas `ablations_sensitivity.py` (`run_uncertainty_ablations`) discretized at coarser `step_deg = 0.30` (`500` draws, `seed + 11`) and injected random 5-point MHT locking-line shifts $\delta\phi \in [-0.30^\circ, +0.30^\circ]$ into `Full_Joint_Bayesian`.
+  2. *Kathmandu 90% CI Width (`0.485g` Table 5 vs `0.396g` implied by Table 2):* Caused by the same $\delta\phi \neq 0$ (`0.30^\circ` grid) vs $\delta\phi = 0^\circ$ (`0.25^\circ` grid) mismatch (`[0.4635, 0.8592]g -> W90 = 0.3957g` at $\delta\phi = 0^\circ$).
+  3. *"-23% under-prediction" (`0.433g` vs `0.563g` vs `0.632g`):* Unrevised `All_Point_Estimates` (`0.4329g` at $\delta\phi = 0^\circ$, `step_deg = 0.30`) was compared against geometry-perturbed `Full_Joint_Bayesian` (`0.5625g`), conflating asymmetric MHT boundary shifts with parameter Jensen's inequality. On the unified `0.25^\circ` nominal grid ($\delta\phi = 0^\circ$), collapsing all epistemic parameters to posterior point means yields `0.6276g` vs `0.6324g` (**`-0.76%`**, `-0.8%` rounded) in Kathmandu and `0.6570g` vs `0.6637g` (**`-1.01%`**) in Dhangadhi, while eliminating $W_{90}$ (`-100.0%`). Claim weakened in Abstract/Key Points, Section 5.4, and Discussion.
+  4. *Logic tree `"108-branch"` vs `"3-branch"`:* Standardized to `108-branch` ($3 \times 3 \times 3$ source parameter levels $\times 4$ GMMs) across `classical_psha.py`, `phase3_runner.py`, `figures_tables.py`, `docs/HYPOTHESES.md`, and `paper/main.tex`.
+- **Single Results File & Automated Number Scanner (`src/bayesian_psha/results_bundle.py`, `src/bayesian_psha/audit_numbers.py`):**
+  - Pre-fix scan of unrevised `paper/main.tex` found `486` hand-typed literal numbers (including stale/mismatched `8.67` vs `8.47` regional $M_w \ge 4.6$ rate, `0.680g` vs `0.632g` map maximum, and `0.563g` vs `0.5625g` rounding) and `3` em-dash lines.
+  - Post-fix `python -m bayesian_psha.audit_numbers --strict-zero-literals` verified `337` macros (`351` numeric tokens) in `paper/metrics.tex`, `0` unmatched macros, `0` unmatched table numbers across `table1`-`table5`, `0` hand-typed literal numbers in `paper/main.tex`, and `0` em-dash lines; `pytest tests/ -v` passed (`16/16`).

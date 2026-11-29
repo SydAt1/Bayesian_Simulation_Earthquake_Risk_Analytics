@@ -34,15 +34,14 @@ def _summarize_ensemble_pga(
     gw_arr: np.ndarray,
     geom_idx: np.ndarray,
     banks: list[dict[str, np.ndarray]],
-) -> dict[str, float]:
+) -> dict[str, Any]:
     n_d = lam_arr.shape[0]
-    p475 = np.empty(n_d, dtype=np.float64)
-    p2475 = np.empty(n_d, dtype=np.float64)
-    rates_acc = np.zeros(len(iml_grid), dtype=np.float64)
+    rates_all = np.empty((n_d, len(iml_grid)), dtype=np.float64)
 
-    for s in range(n_d):
-        bk = banks[int(geom_idx[s])]
-        nu = compute_site_annual_exceedance_rates(
+    for g_id in np.unique(geom_idx):
+        mask = geom_idx == g_id
+        bk = banks[int(g_id)]
+        rates_all[mask] = evaluate_posterior_site_curves_parallel(
             site_info["lat"],
             site_info["lon"],
             site_info["vs30"],
@@ -50,10 +49,10 @@ def _summarize_ensemble_pga(
             site_info["z2p5"],
             0,
             ln_iml,
-            lam_arr[s],
-            b_arr[s],
-            mmax_arr[s],
-            gw_arr[s],
+            np.ascontiguousarray(lam_arr[mask]),
+            np.ascontiguousarray(b_arr[mask]),
+            np.ascontiguousarray(mmax_arr[mask]),
+            np.ascontiguousarray(gw_arr[mask]),
             bk["lats"],
             bk["lons"],
             bk["weights"],
@@ -64,19 +63,24 @@ def _summarize_ensemble_pga(
             bk["dips"],
             bk["depths"],
         )
-        rates_acc += nu / float(n_d)
-        p475[s] = interpolate_return_period_iml(iml_grid, nu, 475.0)
-        p2475[s] = interpolate_return_period_iml(iml_grid, nu, 2475.0)
 
-    ci90_475 = float(np.percentile(p475, 95) - np.percentile(p475, 5))
-    ci90_2475 = float(np.percentile(p2475, 95) - np.percentile(p2475, 5))
+    rates_acc = np.mean(rates_all, axis=0)
+    p475 = np.array([interpolate_return_period_iml(iml_grid, r, 475.0) for r in rates_all], dtype=np.float64)
+    p2475 = np.array([interpolate_return_period_iml(iml_grid, r, 2475.0) for r in rates_all], dtype=np.float64)
+
+    lo90_475 = round(float(np.percentile(p475, 5)), 4)
+    hi90_475 = round(float(np.percentile(p475, 95)), 4)
+    ci90_475 = round(hi90_475 - lo90_475, 4)
+    lo90_2475 = round(float(np.percentile(p2475, 5)), 4)
+    hi90_2475 = round(float(np.percentile(p2475, 95)), 4)
+    ci90_2475 = round(hi90_2475 - lo90_2475, 4)
     return {
         "pga475_mean_curve_g": round(interpolate_return_period_iml(iml_grid, rates_acc, 475.0), 4),
         "pga475_sample_mean_g": round(float(np.mean(p475)), 4),
-        "pga475_ci90_width_g": round(ci90_475, 4),
-        "pga475_ci90_g": [round(float(np.percentile(p475, 5)), 4), round(float(np.percentile(p475, 95)), 4)],
+        "pga475_ci90_width_g": ci90_475,
+        "pga475_ci90_g": [lo90_475, hi90_475],
         "pga2475_mean_curve_g": round(interpolate_return_period_iml(iml_grid, rates_acc, 2475.0), 4),
-        "pga2475_ci90_width_g": round(ci90_2475, 4),
+        "pga2475_ci90_width_g": ci90_2475,
     }
 
 
@@ -88,27 +92,35 @@ def run_uncertainty_ablations(
     post_b: np.ndarray,
     post_mmax: np.ndarray,
     post_mu_c: np.ndarray,
-    n_draws: int = 500,
-    seed: int = 20261126,
+    step_deg: float = 0.25,
+    n_draws: int = 1500,
+    gmm_seed: int = 20261526,
+    geom_seed: int = 20261629,
 ) -> dict[str, Any]:
-    """Remove one uncertainty source at a time and quantify shifts in hazard mean & 90% CI width."""
-    rng = np.random.default_rng(seed)
-    idx = np.linspace(0, post_lam.shape[0] - 1, n_draws, dtype=int)
+    """Quantify single-source epistemic ablations on the exact nominal grid (`step_deg`, `n_draws`, `gmm_seed`).
+
+    Anchors `Nominal_Joint_Bayesian` (`delta_phi = 0`) to match `phase4_runner.py` (Table 2 & headline)
+    identically, evaluates single-parameter freezes and `All_Point_Estimates` at fixed geometry, and
+    separately quantifies adding MHT boundary geometry uncertainty (`delta_phi in [-0.30, +0.30] deg`).
+    """
+    rng = np.random.default_rng(geom_seed)
+    n_use = min(post_lam.shape[0], n_draws)
+    idx = np.linspace(0, post_lam.shape[0] - 1, n_use, dtype=int)
     lam_sub = post_lam[idx]
     b_sub = post_b[idx]
     mmax_sub = post_mmax[idx]
     mc_sub = post_mu_c[idx]
-    gw_sub = sample_gmm_weight_ensemble(zones, n_draws, seed=seed + 11)
+    gw_sub = sample_gmm_weight_ensemble(zones, n_use, seed=gmm_seed)
 
-    _, banks = build_perturbed_geometry_banks(zones, step_deg=0.30)
+    _, banks = build_perturbed_geometry_banks(zones, step_deg=step_deg)
     # Discrete Gaussian-weighted locking-line geometry draws across [-0.30, -0.15, 0.0, +0.15, +0.30] deg
-    geom_draws = rng.choice(5, size=n_draws, p=[0.10, 0.25, 0.30, 0.25, 0.10])
-    geom_fixed = np.full(n_draws, 2, dtype=np.int64)
+    geom_draws = rng.choice(5, size=n_use, p=[0.10, 0.25, 0.30, 0.25, 0.10])
+    geom_fixed = np.full(n_use, 2, dtype=np.int64)
 
-    lam_mean = np.tile(np.mean(lam_sub, axis=0), (n_draws, 1))
-    b_mean = np.tile(np.mean(b_sub, axis=0), (n_draws, 1))
-    mmax_mean = np.tile(np.mean(mmax_sub, axis=0), (n_draws, 1))
-    gw_mean = np.tile(np.vstack([default_regime_gmm_weights(z.regime) for z in zones]), (n_draws, 1, 1))
+    lam_mean = np.tile(np.mean(lam_sub, axis=0), (n_use, 1))
+    b_mean = np.tile(np.mean(b_sub, axis=0), (n_use, 1))
+    mmax_mean = np.tile(np.mean(mmax_sub, axis=0), (n_use, 1))
+    gw_mean = np.tile(np.vstack([default_regime_gmm_weights(z.regime) for z in zones]), (n_use, 1, 1))
 
     # Residual conditional on fixed Mc (project out linear regression of lam_sub and b_sub onto mean(mc_sub))
     mc_scalar = np.mean(mc_sub, axis=1) - float(np.mean(mc_sub))
@@ -118,20 +130,20 @@ def run_uncertainty_ablations(
     lam_no_mc = np.maximum(lam_no_mc, 0.05)
 
     configs = [
-        ("Full_Joint_Bayesian", lam_sub, b_sub, mmax_sub, gw_sub, geom_draws),
-        ("Freeze_Zone_Geometry", lam_sub, b_sub, mmax_sub, gw_sub, geom_fixed),
-        ("Freeze_GMM_Weights", lam_sub, b_sub, mmax_sub, gw_mean, geom_draws),
-        ("Freeze_b_Value", lam_sub, b_mean, mmax_sub, gw_sub, geom_draws),
-        ("Freeze_Activity_Rate", lam_mean, b_sub, mmax_sub, gw_sub, geom_draws),
-        ("Freeze_Mmax", lam_sub, b_sub, mmax_mean, gw_sub, geom_draws),
-        ("Freeze_Mc_Coupling", lam_no_mc, b_no_mc, mmax_sub, gw_sub, geom_draws),
+        ("Nominal_Joint_Bayesian", lam_sub, b_sub, mmax_sub, gw_sub, geom_fixed),
+        ("Freeze_GMM_Weights", lam_sub, b_sub, mmax_sub, gw_mean, geom_fixed),
+        ("Freeze_b_Value", lam_sub, b_mean, mmax_sub, gw_sub, geom_fixed),
+        ("Freeze_Activity_Rate", lam_mean, b_sub, mmax_sub, gw_sub, geom_fixed),
+        ("Freeze_Mc_Coupling", lam_no_mc, b_no_mc, mmax_sub, gw_sub, geom_fixed),
+        ("Freeze_Mmax", lam_sub, b_sub, mmax_mean, gw_sub, geom_fixed),
         ("All_Point_Estimates", lam_mean, b_mean, mmax_mean, gw_mean, geom_fixed),
+        ("With_Zone_Geometry_Uncertainty", lam_sub, b_sub, mmax_sub, gw_sub, geom_draws),
     ]
 
     ln_iml = np.log(iml_grid)
     out: dict[str, Any] = {}
     for sname, sinfo in sites.items():
-        site_ab = {}
+        site_ab: dict[str, Any] = {}
         base_res = None
         for cname, la, ba, ma, gwa, gea in configs:
             res = _summarize_ensemble_pga(sinfo, iml_grid, ln_iml, la, ba, ma, gwa, gea, banks)
@@ -149,6 +161,14 @@ def run_uncertainty_ablations(
                     2,
                 )
             site_ab[cname] = res
+
+        # Also record reverse contraction when freezing geometry from the geometry-perturbed ensemble
+        wg = site_ab["With_Zone_Geometry_Uncertainty"]
+        nom = site_ab["Nominal_Joint_Bayesian"]
+        wg["freeze_geom_ci90_contraction_pct_475"] = round(
+            100.0 * (nom["pga475_ci90_width_g"] - wg["pga475_ci90_width_g"]) / max(wg["pga475_ci90_width_g"], 1e-6),
+            2,
+        )
         out[sname] = site_ab
     return out
 
@@ -165,17 +185,20 @@ def run_sensitivity_analyses(
     base_post: tuple[np.ndarray, np.ndarray, np.ndarray],
     mode: str = "prod",
     seed: int = 20261126,
+    gmm_seed: int | None = None,
 ) -> dict[str, Any]:
     """Evaluate sensitivity across (1) Priors, (2) Mc methods, (3) Declustering, and (4) Mmax bounds."""
     ln_iml = np.log(iml_grid)
     ktm = sites["Kathmandu"]
     dng = sites["Dhangadhi"]
-    n_eval = 150 if mode == "smoke" else 400
-    gw_eval = sample_gmm_weight_ensemble(zones, n_eval, seed=seed + 77)
+    n_eval = 250 if mode == "smoke" else 1500
+    eff_gmm_seed = (seed + 77) if gmm_seed is None else gmm_seed
+    gw_eval = sample_gmm_weight_ensemble(zones, n_eval, seed=eff_gmm_seed)
 
     def _eval_pair(lam_p: np.ndarray, b_p: np.ndarray, mmax_p: np.ndarray) -> dict[str, Any]:
-        idx = np.linspace(0, lam_p.shape[0] - 1, n_eval, dtype=int)
-        out_p = {}
+        n_use = min(lam_p.shape[0], n_eval)
+        idx = np.linspace(0, lam_p.shape[0] - 1, n_use, dtype=int)
+        out_p: dict[str, Any] = {}
         for sn, si in [("Kathmandu", ktm), ("Dhangadhi", dng)]:
             rates = evaluate_posterior_site_curves_parallel(
                 si["lat"],
@@ -185,10 +208,10 @@ def run_sensitivity_analyses(
                 si["z2p5"],
                 0,
                 ln_iml,
-                lam_p[idx],
-                b_p[idx],
-                mmax_p[idx],
-                gw_eval,
+                np.ascontiguousarray(lam_p[idx]),
+                np.ascontiguousarray(b_p[idx]),
+                np.ascontiguousarray(mmax_p[idx]),
+                np.ascontiguousarray(gw_eval[:n_use]),
                 packed_grids["lats"],
                 packed_grids["lons"],
                 packed_grids["weights"],
@@ -274,6 +297,16 @@ def run_sensitivity_analyses(
             id_mc.posterior["lambda_z"].values.reshape(-1, Z),
             id_mc.posterior["b_z"].values.reshape(-1, Z),
             id_mc.posterior["mmax_z"].values.reshape(-1, Z),
+        )
+
+    ref_ktm = variants["Reference_Hierarchical_GK"]["Kathmandu"]["pga475_mean_g"]
+    ref_dhg = variants["Reference_Hierarchical_GK"]["Dhangadhi"]["pga475_mean_g"]
+    for v in variants.values():
+        v["Kathmandu"]["mean_shift_pct_475"] = round(
+            100.0 * (v["Kathmandu"]["pga475_mean_g"] - ref_ktm) / max(ref_ktm, 1e-6), 2
+        )
+        v["Dhangadhi"]["mean_shift_pct_475"] = round(
+            100.0 * (v["Dhangadhi"]["pga475_mean_g"] - ref_dhg) / max(ref_dhg, 1e-6), 2
         )
 
     return variants

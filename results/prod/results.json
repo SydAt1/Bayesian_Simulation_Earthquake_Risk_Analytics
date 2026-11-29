@@ -1,0 +1,5592 @@
+{
+  "mode": "prod",
+  "config": {
+    "seed": 20261126,
+    "region": {
+      "name": "Himalayan Arc - Nepal Focus",
+      "bbox": {
+        "min_lat": 25.5,
+        "max_lat": 31.0,
+        "min_lon": 79.5,
+        "max_lon": 89.0
+      },
+      "buffer_deg": 1.0,
+      "query_bbox": {
+        "min_lat": 24.5,
+        "max_lat": 32.0,
+        "min_lon": 78.5,
+        "max_lon": 90.0
+      },
+      "map_grid_step_deg": 0.25
+    },
+    "sites": {
+      "Kathmandu": {
+        "lat": 27.7172,
+        "lon": 85.324,
+        "vs30": 300.0,
+        "z1p0": 0.45,
+        "z2p5": 2.2
+      },
+      "Pokhara": {
+        "lat": 28.2096,
+        "lon": 83.9856,
+        "vs30": 420.0,
+        "z1p0": 0.2,
+        "z2p5": 1.2
+      },
+      "Biratnagar": {
+        "lat": 26.4525,
+        "lon": 87.2718,
+        "vs30": 250.0,
+        "z1p0": 0.65,
+        "z2p5": 3.5
+      },
+      "Dhangadhi": {
+        "lat": 28.6852,
+        "lon": 80.6216,
+        "vs30": 270.0,
+        "z1p0": 0.6,
+        "z2p5": 3.2
+      }
+    },
+    "catalog": {
+      "start_date": "1900-01-01",
+      "end_date": "2025-12-31",
+      "min_magnitude_raw": 3.8,
+      "train_end_year": 2014,
+      "test_start_year": 2015,
+      "test_end_year": 2025,
+      "mw_realizations": 100
+    },
+    "mcmc": {
+      "chains": 4,
+      "draws": 1500,
+      "tune": 1500,
+      "target_accept": 0.95,
+      "sbc_replications": 100
+    },
+    "simulation": {
+      "n_catalogs": 10000,
+      "horizon_years": 50.0,
+      "return_periods": [
+        475.0,
+        2475.0
+      ],
+      "iml_grid_g": [
+        0.005,
+        0.01,
+        0.015,
+        0.02,
+        0.03,
+        0.05,
+        0.075,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "uhs_periods_s": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.3,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        3.0
+      ],
+      "sobol_base_n": 2048
+    },
+    "csep": {
+      "spatial_cell_deg": 0.5,
+      "mag_bins": [
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0,
+        7.5,
+        8.5
+      ],
+      "n_sim_forecasts": 2000
+    },
+    "classical_logic_tree": {
+      "n_b_levels": 3,
+      "n_lambda_levels": 3,
+      "n_mmax_levels": 3,
+      "n_source_branches": 27,
+      "n_gmm_branches": 4,
+      "n_total_branches": 108
+    }
+  },
+  "model_constants": {
+    "arc_convergence_mm_yr": [
+      17,
+      21
+    ],
+    "historical_events": {
+      "west_nepal_1505": {
+        "year": 1505,
+        "mw_approx": 8.6,
+        "elapsed_years": 520
+      },
+      "bihar_nepal_1934": {
+        "year": 1934,
+        "mw_catalog": 8.0,
+        "mw_lit_max": 8.4,
+        "elapsed_years": 91
+      },
+      "udayapur_1988": {
+        "year": 1988,
+        "mw": 6.84,
+        "depth_km": 58.1
+      },
+      "gorkha_2015": {
+        "day": 25,
+        "year": 2015,
+        "mw": 7.8
+      },
+      "kodari_2015": {
+        "day": 12,
+        "year": 2015,
+        "mw": 7.23
+      },
+      "dingri_2025": {
+        "day": 7,
+        "year": 2025,
+        "mw": 7.1
+      }
+    },
+    "zonation": {
+      "n_zones": 5,
+      "n_mht_segments": 3,
+      "slab_depth_boundary_km": 38,
+      "mht_w_lon_range": [
+        79.5,
+        83.0
+      ],
+      "mht_w_dip_deg": 10,
+      "mht_c_lon_range": [
+        83.0,
+        86.5
+      ],
+      "mht_e_lon_range": [
+        86.5,
+        89.0
+      ]
+    },
+    "catalog_processing": {
+      "start_day": 1,
+      "start_year": 1900,
+      "end_day": 31,
+      "end_year": 2025,
+      "usgs_min_mag": 3.8,
+      "isc_min_mag": 4.0,
+      "n_isc_chunks": 6,
+      "dedup_modern_dt_s": 16,
+      "dedup_modern_dist_km": 55,
+      "dedup_hist_dt_s": 45,
+      "dedup_hist_dist_km": 100,
+      "dedup_split_year": 1964,
+      "scordilis_mb": {
+        "slope": 0.85,
+        "intercept": 1.03,
+        "sigma": 0.29
+      },
+      "scordilis_ms_low": {
+        "slope": 0.67,
+        "intercept": 2.07,
+        "sigma": 0.2,
+        "split_ms": 6.1
+      },
+      "scordilis_ms_high": {
+        "slope": 0.99,
+        "intercept": 0.08,
+        "sigma": 0.17
+      },
+      "regional_ml": {
+        "slope": 0.96,
+        "intercept": 0.18,
+        "sigma": 0.32
+      },
+      "direct_mw_sigma": {
+        "modern": 0.08,
+        "historical": 0.18,
+        "split_year": 1976
+      },
+      "conv_sigma_range": [
+        0.17,
+        0.32
+      ],
+      "maxc_correction": 0.2,
+      "n_epochs": 4,
+      "typical_declustering_removed_pct": [
+        30,
+        60
+      ],
+      "sparse_zone_obs_mw": 5.5
+    },
+    "priors_and_models": {
+      "gr_m0": 4.5,
+      "unpooled_gamma_prior": [
+        1.5,
+        0.5
+      ],
+      "unpooled_b_prior": {
+        "mean": 1.0,
+        "sd": 0.2,
+        "min": 0.5,
+        "max": 1.8
+      },
+      "hier_b_prior": {
+        "mu_mean": 1.0,
+        "mu_sd": 0.12,
+        "tau_sd": 0.15,
+        "logit_min": 0.55,
+        "logit_span": 1.15,
+        "logit_scale": 0.28
+      },
+      "hier_log_r_prior": {
+        "mu_mean": -10.8,
+        "mu_sd": 1.2,
+        "tau_sd": 0.8
+      },
+      "mmax_priors": {
+        "mht_mean_range": [
+          8.6,
+          8.65
+        ],
+        "sd": 0.25,
+        "mht_support": [
+          8.1,
+          9.1
+        ],
+        "ths_mean": 7.3,
+        "deep_mean": 7.2
+      },
+      "sigma_c_prior": {
+        "halfnormal_sd": 0.18,
+        "min_offset": 0.08
+      },
+      "etas_config": {
+        "start_year": 1994,
+        "end_year": 2025,
+        "m0": 4.6,
+        "d_scale": 0.4,
+        "kde_bw_km": 35,
+        "branch_max": 0.95
+      },
+      "bpt_config": {
+        "alpha": 0.45,
+        "mean_recurrence_yr_range": [
+          450,
+          500
+        ]
+      },
+      "gmm_config": {
+        "n_periods": 12,
+        "min_period_s": 0.0,
+        "max_period_s": 3.0,
+        "sa_ref_period_s": 1.0,
+        "long_uhs_range_s": [
+          1.0,
+          2.0
+        ],
+        "basin_z25_range_km": [
+          2.2,
+          3.5
+        ],
+        "n_gmms": 4,
+        "n_crustal_gmms": 3,
+        "nga_max_mw": 8.5,
+        "nga_max_rrup_km": 300,
+        "aga_max_mw": 9.5,
+        "aga_max_depth_km": 120,
+        "dirichlet_mht": [
+          2.5,
+          2.5,
+          2.5,
+          5.5
+        ],
+        "dirichlet_crust": [
+          4,
+          4,
+          4,
+          1
+        ],
+        "dirichlet_deep": [
+          2,
+          2,
+          2,
+          6
+        ],
+        "near_source_rrup_km": 40,
+        "large_mag_ref_mw": 7.0,
+        "sobol_mag_scale_mw": 6.5,
+        "ktm_basin_freq_hz": [
+          0.2,
+          0.5
+        ]
+      },
+      "validation_gates": {
+        "ci_levels_pct": [
+          50,
+          90,
+          95
+        ],
+        "rhat_max_gate": 1.01,
+        "ess_min_gate": 400,
+        "pareto_k_gate": 0.5,
+        "csep_alpha": 0.05,
+        "h1a_threshold": 0.7,
+        "h3a_shift_threshold": 0.1,
+        "geom_shift_deg": 0.3,
+        "geom_shift_km": 33,
+        "prior_b_widen_factor": 3,
+        "mmax_sens_shift_mag": 0.35,
+        "ths_swarm_vmr": 1.8,
+        "short_horizon_min_yr": 1
+      }
+    }
+  },
+  "raw_metadata": {
+    "study_title": "Bayesian Simulation for Earthquake Risk Under Uncertainty",
+    "download_recorded_utc": "2026-11-26T18:09:04.773206+00:00",
+    "query_bounding_box": {
+      "min_lat": 24.5,
+      "max_lat": 32.0,
+      "min_lon": 78.5,
+      "max_lon": 90.0
+    },
+    "study_bounding_box": {
+      "min_lat": 25.5,
+      "max_lat": 31.0,
+      "min_lon": 79.5,
+      "max_lon": 89.0
+    },
+    "time_window": {
+      "start_date": "1900-01-01",
+      "end_date": "2025-12-31"
+    },
+    "sources": {
+      "usgs_comcat": {
+        "provider": "USGS ComCat FDSN Event Web Service (with ISC-GEM historical backbone)",
+        "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+        "query_params": {
+          "format": "csv",
+          "starttime": "1900-01-01T00:00:00",
+          "endtime": "2025-12-31T23:59:59",
+          "minlatitude": 24.5,
+          "maxlatitude": 32.0,
+          "minlongitude": 78.5,
+          "maxlongitude": 90.0,
+          "minmagnitude": 3.8,
+          "orderby": "time-asc"
+        },
+        "fetched_fresh": false,
+        "sha256": "24190fd85ceeb55f69d317d05c91ff712c0d2dbfcf75d0cc9f771988af7fbf99",
+        "bytes": 337693,
+        "n_events_earthquake": 2016,
+        "n_iscgem_tagged_in_comcat": 99
+      },
+      "isc_bulletin_iscgem": {
+        "provider": "ISC FDSN Event Web Service (ISC Bulletin & ISC-GEM)",
+        "endpoint": "https://www.isc.ac.uk/fdsnws/event/1/query",
+        "min_magnitude": 4.0,
+        "fetched_fresh": false,
+        "chunks": [],
+        "sha256": "bac58ff1200f56197c57f571357f5665dea607fc6e751031bef134e8c8aa72fd",
+        "bytes": 232888,
+        "n_events_earthquake": 2152,
+        "n_iscgem_tagged": 0
+      },
+      "nepal_dmg_nsc_audit": {
+        "agency": "Department of Mines and Geology / National Seismological Center (DMG/NSC), Nepal",
+        "url_probed": "https://seismonepal.gov.np",
+        "checked_utc": "2026-11-26T18:09:03.389056+00:00",
+        "public_fdsn_api_available": false,
+        "http_status": 406,
+        "accessible_without_credentials": false,
+        "gap_documentation": "Endpoint returned HTTP 406; DMG/NSC does not expose an unauthenticated bulk FDSN/REST historical catalog API (local ML bulletins below M~4.0 require institutional request). Proceeding with harmonized USGS ComCat (including ISC-GEM historical supplement) + ISC Bulletin."
+      }
+    },
+    "deduplication": {
+      "n_usgs_input": 2016,
+      "n_isc_input": 2152,
+      "n_combined_raw": 4168,
+      "n_duplicates_removed": 1621,
+      "n_deduplicated_total": 2547
+    },
+    "source_catalog_counts_post_dedup": {
+      "ISC-Bulletin": 1470,
+      "USGS-ComCat": 978,
+      "ISC-GEM": 99
+    },
+    "raw_mag_type_counts_post_dedup": {
+      "mb": 1539,
+      "ms": 468,
+      "mw": 321,
+      "ml": 151,
+      "mwc": 27,
+      "mb1": 16,
+      "mww": 11,
+      "m": 5,
+      "md": 5,
+      "mwb": 3,
+      "ms1": 1
+    }
+  },
+  "zones_geojson_properties": [
+    {
+      "zone_id": "MHT_W",
+      "name": "Western Nepal - Kumaon Main Himalayan Thrust Interface",
+      "regime": "interface",
+      "rake_deg": 90.0,
+      "dip_deg": 10.0,
+      "strike_deg": 295.0,
+      "z_tor_km": 5.0,
+      "default_depth_km": 15.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 8.65,
+      "mmax_prior_sd": 0.25,
+      "mmax_prior_min": 8.1,
+      "mmax_prior_max": 9.1,
+      "notes": "Hosts 1505 Mw~8.6 Lo Mustang rupture and Central Himalayan seismic gap (Bilham 2019; Stevens & Avouac 2015)."
+    },
+    {
+      "zone_id": "MHT_C",
+      "name": "Central Nepal Main Himalayan Thrust Interface",
+      "regime": "interface",
+      "rake_deg": 95.0,
+      "dip_deg": 10.0,
+      "strike_deg": 288.0,
+      "z_tor_km": 5.0,
+      "default_depth_km": 15.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 8.6,
+      "mmax_prior_sd": 0.25,
+      "mmax_prior_min": 8.1,
+      "mmax_prior_max": 9.1,
+      "notes": "Hosts Kathmandu & Pokhara valleys and 2015 Mw 7.8 Gorkha / Mw 7.3 Kodari ruptures (Avouac et al. 2015; Hubbard et al. 2016)."
+    },
+    {
+      "zone_id": "MHT_E",
+      "name": "Eastern Nepal - Sikkim Main Himalayan Thrust Interface",
+      "regime": "interface",
+      "rake_deg": 90.0,
+      "dip_deg": 11.0,
+      "strike_deg": 280.0,
+      "z_tor_km": 5.0,
+      "default_depth_km": 16.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 8.65,
+      "mmax_prior_sd": 0.25,
+      "mmax_prior_min": 8.2,
+      "mmax_prior_max": 9.1,
+      "notes": "Hosts 1934 Mw 8.2-8.4 Bihar-Nepal rupture zone (Sapkota et al. 2013; Bollinger et al. 2014)."
+    },
+    {
+      "zone_id": "THS_CRUST",
+      "name": "Tibetan-Tethyan Shallow Crustal Extension & Strike-Slip Zone",
+      "regime": "crustal",
+      "rake_deg": -90.0,
+      "dip_deg": 55.0,
+      "strike_deg": 0.0,
+      "z_tor_km": 2.0,
+      "default_depth_km": 12.0,
+      "max_depth_km": 38.0,
+      "mmax_prior_mean": 7.3,
+      "mmax_prior_sd": 0.25,
+      "mmax_prior_min": 6.8,
+      "mmax_prior_max": 7.9,
+      "notes": "Southern Tibetan N-S normal-faulting grabens (Thakkhola, Pumqu-Xainza) north of High Himalaya (Elliott et al. 2010)."
+    },
+    {
+      "zone_id": "FORELAND_DEEP",
+      "name": "Indo-Gangetic Foreland & Deep Indian-Plate Intraslab Zone",
+      "regime": "deep_slab",
+      "rake_deg": 45.0,
+      "dip_deg": 45.0,
+      "strike_deg": 290.0,
+      "z_tor_km": 30.0,
+      "default_depth_km": 45.0,
+      "max_depth_km": 120.0,
+      "mmax_prior_mean": 7.2,
+      "mmax_prior_sd": 0.25,
+      "mmax_prior_min": 6.9,
+      "mmax_prior_max": 7.8,
+      "notes": "Foreland basement south of MFT plus sub-MHT Indian lower-crust/Moho seismicity >38 km across the Himalayan arc (e.g., 1988 Mw 6.9 Udayapur 57 km, 2011 Mw 6.9 Sikkim 50 km; Monsalve et al. 2006)."
+    }
+  ],
+  "phase2": {
+    "mode": "prod",
+    "n_total_with_buffer": 2547,
+    "n_study_bbox": 2104,
+    "n_mainshocks_gardner_knopoff": 887,
+    "n_mainshocks_reasenberg": 1427,
+    "fraction_removed_gk": 0.5784,
+    "fraction_removed_reas": 0.3218,
+    "train_events_pre2015_study": 1121,
+    "test_events_2015_2025_study": 983,
+    "mc_comparison_full": [
+      {
+        "epoch_id": "E1_1900_1963",
+        "start_year": 1900,
+        "end_year": 1963,
+        "n_events": 41,
+        "mc_stepp": 6.0,
+        "mc_maxc": 5.992,
+        "mc_maxc_sd": 0.14,
+        "mc_mbs": 5.664,
+        "mc_mbs_sd": 0.194,
+        "mc_bayes_mu": 5.842,
+        "mc_bayes_sigma": 0.345,
+        "mc_bayes_90": 6.284,
+        "mc_bayes_90_sd": 0.191,
+        "mc_bayes_95": 6.409,
+        "mc_bayes_95_sd": 0.208,
+        "b_bayes_mean": 1.024
+      },
+      {
+        "epoch_id": "E2_1964_1993",
+        "start_year": 1964,
+        "end_year": 1993,
+        "n_events": 284,
+        "mc_stepp": 6.0,
+        "mc_maxc": 5.101,
+        "mc_maxc_sd": 0.08,
+        "mc_mbs": 5.054,
+        "mc_mbs_sd": 0.1,
+        "mc_bayes_mu": 4.953,
+        "mc_bayes_sigma": 0.24,
+        "mc_bayes_90": 5.26,
+        "mc_bayes_90_sd": 0.067,
+        "mc_bayes_95": 5.347,
+        "mc_bayes_95_sd": 0.072,
+        "b_bayes_mean": 1.4
+      },
+      {
+        "epoch_id": "E3_1994_2009",
+        "start_year": 1994,
+        "end_year": 2009,
+        "n_events": 674,
+        "mc_stepp": 5.5,
+        "mc_maxc": 4.65,
+        "mc_maxc_sd": 0.095,
+        "mc_mbs": 4.547,
+        "mc_mbs_sd": 0.11,
+        "mc_bayes_mu": 4.451,
+        "mc_bayes_sigma": 0.172,
+        "mc_bayes_90": 4.672,
+        "mc_bayes_90_sd": 0.034,
+        "mc_bayes_95": 4.734,
+        "mc_bayes_95_sd": 0.037,
+        "b_bayes_mean": 1.511
+      },
+      {
+        "epoch_id": "E4_2010_2025",
+        "start_year": 2010,
+        "end_year": 2025,
+        "n_events": 1105,
+        "mc_stepp": 4.0,
+        "mc_maxc": 4.604,
+        "mc_maxc_sd": 0.08,
+        "mc_mbs": 4.464,
+        "mc_mbs_sd": 0.1,
+        "mc_bayes_mu": 4.469,
+        "mc_bayes_sigma": 0.246,
+        "mc_bayes_90": 4.784,
+        "mc_bayes_90_sd": 0.039,
+        "mc_bayes_95": 4.873,
+        "mc_bayes_95_sd": 0.042,
+        "b_bayes_mean": 1.416
+      }
+    ],
+    "mc_comparison_gk": [
+      {
+        "epoch_id": "E1_1900_1963",
+        "start_year": 1900,
+        "end_year": 1963,
+        "n_events": 31,
+        "mc_stepp": 5.0,
+        "mc_maxc": 6.034,
+        "mc_maxc_sd": 0.166,
+        "mc_mbs": 5.715,
+        "mc_mbs_sd": 0.331,
+        "mc_bayes_mu": 5.894,
+        "mc_bayes_sigma": 0.377,
+        "mc_bayes_90": 6.378,
+        "mc_bayes_90_sd": 0.23,
+        "mc_bayes_95": 6.515,
+        "mc_bayes_95_sd": 0.249,
+        "b_bayes_mean": 0.977
+      },
+      {
+        "epoch_id": "E2_1964_1993",
+        "start_year": 1964,
+        "end_year": 1993,
+        "n_events": 194,
+        "mc_stepp": 5.0,
+        "mc_maxc": 5.112,
+        "mc_maxc_sd": 0.08,
+        "mc_mbs": 5.019,
+        "mc_mbs_sd": 0.129,
+        "mc_bayes_mu": 4.89,
+        "mc_bayes_sigma": 0.21,
+        "mc_bayes_90": 5.16,
+        "mc_bayes_90_sd": 0.071,
+        "mc_bayes_95": 5.236,
+        "mc_bayes_95_sd": 0.077,
+        "b_bayes_mean": 1.27
+      },
+      {
+        "epoch_id": "E3_1994_2009",
+        "start_year": 1994,
+        "end_year": 2009,
+        "n_events": 317,
+        "mc_stepp": 4.5,
+        "mc_maxc": 4.731,
+        "mc_maxc_sd": 0.08,
+        "mc_mbs": 4.473,
+        "mc_mbs_sd": 0.123,
+        "mc_bayes_mu": 4.479,
+        "mc_bayes_sigma": 0.2,
+        "mc_bayes_90": 4.736,
+        "mc_bayes_90_sd": 0.048,
+        "mc_bayes_95": 4.809,
+        "mc_bayes_95_sd": 0.052,
+        "b_bayes_mean": 1.398
+      },
+      {
+        "epoch_id": "E4_2010_2025",
+        "start_year": 2010,
+        "end_year": 2025,
+        "n_events": 345,
+        "mc_stepp": 4.0,
+        "mc_maxc": 4.638,
+        "mc_maxc_sd": 0.08,
+        "mc_mbs": 4.477,
+        "mc_mbs_sd": 0.131,
+        "mc_bayes_mu": 4.372,
+        "mc_bayes_sigma": 0.249,
+        "mc_bayes_90": 4.691,
+        "mc_bayes_90_sd": 0.071,
+        "mc_bayes_95": 4.781,
+        "mc_bayes_95_sd": 0.077,
+        "b_bayes_mean": 1.19
+      }
+    ],
+    "zone_statistics": {
+      "MHT_W": {
+        "area_km2": 68257.5,
+        "n_all": 310,
+        "n_gk_main": 191,
+        "n_reas_main": 272,
+        "n_mw_ge_4p5_gk": 149,
+        "max_mw_obs": 6.96
+      },
+      "MHT_C": {
+        "area_km2": 62131.5,
+        "n_all": 568,
+        "n_gk_main": 136,
+        "n_reas_main": 264,
+        "n_mw_ge_4p5_gk": 89,
+        "max_mw_obs": 7.8
+      },
+      "MHT_E": {
+        "area_km2": 42513.8,
+        "n_all": 163,
+        "n_gk_main": 110,
+        "n_reas_main": 145,
+        "n_mw_ge_4p5_gk": 73,
+        "max_mw_obs": 8.0
+      },
+      "THS_CRUST": {
+        "area_km2": 206469.3,
+        "n_all": 878,
+        "n_gk_main": 313,
+        "n_reas_main": 569,
+        "n_mw_ge_4p5_gk": 219,
+        "max_mw_obs": 7.1
+      },
+      "FORELAND_DEEP": {
+        "area_km2": 189418.7,
+        "n_all": 185,
+        "n_gk_main": 137,
+        "n_reas_main": 177,
+        "n_mw_ge_4p5_gk": 81,
+        "max_mw_obs": 6.84
+      }
+    },
+    "top10_largest_events": [
+      {
+        "time": "1934-01-15 08:43:25.820+00:00",
+        "lat": 27.275,
+        "lon": 86.941,
+        "depth_km": 15.0,
+        "mag_raw": 8.0,
+        "mag_type_raw": "mw",
+        "mw_mean": 8.0,
+        "mw_sigma": 0.18,
+        "zone_id": "MHT_E",
+        "source_catalog": "ISC-GEM"
+      },
+      {
+        "time": "2015-04-25 06:11:25.950+00:00",
+        "lat": 28.2305,
+        "lon": 84.7314,
+        "depth_km": 8.22,
+        "mag_raw": 7.8,
+        "mag_type_raw": "mww",
+        "mw_mean": 7.8,
+        "mw_sigma": 0.08,
+        "zone_id": "MHT_C",
+        "source_catalog": "USGS-ComCat"
+      },
+      {
+        "time": "2015-05-12 07:05:18.835+00:00",
+        "lat": 27.8014,
+        "lon": 86.126,
+        "depth_km": 12.3,
+        "mag_raw": 7.23,
+        "mag_type_raw": "MW",
+        "mw_mean": 7.23,
+        "mw_sigma": 0.08,
+        "zone_id": "MHT_C",
+        "source_catalog": "ISC-Bulletin"
+      },
+      {
+        "time": "2025-01-07 01:05:16.734+00:00",
+        "lat": 28.6036,
+        "lon": 87.3781,
+        "depth_km": 10.0,
+        "mag_raw": 7.1,
+        "mag_type_raw": "mww",
+        "mw_mean": 7.1,
+        "mw_sigma": 0.08,
+        "zone_id": "THS_CRUST",
+        "source_catalog": "USGS-ComCat"
+      },
+      {
+        "time": "1916-08-28 06:39:41.360+00:00",
+        "lat": 29.67,
+        "lon": 80.684,
+        "depth_km": 20.0,
+        "mag_raw": 6.96,
+        "mag_type_raw": "mw",
+        "mw_mean": 6.96,
+        "mw_sigma": 0.18,
+        "zone_id": "MHT_W",
+        "source_catalog": "ISC-GEM"
+      },
+      {
+        "time": "2011-09-18 12:40:49.588+00:00",
+        "lat": 27.8039,
+        "lon": 88.1536,
+        "depth_km": 29.6,
+        "mag_raw": 6.9,
+        "mag_type_raw": "MW",
+        "mw_mean": 6.9,
+        "mw_sigma": 0.08,
+        "zone_id": "MHT_E",
+        "source_catalog": "ISC-Bulletin"
+      },
+      {
+        "time": "1936-05-27 06:19:14.800+00:00",
+        "lat": 28.378,
+        "lon": 83.32,
+        "depth_km": 15.0,
+        "mag_raw": 6.87,
+        "mag_type_raw": "mw",
+        "mw_mean": 6.87,
+        "mw_sigma": 0.18,
+        "zone_id": "MHT_C",
+        "source_catalog": "ISC-GEM"
+      },
+      {
+        "time": "1988-08-20 23:09:10.997+00:00",
+        "lat": 26.7162,
+        "lon": 86.6247,
+        "depth_km": 58.1,
+        "mag_raw": 6.84,
+        "mag_type_raw": "MW",
+        "mw_mean": 6.84,
+        "mw_sigma": 0.08,
+        "zone_id": "FORELAND_DEEP",
+        "source_catalog": "ISC-Bulletin"
+      },
+      {
+        "time": "2015-04-26 07:09:09.314+00:00",
+        "lat": 27.7365,
+        "lon": 85.9788,
+        "depth_km": 13.4,
+        "mag_raw": 6.7,
+        "mag_type_raw": "MW",
+        "mw_mean": 6.7,
+        "mw_sigma": 0.08,
+        "zone_id": "MHT_C",
+        "source_catalog": "ISC-Bulletin"
+      },
+      {
+        "time": "2008-08-25 13:21:58.820+00:00",
+        "lat": 30.901,
+        "lon": 83.52,
+        "depth_km": 12.0,
+        "mag_raw": 6.7,
+        "mag_type_raw": "mwc",
+        "mw_mean": 6.7,
+        "mw_sigma": 0.08,
+        "zone_id": "THS_CRUST",
+        "source_catalog": "USGS-ComCat"
+      }
+    ]
+  },
+  "phase3": {
+    "mode": "prod",
+    "prior_predictive_checks": {
+      "rate_95ci_yr": [
+        1.33,
+        192.65
+      ],
+      "rate_median_yr": 13.881,
+      "max_mag_100yr_98ci": [
+        6.06,
+        8.66
+      ],
+      "etas_subcritical_fraction": 1.0,
+      "ktm_pga475_prior_median_g": 0.667,
+      "ktm_pga475_prior_95ci_g": [
+        0.137,
+        2.722
+      ],
+      "figure_saved": "D:\\projects\\bayesian_earthquake_sim\\figures\\priors\\prior_predictive_checks.pdf",
+      "all_ppc_passed": true
+    },
+    "equivalence_verification": {
+      "n_mc_catalogs": 35000,
+      "pga475_analytical_g": 0.7484,
+      "pga475_mc_g": 0.7514,
+      "rel_diff_pga475": 0.00405,
+      "max_abs_pexc50_diff": 0.00462,
+      "equivalence_passed": true
+    },
+    "mcmc_diagnostics": {
+      "gamma_poisson_baseline": {
+        "chains": 4,
+        "draws": 1500,
+        "tune": 1500,
+        "max_rhat": 1.00151,
+        "min_ess_bulk": 6237.8,
+        "min_ess_tail": 3704.2,
+        "n_divergences": 0,
+        "rhat_pass": true,
+        "ess_pass": true,
+        "divergence_pass": true
+      },
+      "hierarchical_truncated_gr": {
+        "chains": 4,
+        "draws": 1500,
+        "tune": 1500,
+        "max_rhat": 1.00286,
+        "min_ess_bulk": 940.0,
+        "min_ess_tail": 1392.8,
+        "n_divergences": 0,
+        "rhat_pass": true,
+        "ess_pass": true,
+        "divergence_pass": true
+      },
+      "hierarchical_pre2015_train": {
+        "chains": 4,
+        "draws": 1500,
+        "tune": 1500,
+        "max_rhat": 1.00495,
+        "min_ess_bulk": 797.6,
+        "min_ess_tail": 1129.9,
+        "n_divergences": 0,
+        "rhat_pass": true,
+        "ess_pass": true,
+        "divergence_pass": true
+      },
+      "hierarchical_reasenberg": {
+        "chains": 4,
+        "draws": 1500,
+        "tune": 1500,
+        "max_rhat": 1.00449,
+        "min_ess_bulk": 735.3,
+        "min_ess_tail": 1127.8,
+        "n_divergences": 0,
+        "rhat_pass": true,
+        "ess_pass": true,
+        "divergence_pass": true
+      }
+    },
+    "hierarchical_posterior_summary": {
+      "zones": {
+        "MHT_W": {
+          "lambda_mean": 2.7785,
+          "lambda_sd": 0.309,
+          "lambda_ci90": [
+            2.3031,
+            3.3173
+          ],
+          "b_mean": 1.2587,
+          "b_sd": 0.0801,
+          "b_ci90": [
+            1.121,
+            1.3851
+          ],
+          "corr_lambda_b": 0.2682,
+          "mmax_mean": 8.643,
+          "mmax_sd": 0.225,
+          "mmax_ci90": [
+            8.261,
+            8.99
+          ]
+        },
+        "MHT_C": {
+          "lambda_mean": 1.6362,
+          "lambda_sd": 0.2151,
+          "lambda_ci90": [
+            1.3098,
+            2.0214
+          ],
+          "b_mean": 1.3564,
+          "b_sd": 0.0934,
+          "b_ci90": [
+            1.2171,
+            1.523
+          ],
+          "corr_lambda_b": 0.1277,
+          "mmax_mean": 8.603,
+          "mmax_sd": 0.229,
+          "mmax_ci90": [
+            8.233,
+            8.966
+          ]
+        },
+        "MHT_E": {
+          "lambda_mean": 1.3027,
+          "lambda_sd": 0.1845,
+          "lambda_ci90": [
+            1.0155,
+            1.6162
+          ],
+          "b_mean": 1.3475,
+          "b_sd": 0.0936,
+          "b_ci90": [
+            1.2054,
+            1.5186
+          ],
+          "corr_lambda_b": 0.1314,
+          "mmax_mean": 8.649,
+          "mmax_sd": 0.219,
+          "mmax_ci90": [
+            8.3,
+            8.998
+          ]
+        },
+        "THS_CRUST": {
+          "lambda_mean": 4.1569,
+          "lambda_sd": 0.4066,
+          "lambda_ci90": [
+            3.5395,
+            4.8867
+          ],
+          "b_mean": 1.2826,
+          "b_sd": 0.0722,
+          "b_ci90": [
+            1.164,
+            1.3986
+          ],
+          "corr_lambda_b": 0.3382,
+          "mmax_mean": 7.273,
+          "mmax_sd": 0.242,
+          "mmax_ci90": [
+            6.921,
+            7.698
+          ]
+        },
+        "FORELAND_DEEP": {
+          "lambda_mean": 1.5578,
+          "lambda_sd": 0.2053,
+          "lambda_ci90": [
+            1.2402,
+            1.9208
+          ],
+          "b_mean": 1.3478,
+          "b_sd": 0.0917,
+          "b_ci90": [
+            1.2081,
+            1.5111
+          ],
+          "corr_lambda_b": 0.1499,
+          "mmax_mean": 7.221,
+          "mmax_sd": 0.202,
+          "mmax_ci90": [
+            6.953,
+            7.604
+          ]
+        }
+      },
+      "hyperparameters": {
+        "mu_b": {
+          "mean": 1.17,
+          "sd": 0.0741,
+          "ci90": [
+            1.0499,
+            1.2911
+          ]
+        },
+        "tau_b": {
+          "mean": 0.1014,
+          "sd": 0.0767,
+          "ci90": [
+            0.0091,
+            0.2497
+          ]
+        },
+        "mu_log_r": {
+          "mean": -10.4437,
+          "sd": 0.3142,
+          "ci90": [
+            -10.9589,
+            -9.9508
+          ]
+        },
+        "tau_log_r": {
+          "mean": 0.6837,
+          "sd": 0.2437,
+          "ci90": [
+            0.3792,
+            1.1511
+          ]
+        },
+        "sigma_c": {
+          "mean": 0.1649,
+          "sd": 0.0279,
+          "ci90": [
+            0.1215,
+            0.2131
+          ]
+        }
+      }
+    },
+    "gamma_poisson_posterior_summary": {
+      "zones": {
+        "MHT_W": {
+          "lambda_mean": 2.8428,
+          "lambda_sd": 0.2581,
+          "lambda_ci90": [
+            2.4373,
+            3.2769
+          ],
+          "b_mean": 1.1253,
+          "b_sd": 0.0717,
+          "b_ci90": [
+            1.0078,
+            1.2464
+          ],
+          "corr_lambda_b": 0.2564
+        },
+        "MHT_C": {
+          "lambda_mean": 1.8454,
+          "lambda_sd": 0.2093,
+          "lambda_ci90": [
+            1.5148,
+            2.2014
+          ],
+          "b_mean": 1.295,
+          "b_sd": 0.0985,
+          "b_ci90": [
+            1.1398,
+            1.4605
+          ],
+          "corr_lambda_b": 0.2647
+        },
+        "MHT_E": {
+          "lambda_mean": 1.4807,
+          "lambda_sd": 0.1843,
+          "lambda_ci90": [
+            1.1933,
+            1.7939
+          ],
+          "b_mean": 1.2766,
+          "b_sd": 0.1042,
+          "b_ci90": [
+            1.1099,
+            1.4514
+          ],
+          "corr_lambda_b": 0.2685
+        },
+        "THS_CRUST": {
+          "lambda_mean": 4.3328,
+          "lambda_sd": 0.3237,
+          "lambda_ci90": [
+            3.822,
+            4.8721
+          ],
+          "b_mean": 1.1663,
+          "b_sd": 0.0624,
+          "b_ci90": [
+            1.0658,
+            1.2706
+          ],
+          "corr_lambda_b": 0.2965
+        },
+        "FORELAND_DEEP": {
+          "lambda_mean": 1.716,
+          "lambda_sd": 0.1978,
+          "lambda_ci90": [
+            1.4011,
+            2.0509
+          ],
+          "b_mean": 1.2619,
+          "b_sd": 0.0996,
+          "b_ci90": [
+            1.1011,
+            1.4278
+          ],
+          "corr_lambda_b": 0.2706
+        }
+      },
+      "hyperparameters": {}
+    },
+    "etas_posterior_full": {
+      "n_events_fitted": 801,
+      "window_years": "1994-2025",
+      "m0": 4.6,
+      "mu_yr_mean": 9.092,
+      "mu_yr_sd": 0.585,
+      "branching_ratio_mean": 0.678,
+      "branching_ratio_sd": 0.046,
+      "alpha_mean": 1.499,
+      "p_omori_mean": 1.136,
+      "c_days_mean": 0.0069,
+      "d0_km_mean": 9.5,
+      "q_spatial_mean": 2.13,
+      "effective_total_rate_yr_mean": 28.903,
+      "n_divergences": 0
+    },
+    "etas_posterior_train_pre2015": {
+      "n_events_fitted": 387,
+      "window_years": "1994-2014",
+      "m0": 4.6,
+      "mu_yr_mean": 9.212,
+      "mu_yr_sd": 0.698,
+      "branching_ratio_mean": 0.712,
+      "branching_ratio_sd": 0.08,
+      "alpha_mean": 1.685,
+      "p_omori_mean": 1.106,
+      "c_days_mean": 0.0229,
+      "d0_km_mean": 9.54,
+      "q_spatial_mean": 2.07,
+      "effective_total_rate_yr_mean": 35.126,
+      "n_divergences": 0
+    },
+    "bpt_mht_renewal_multipliers": {
+      "MHT_W_gap_since_1505": 2.2492,
+      "MHT_C_post_2015_partial": 0.0,
+      "MHT_E_since_1934": 0.021
+    },
+    "sbc_calibration": {
+      "n_replications": 100,
+      "ks_uniformity_tests": {
+        "mu_b": {
+          "ks_stat": 0.085,
+          "ks_pvalue": 0.4411
+        },
+        "mu_log_r": {
+          "ks_stat": 0.095,
+          "ks_pvalue": 0.3078
+        },
+        "b_z_0": {
+          "ks_stat": 0.055,
+          "ks_pvalue": 0.9064
+        },
+        "lambda_z_0": {
+          "ks_stat": 0.045,
+          "ks_pvalue": 0.982
+        }
+      },
+      "sbc_passed": true,
+      "figure_saved": "D:\\projects\\bayesian_earthquake_sim\\figures\\diagnostics\\sbc_rank_ecdf.pdf"
+    },
+    "classical_kathmandu_pga475_g": 0.7898,
+    "classical_kathmandu_pga2475_g": 1.7295
+  },
+  "classical": {
+    "weichert_full": [
+      {
+        "zone_id": "MHT_W",
+        "n_complete_events": 85.0,
+        "lambda_mle": 2.6874771708757863,
+        "lambda_sd": 0.2914978265276356,
+        "b_mle": 1.135,
+        "b_sd": 0.12310803481208739,
+        "mmax_low": 8.35,
+        "mmax_mid": 8.65,
+        "mmax_high": 8.950000000000001
+      },
+      {
+        "zone_id": "MHT_C",
+        "n_complete_events": 56.0,
+        "lambda_mle": 1.8468113746034749,
+        "lambda_sd": 0.24679055077725817,
+        "b_mle": 1.21,
+        "b_sd": 0.16169305135701675,
+        "mmax_low": 8.299999999999999,
+        "mmax_mid": 8.6,
+        "mmax_high": 8.9
+      },
+      {
+        "zone_id": "MHT_E",
+        "n_complete_events": 54.0,
+        "lambda_mle": 1.7760158828136674,
+        "lambda_sd": 0.24168514933178273,
+        "b_mle": 1.205,
+        "b_sd": 0.163979730002985,
+        "mmax_low": 8.35,
+        "mmax_mid": 8.65,
+        "mmax_high": 8.950000000000001
+      },
+      {
+        "zone_id": "THS_CRUST",
+        "n_complete_events": 129.0,
+        "lambda_mle": 4.179399397594559,
+        "lambda_sd": 0.3679755987508896,
+        "b_mle": 1.1749999999999998,
+        "b_sd": 0.10345298149326078,
+        "mmax_low": 7.0,
+        "mmax_mid": 7.3,
+        "mmax_high": 7.6
+      },
+      {
+        "zone_id": "FORELAND_DEEP",
+        "n_complete_events": 53.0,
+        "lambda_mle": 1.8334428892475367,
+        "lambda_sd": 0.25184274923475547,
+        "b_mle": 1.2999999999999998,
+        "b_sd": 0.17856873313329572,
+        "mmax_low": 6.9,
+        "mmax_mid": 7.2,
+        "mmax_high": 7.5
+      }
+    ],
+    "weichert_train_pre2015": [
+      {
+        "zone_id": "MHT_W",
+        "n_complete_events": 60.0,
+        "lambda_mle": 2.3602367037425753,
+        "lambda_sd": 0.3047052482234161,
+        "b_mle": 1.055,
+        "b_sd": 0.13619991434162748,
+        "mmax_low": 8.35,
+        "mmax_mid": 8.65,
+        "mmax_high": 8.950000000000001
+      },
+      {
+        "zone_id": "MHT_C",
+        "n_complete_events": 35.0,
+        "lambda_mle": 1.6053352147229778,
+        "lambda_sd": 0.2713511773977283,
+        "b_mle": 1.295,
+        "b_sd": 0.21889495197468578,
+        "mmax_low": 8.299999999999999,
+        "mmax_mid": 8.6,
+        "mmax_high": 8.9
+      },
+      {
+        "zone_id": "MHT_E",
+        "n_complete_events": 44.0,
+        "lambda_mle": 1.8603157195321574,
+        "lambda_sd": 0.2804531469676453,
+        "b_mle": 1.16,
+        "b_sd": 0.17487657985510288,
+        "mmax_low": 8.35,
+        "mmax_mid": 8.65,
+        "mmax_high": 8.950000000000001
+      },
+      {
+        "zone_id": "THS_CRUST",
+        "n_complete_events": 94.0,
+        "lambda_mle": 3.9191359274004416,
+        "lambda_sd": 0.4042280062496975,
+        "b_mle": 1.135,
+        "b_sd": 0.11706631145037305,
+        "mmax_low": 7.0,
+        "mmax_mid": 7.3,
+        "mmax_high": 7.6
+      },
+      {
+        "zone_id": "FORELAND_DEEP",
+        "n_complete_events": 40.0,
+        "lambda_mle": 1.7173234839290907,
+        "lambda_sd": 0.2715326844255747,
+        "b_mle": 1.18,
+        "b_sd": 0.18657438194993436,
+        "mmax_low": 6.9,
+        "mmax_mid": 7.2,
+        "mmax_high": 7.5
+      }
+    ],
+    "sites_hazard": {
+      "Kathmandu": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.5373927237720568,
+          0.8639269719652404,
+          0.5907719770361968,
+          0.44223247884704303,
+          0.28515404477983297,
+          0.15469374482312015,
+          0.09020703248477695,
+          0.05966835840669892,
+          0.03206177047373654,
+          0.02025254247240274,
+          0.01412554649614604,
+          0.010526170494153294,
+          0.006627415657447901,
+          0.004616185746879012,
+          0.0034112069523061337,
+          0.002318442536552932,
+          0.0013553319026967535,
+          0.0008586672691198922,
+          0.0005730438412976447,
+          0.00028282454748378686,
+          0.00015296491756039367,
+          8.805661555910117e-05
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          1.0,
+          0.9999999999998516,
+          0.9999999997505155,
+          0.9999993573735556,
+          0.999562610843639,
+          0.9890054064695379,
+          0.949380475647066,
+          0.798726082230773,
+          0.6367366129331837,
+          0.5065221599712619,
+          0.4092181942227706,
+          0.2820610797716756,
+          0.20610914336738584,
+          0.15680779654552446,
+          0.10945542987189327,
+          0.06552144003270255,
+          0.042024775901655875,
+          0.028245610415637556,
+          0.014041709870529662,
+          0.007619072468031063,
+          0.004393152527634836
+        ],
+        "pga_475_mean_curve": 0.7898,
+        "pga_2475_mean_curve": 1.7295,
+        "pga_475_ci90": [
+          0.3934,
+          1.5675
+        ],
+        "pga_2475_ci90": [
+          0.7223,
+          2.9044
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475_g": [
+          0.7898,
+          1.0382,
+          1.747,
+          1.9072,
+          1.7965,
+          1.4885,
+          1.0328,
+          0.7719,
+          0.6165,
+          0.4289,
+          0.3325,
+          0.2264
+        ],
+        "uhs_2475_g": [
+          1.7295,
+          2.3033,
+          3.9894,
+          4.3516,
+          4.0299,
+          3.2849,
+          2.3463,
+          1.8161,
+          1.4964,
+          1.0879,
+          0.8696,
+          0.6144
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.6874771708757863,
+            1.8468113746034749,
+            1.7760158828136674,
+            4.179399397594559,
+            1.8334428892475367
+          ],
+          "b": [
+            1.135,
+            1.21,
+            1.205,
+            1.1749999999999998,
+            1.2999999999999998
+          ],
+          "mmax": [
+            8.65,
+            8.6,
+            8.65,
+            7.3,
+            7.2
+          ]
+        }
+      },
+      "Pokhara": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.4436374315035654,
+          0.7915884271421125,
+          0.5327811226697455,
+          0.3940134505866514,
+          0.24958985836174669,
+          0.13270387510328094,
+          0.0764704385113446,
+          0.05015365253513242,
+          0.026312946693816702,
+          0.015998143112043492,
+          0.010620735807054414,
+          0.007487744034460421,
+          0.004210507163989161,
+          0.0026497968774789205,
+          0.0018006042939558906,
+          0.0011138573505965084,
+          0.0005925678242839409,
+          0.0003580550765675289,
+          0.00023352702347313845,
+          0.000113611159291544,
+          6.14669558392009e-05,
+          3.552018658337688e-05
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          1.0,
+          0.9999999999973035,
+          0.9999999972196042,
+          0.9999961961350579,
+          0.9986866757428503,
+          0.9781492913520768,
+          0.918543213533185,
+          0.7316994132648946,
+          0.5506293162689933,
+          0.4120049740292574,
+          0.31228942245080593,
+          0.18984148926824373,
+          0.12408817006801354,
+          0.08609642846616727,
+          0.05417041373806408,
+          0.029193773350870145,
+          0.017743451597175053,
+          0.011608447132729571,
+          0.00566445410258587,
+          0.0030686298931205114,
+          0.0017744331578366523
+        ],
+        "pga_475_mean_curve": 0.5573,
+        "pga_2475_mean_curve": 1.1849,
+        "pga_475_ci90": [
+          0.338,
+          0.871
+        ],
+        "pga_2475_ci90": [
+          0.6238,
+          1.8453
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475_g": [
+          0.5573,
+          0.7385,
+          1.2442,
+          1.3506,
+          1.2727,
+          1.0586,
+          0.7417,
+          0.5564,
+          0.446,
+          0.3134,
+          0.2443,
+          0.1681
+        ],
+        "uhs_2475_g": [
+          1.1849,
+          1.5567,
+          2.5966,
+          2.84,
+          2.7158,
+          2.3293,
+          1.7209,
+          1.3459,
+          1.1097,
+          0.8114,
+          0.6497,
+          0.4616
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.6874771708757863,
+            1.8468113746034749,
+            1.7760158828136674,
+            4.179399397594559,
+            1.8334428892475367
+          ],
+          "b": [
+            1.135,
+            1.21,
+            1.205,
+            1.1749999999999998,
+            1.2999999999999998
+          ],
+          "mmax": [
+            8.65,
+            8.6,
+            8.65,
+            7.3,
+            7.2
+          ]
+        }
+      },
+      "Biratnagar": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.1940049358407088,
+          0.63527715064033,
+          0.40223643052851543,
+          0.2783218725634667,
+          0.1550449370084615,
+          0.06631938344678322,
+          0.031065049851120574,
+          0.01742918920313311,
+          0.007355963749613524,
+          0.003868647974145828,
+          0.0023121785430955935,
+          0.0015038357770205087,
+          0.0007526828588636606,
+          0.0004380464297529323,
+          0.00028251034783499424,
+          0.0001673249422301307,
+          8.796467268809086e-05,
+          5.472898562769724e-05,
+          3.739964049517129e-05,
+          2.0186961583689413e-05,
+          1.2011223360121906e-05,
+          7.5273585694000605e-06
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          0.999999999999984,
+          0.9999999981569085,
+          0.9999990956900119,
+          0.999570224187031,
+          0.9637011483188268,
+          0.7884412396896625,
+          0.581659447874626,
+          0.3077431263038418,
+          0.17587445373566513,
+          0.1091764679207402,
+          0.07243442746724982,
+          0.03693477934759748,
+          0.021664207231014032,
+          0.01402622036143586,
+          0.008331347460326599,
+          0.004388575569516662,
+          0.0027327086168742465,
+          0.0018682346976985897,
+          0.001008838858753247,
+          0.0006003808672435662,
+          0.00037629711094600005
+        ],
+        "pga_475_mean_curve": 0.2601,
+        "pga_2475_mean_curve": 0.5171,
+        "pga_475_ci90": [
+          0.1034,
+          0.3988
+        ],
+        "pga_2475_ci90": [
+          0.1845,
+          0.865
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475_g": [
+          0.2601,
+          0.3168,
+          0.5475,
+          0.6424,
+          0.6613,
+          0.6283,
+          0.5224,
+          0.4394,
+          0.3879,
+          0.2997,
+          0.2462,
+          0.1772
+        ],
+        "uhs_2475_g": [
+          0.5171,
+          0.6338,
+          1.0877,
+          1.272,
+          1.3146,
+          1.274,
+          1.114,
+          0.9779,
+          0.8939,
+          0.7239,
+          0.6164,
+          0.4633
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.6874771708757863,
+            1.8468113746034749,
+            1.7760158828136674,
+            4.179399397594559,
+            1.8334428892475367
+          ],
+          "b": [
+            1.135,
+            1.21,
+            1.205,
+            1.1749999999999998,
+            1.2999999999999998
+          ],
+          "mmax": [
+            8.65,
+            8.6,
+            8.65,
+            7.3,
+            7.2
+          ]
+        }
+      },
+      "Dhangadhi": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "mean_annual_rate": [
+          1.6914452582140755,
+          1.0419597022014595,
+          0.7455006875732357,
+          0.5738199790193008,
+          0.3830453882386414,
+          0.21627016467497806,
+          0.12989180640310008,
+          0.0873762900740356,
+          0.04729144196590806,
+          0.029346877061519734,
+          0.019794532698609795,
+          0.014144009824948933,
+          0.00813558938289003,
+          0.005219212756870119,
+          0.003607274189598525,
+          0.0022825220638313984,
+          0.0012550936403492232,
+          0.0007812527687784278,
+          0.0005238182956201708,
+          0.0002680378732539793,
+          0.0001516506805259324,
+          9.115907499084085e-05
+        ],
+        "mean_pexc_50yr": [
+          1.0,
+          1.0,
+          0.9999999999999999,
+          0.9999999999996535,
+          0.99999999518856,
+          0.9999798742050284,
+          0.998488405643799,
+          0.9873337525395833,
+          0.9060104899634682,
+          0.769462987148916,
+          0.6283217190050423,
+          0.5069775119369659,
+          0.33420899842812146,
+          0.22968875987008208,
+          0.16503352904292856,
+          0.1078545535994806,
+          0.060826158336635294,
+          0.03830953152997507,
+          0.025850907606138507,
+          0.013312488132623423,
+          0.007553859137047314,
+          0.004547582042254805
+        ],
+        "pga_475_mean_curve": 0.7797,
+        "pga_2475_mean_curve": 1.6769,
+        "pga_475_ci90": [
+          0.4814,
+          1.1704
+        ],
+        "pga_2475_ci90": [
+          0.9375,
+          2.5265
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475_g": [
+          0.7797,
+          0.9949,
+          1.6836,
+          1.8992,
+          1.867,
+          1.6589,
+          1.2736,
+          1.0159,
+          0.8519,
+          0.6211,
+          0.4926,
+          0.34
+        ],
+        "uhs_2475_g": [
+          1.6769,
+          2.1177,
+          3.565,
+          4.089,
+          4.0983,
+          3.7449,
+          3.0138,
+          2.5091,
+          2.1711,
+          1.6553,
+          1.3559,
+          0.9715
+        ],
+        "point_estimate_params": {
+          "lambda": [
+            2.6874771708757863,
+            1.8468113746034749,
+            1.7760158828136674,
+            4.179399397594559,
+            1.8334428892475367
+          ],
+          "b": [
+            1.135,
+            1.21,
+            1.205,
+            1.1749999999999998,
+            1.2999999999999998
+          ],
+          "mmax": [
+            8.65,
+            8.6,
+            8.65,
+            7.3,
+            7.2
+          ]
+        }
+      }
+    }
+  },
+  "phase4": {
+    "mode": "prod",
+    "n_synthetic_catalogs": 10000,
+    "horizon_years": 50.0,
+    "catalog_statistics": {
+      "poisson_50yr_count_mean": 572.15,
+      "poisson_50yr_count_ci90": [
+        492,
+        660
+      ],
+      "poisson_50yr_max_mw_median": 6.71,
+      "poisson_50yr_max_mw_ci90": [
+        6.23,
+        7.44
+      ],
+      "etas_50yr_count_mean": 1682.68,
+      "etas_50yr_count_ci90": [
+        1320,
+        2154
+      ]
+    },
+    "focus_sites_hazard": {
+      "Kathmandu": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "annual_rate_mean": [
+          1.2767186969283666,
+          0.7320419250512915,
+          0.5047984139030807,
+          0.3788635769387077,
+          0.24378018812995855,
+          0.13054481385893105,
+          0.07469591535068047,
+          0.04849975495588244,
+          0.025194055602680048,
+          0.01546348867038858,
+          0.010531258434571715,
+          0.007695084689859435,
+          0.00470063464904669,
+          0.0031998217389477964,
+          0.0023194839329410324,
+          0.0015367657144939567,
+          0.0008648484217114982,
+          0.0005295088333017751,
+          0.0003427176963919924,
+          0.00016068861852125863,
+          8.349116495329177e-05,
+          4.657054097699805e-05
+        ],
+        "annual_rate_median": [
+          1.2629557259214106,
+          0.7229689787526017,
+          0.49975404911890153,
+          0.37550390552374835,
+          0.24199503506005482,
+          0.12972435324544718,
+          0.07441691035672302,
+          0.04831798158204571,
+          0.025103001372485712,
+          0.015381879678178719,
+          0.010372875777451277,
+          0.007554365197216362,
+          0.004526226058414198,
+          0.00305981782185003,
+          0.0022094050078980327,
+          0.001448569103979914,
+          0.0008094045889024055,
+          0.0004925260178963722,
+          0.0003179942397670743,
+          0.00014848179484973465,
+          7.655835668128964e-05,
+          4.251934277783968e-05
+        ],
+        "annual_rate_ci50": [
+          [
+            1.157389141213593,
+            0.6546920840837183,
+            0.4477739826415565,
+            0.3353829482412669,
+            0.2148498582295134,
+            0.11493254048310508,
+            0.06590649907254693,
+            0.04287922025780151,
+            0.022339587224034795,
+            0.013561288973854582,
+            0.009105270426695093,
+            0.006507189205182406,
+            0.0037685510209093673,
+            0.0024244054487005313,
+            0.001691283455276994,
+            0.0010644995477799334,
+            0.000572142556659388,
+            0.00034094366506117466,
+            0.0002169498784404183,
+            9.933393771883737e-05,
+            5.0970746582987884e-05,
+            2.829506708029947e-05
+          ],
+          [
+            1.3830457672170742,
+            0.8008142417277906,
+            0.5541825062980541,
+            0.41695093112607784,
+            0.2689817916280033,
+            0.1440217493092597,
+            0.08209617338226582,
+            0.053300741641355114,
+            0.027719348209929315,
+            0.017129224720182537,
+            0.011771451383465237,
+            0.008690635520647439,
+            0.00545703624805691,
+            0.003796534174304842,
+            0.0027975780949005837,
+            0.0018790831969919446,
+            0.001077256980038786,
+            0.0006686364884795578,
+            0.00043534212966053255,
+            0.0002046887655044791,
+            0.00010697267605939929,
+            5.9844717518129376e-05
+          ]
+        ],
+        "annual_rate_ci90": [
+          [
+            1.0131563727705408,
+            0.5632101596890228,
+            0.38280015313385457,
+            0.28447546633430965,
+            0.1822083772465895,
+            0.09705231932584131,
+            0.05553081823082771,
+            0.03620772552151506,
+            0.01886281963666485,
+            0.011380284996970937,
+            0.007471824880488565,
+            0.005202084757457245,
+            0.002871225929486534,
+            0.0017931987132390951,
+            0.0011936488605436965,
+            0.0007149806997856884,
+            0.0003595013284232689,
+            0.00020440626894104675,
+            0.00012657578046056605,
+            5.578423128517998e-05,
+            2.7773655384787378e-05,
+            1.5084350080446633e-05
+          ],
+          [
+            1.5642094442460486,
+            0.9165754932543116,
+            0.6395064966566323,
+            0.4834437332275026,
+            0.31393596809518703,
+            0.16881745619042712,
+            0.09617463954620031,
+            0.062492213606306767,
+            0.03190712904396132,
+            0.019832868154771633,
+            0.014007644325054842,
+            0.010651288571856635,
+            0.007032225187742359,
+            0.005101917679203754,
+            0.0038657380146709303,
+            0.0026942214019403652,
+            0.0015905920345432993,
+            0.0010019741261100557,
+            0.0006675640779532549,
+            0.0003218252282575493,
+            0.00016940215351612364,
+            9.645736744268414e-05
+          ]
+        ],
+        "annual_rate_ci95": [
+          [
+            0.981142109534879,
+            0.5446732913600951,
+            0.3673013326843375,
+            0.2723092638046762,
+            0.17374239750470116,
+            0.0926001404074545,
+            0.053248304248306885,
+            0.034483552245904624,
+            0.017874081708998492,
+            0.010820820255823534,
+            0.007063978629361086,
+            0.004945170854163137,
+            0.002672128957152466,
+            0.0015975988612286517,
+            0.0010749165532153533,
+            0.0006349397635550073,
+            0.0003123292574794859,
+            0.00017584792939243,
+            0.00010655149840656144,
+            4.610784615928303e-05,
+            2.28388012271311e-05,
+            1.2434660456271997e-05
+          ],
+          [
+            1.631540482618912,
+            0.9599611516045677,
+            0.6671164400606843,
+            0.5041953370285248,
+            0.3262027520721003,
+            0.1751270294678008,
+            0.09976637598481213,
+            0.0645267147564483,
+            0.033665564963937654,
+            0.020872558104550725,
+            0.014709446956670149,
+            0.011487624496587535,
+            0.007864572867299803,
+            0.005707332255660092,
+            0.004362083671993352,
+            0.003034427293654264,
+            0.001795543777809068,
+            0.0011293547252009956,
+            0.0007465868838058507,
+            0.0003579934297525887,
+            0.00019017531890292268,
+            0.00010642862334881048
+          ]
+        ],
+        "pexc50_mean": [
+          1.0,
+          0.9999999999997058,
+          0.9999999987600663,
+          0.9999998642772198,
+          0.999975759120939,
+          0.9975520415188727,
+          0.9715723473538385,
+          0.9048019427916809,
+          0.7105390686497814,
+          0.5345051066990796,
+          0.4064150617776683,
+          0.3170014468281529,
+          0.20779666110418388,
+          0.14669653008104258,
+          0.10871166579534337,
+          0.07351422594636198,
+          0.0421432197250764,
+          0.02605269195044859,
+          0.01695578347148142,
+          0.007993998090119917,
+          0.004163499816019912,
+          0.0023250549551648513
+        ],
+        "pga_475_mean_curve_g": 0.6324,
+        "pga_475_median_g": 0.6157,
+        "pga_475_ci50_g": [
+          0.5383,
+          0.7046
+        ],
+        "pga_475_ci90_g": [
+          0.4635,
+          0.8592
+        ],
+        "pga_475_ci95_g": [
+          0.443,
+          0.9155
+        ],
+        "pga_2475_mean_curve_g": 1.4,
+        "pga_2475_median_g": 1.3589,
+        "pga_2475_ci90_g": [
+          0.9531,
+          1.8258
+        ],
+        "pga_2475_ci95_g": [
+          0.9015,
+          1.9072
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475": {
+          "mean_g": [
+            0.6287,
+            0.8314,
+            1.4101,
+            1.528,
+            1.427,
+            1.1574,
+            0.7729,
+            0.5573,
+            0.4305,
+            0.2848,
+            0.213,
+            0.1387
+          ],
+          "median_g": [
+            0.6132,
+            0.8118,
+            1.3745,
+            1.4932,
+            1.3971,
+            1.1362,
+            0.7642,
+            0.5517,
+            0.4246,
+            0.2814,
+            0.2109,
+            0.1373
+          ],
+          "ci50_lo": [
+            0.5332,
+            0.705,
+            1.1955,
+            1.3033,
+            1.2308,
+            1.0152,
+            0.6876,
+            0.4967,
+            0.3841,
+            0.2502,
+            0.1856,
+            0.1195
+          ],
+          "ci50_hi": [
+            0.7027,
+            0.9336,
+            1.5803,
+            1.7023,
+            1.5765,
+            1.2707,
+            0.841,
+            0.6068,
+            0.4703,
+            0.3121,
+            0.2343,
+            0.1527
+          ],
+          "ci90_lo": [
+            0.4532,
+            0.5961,
+            1.0142,
+            1.111,
+            1.058,
+            0.8794,
+            0.6002,
+            0.4352,
+            0.3381,
+            0.2198,
+            0.1623,
+            0.1032
+          ],
+          "ci90_hi": [
+            0.844,
+            1.1279,
+            1.9064,
+            2.0421,
+            1.8759,
+            1.4801,
+            0.9678,
+            0.6937,
+            0.5363,
+            0.3603,
+            0.2741,
+            0.1816
+          ],
+          "ci95_lo": [
+            0.4354,
+            0.573,
+            0.9799,
+            1.0755,
+            1.0196,
+            0.8507,
+            0.5856,
+            0.4209,
+            0.3255,
+            0.213,
+            0.1557,
+            0.0993
+          ],
+          "ci95_hi": [
+            0.9043,
+            1.2164,
+            2.0573,
+            2.1875,
+            2.0085,
+            1.5586,
+            0.9969,
+            0.7199,
+            0.5463,
+            0.3772,
+            0.2854,
+            0.1935
+          ]
+        },
+        "uhs_2475": {
+          "mean_g": [
+            1.393,
+            1.8748,
+            3.1949,
+            3.4166,
+            3.1206,
+            2.4922,
+            1.6675,
+            1.225,
+            0.9621,
+            0.6581,
+            0.506,
+            0.3411
+          ],
+          "median_g": [
+            1.3531,
+            1.8173,
+            3.0896,
+            3.3163,
+            3.0388,
+            2.4337,
+            1.6386,
+            1.2021,
+            0.9378,
+            0.6462,
+            0.4939,
+            0.3323
+          ],
+          "ci90_lo": [
+            0.9322,
+            1.2366,
+            2.0911,
+            2.28,
+            2.1415,
+            1.7754,
+            1.2401,
+            0.911,
+            0.7126,
+            0.4797,
+            0.3613,
+            0.2355
+          ],
+          "ci90_hi": [
+            1.8003,
+            2.4441,
+            4.3286,
+            4.6358,
+            4.1386,
+            3.2032,
+            2.1279,
+            1.5626,
+            1.2377,
+            0.8708,
+            0.6895,
+            0.4724
+          ],
+          "ci95_lo": [
+            0.8611,
+            1.1457,
+            1.9508,
+            2.1218,
+            1.9826,
+            1.6924,
+            1.1815,
+            0.8651,
+            0.682,
+            0.457,
+            0.3443,
+            0.2247
+          ],
+          "ci95_hi": [
+            1.8783,
+            2.5564,
+            4.5803,
+            4.8964,
+            4.3628,
+            3.3186,
+            2.1924,
+            1.6058,
+            1.2756,
+            0.9102,
+            0.7217,
+            0.5034
+          ]
+        }
+      },
+      "Pokhara": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "annual_rate_mean": [
+          1.2407793524777804,
+          0.680511730509395,
+          0.4576236694602434,
+          0.33770164051965096,
+          0.21253790120391813,
+          0.11121605720869042,
+          0.06277454064962303,
+          0.04034790465663129,
+          0.020370815378163584,
+          0.011945351208778753,
+          0.007662056982340057,
+          0.005227054140311903,
+          0.002763230126305881,
+          0.0016431283730468753,
+          0.0010602302532978082,
+          0.0006123397642236593,
+          0.0002969180473599098,
+          0.00016721747774632156,
+          0.0001033676876234599,
+          4.670890562286758e-05,
+          2.410968839298077e-05,
+          1.3492825612839138e-05
+        ],
+        "annual_rate_median": [
+          1.2291025157433852,
+          0.6742115986061316,
+          0.4536636264991595,
+          0.33494473638879396,
+          0.2113577763257393,
+          0.11057666596147148,
+          0.06257005493296317,
+          0.040163163783906594,
+          0.02034332182145667,
+          0.011897447838796864,
+          0.007567646240670247,
+          0.005131589752760698,
+          0.0027071519664430225,
+          0.0015892903817860235,
+          0.0010211661118067748,
+          0.0005873971820063051,
+          0.000279782442018937,
+          0.00015568770754363577,
+          9.498981936972698e-05,
+          4.221726488482785e-05,
+          2.156155152827462e-05,
+          1.1972409913614144e-05
+        ],
+        "annual_rate_ci50": [
+          [
+            1.1227028356790119,
+            0.6072228284635475,
+            0.4061132369922724,
+            0.2985501683403079,
+            0.18698590337996768,
+            0.09795968319014882,
+            0.05549090590451193,
+            0.035775034665282236,
+            0.017955631880409165,
+            0.010439834907127995,
+            0.00661256055661657,
+            0.004429853888285444,
+            0.0022770782421671736,
+            0.0013245127666362167,
+            0.0008339304980509764,
+            0.00046312919409635894,
+            0.00021646653076685986,
+            0.0001177815316136563,
+            7.038868105539158e-05,
+            3.0335291306188888e-05,
+            1.516274416571056e-05,
+            8.293512396044309e-06
+          ],
+          [
+            1.3539055519438457,
+            0.7477830693912468,
+            0.5050364367644313,
+            0.3725680386598342,
+            0.2346387491331945,
+            0.12272131612481939,
+            0.06890713277429901,
+            0.044457675487133336,
+            0.02244061729134606,
+            0.013315842641197919,
+            0.00859530142420165,
+            0.005909744442892965,
+            0.0031701729387300344,
+            0.0019008546207048142,
+            0.001240545682028808,
+            0.0007242643518253314,
+            0.0003556801093265032,
+            0.00020350084310438713,
+            0.0001269202091869005,
+            5.805295793779161e-05,
+            3.0134620484771168e-05,
+            1.694391779172693e-05
+          ]
+        ],
+        "annual_rate_ci90": [
+          [
+            0.9811923277116568,
+            0.5208781084447621,
+            0.3449066531271082,
+            0.2526325005620491,
+            0.15789749481292772,
+            0.08268115887619149,
+            0.04683564270458031,
+            0.030414585969317,
+            0.015184545909653652,
+            0.008672747284424086,
+            0.005422000136671186,
+            0.003591597185183608,
+            0.0017805752176040406,
+            0.0009969532197282478,
+            0.0006109318965609004,
+            0.00033063052391212706,
+            0.00014692984190038623,
+            7.619903834042977e-05,
+            4.441556587782911e-05,
+            1.8219357365694223e-05,
+            8.83418595748987e-06,
+            4.663920702808778e-06
+          ],
+          [
+            1.5335451260930981,
+            0.852958906480927,
+            0.5821552184988936,
+            0.4323579219934085,
+            0.2741782727234146,
+            0.1434706598029694,
+            0.08077691187463978,
+            0.05147439225676874,
+            0.025872533611995298,
+            0.015458109722682658,
+            0.010193452050833086,
+            0.007181398522500018,
+            0.003963187801308326,
+            0.0024416727441074356,
+            0.001643718899026876,
+            0.0009932012757499248,
+            0.0005078122190196022,
+            0.0002974288759452854,
+            0.00019073874707559326,
+            9.034953510894177e-05,
+            4.819758781278805e-05,
+            2.769096669113773e-05
+          ]
+        ],
+        "annual_rate_ci95": [
+          [
+            0.9467569196930389,
+            0.5007192076143008,
+            0.33034074187665113,
+            0.24136265150001707,
+            0.1511172452898451,
+            0.07873954624630831,
+            0.04493385378439528,
+            0.02880227643123589,
+            0.014406985366829881,
+            0.008276833676511958,
+            0.005113414138212965,
+            0.003375669616283755,
+            0.0016484456217180012,
+            0.0009157202076816837,
+            0.000558743728549463,
+            0.0002978324545341249,
+            0.00012913800175791315,
+            6.588129029418188e-05,
+            3.7490291376032435e-05,
+            1.529695996623917e-05,
+            7.30746803805703e-06,
+            3.873395989312866e-06
+          ],
+          [
+            1.5860323619314285,
+            0.8924018044724218,
+            0.607361173278192,
+            0.4507854140234867,
+            0.2844121346289486,
+            0.1485062496189595,
+            0.083294967404763,
+            0.053508180630956366,
+            0.027420304031447604,
+            0.016304575795884443,
+            0.010806464520941946,
+            0.007626791387276093,
+            0.004244104980141303,
+            0.002661822809762597,
+            0.001796896600089591,
+            0.0010834875766844293,
+            0.0005575618970461317,
+            0.00032910652186172095,
+            0.0002120378711282215,
+            0.00010250885400827174,
+            5.474432748722485e-05,
+            3.138850106818056e-05
+          ]
+        ],
+        "pexc50_mean": [
+          1.0,
+          0.9999999999974744,
+          0.9999999919960105,
+          0.9999993178972814,
+          0.999914955397568,
+          0.9943825240259666,
+          0.9510918233673945,
+          0.8602354657715261,
+          0.6339476947100009,
+          0.4466674781592626,
+          0.3164090187270859,
+          0.22883386464478292,
+          0.12855214629937967,
+          0.0786425491891144,
+          0.05151313156872058,
+          0.030103358332892616,
+          0.014720881617100867,
+          0.00832012607144634,
+          0.005152464974605966,
+          0.0023320853932594994,
+          0.0012045686885830448,
+          0.0006743498412621876
+        ],
+        "pga_475_mean_curve_g": 0.4495,
+        "pga_475_median_g": 0.4444,
+        "pga_475_ci50_g": [
+          0.4132,
+          0.4784
+        ],
+        "pga_475_ci90_g": [
+          0.3736,
+          0.5353
+        ],
+        "pga_475_ci95_g": [
+          0.3624,
+          0.5574
+        ],
+        "pga_2475_mean_curve_g": 0.8848,
+        "pga_2475_median_g": 0.8668,
+        "pga_2475_ci90_g": [
+          0.6983,
+          1.0984
+        ],
+        "pga_2475_ci95_g": [
+          0.6743,
+          1.1466
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475": {
+          "mean_g": [
+            0.4476,
+            0.6013,
+            1.0179,
+            1.0935,
+            1.0161,
+            0.8227,
+            0.5504,
+            0.3978,
+            0.309,
+            0.2076,
+            0.157,
+            0.1043
+          ],
+          "median_g": [
+            0.4441,
+            0.5964,
+            1.0067,
+            1.0845,
+            1.0114,
+            0.8171,
+            0.5465,
+            0.3942,
+            0.3052,
+            0.2042,
+            0.154,
+            0.102
+          ],
+          "ci50_lo": [
+            0.4094,
+            0.5497,
+            0.9324,
+            1.0033,
+            0.9282,
+            0.7518,
+            0.5011,
+            0.3588,
+            0.2769,
+            0.1842,
+            0.1382,
+            0.0912
+          ],
+          "ci50_hi": [
+            0.4784,
+            0.6416,
+            1.0849,
+            1.1692,
+            1.0837,
+            0.8803,
+            0.5891,
+            0.4284,
+            0.3342,
+            0.2258,
+            0.1717,
+            0.1144
+          ],
+          "ci90_lo": [
+            0.3702,
+            0.4992,
+            0.8443,
+            0.9085,
+            0.8405,
+            0.6754,
+            0.4474,
+            0.32,
+            0.2451,
+            0.161,
+            0.1196,
+            0.0775
+          ],
+          "ci90_hi": [
+            0.5339,
+            0.7156,
+            1.2113,
+            1.2985,
+            1.2094,
+            0.9888,
+            0.6642,
+            0.4868,
+            0.3842,
+            0.2637,
+            0.2018,
+            0.1373
+          ],
+          "ci95_lo": [
+            0.3578,
+            0.4806,
+            0.8147,
+            0.8776,
+            0.8167,
+            0.6642,
+            0.4369,
+            0.3112,
+            0.2364,
+            0.1542,
+            0.1145,
+            0.0743
+          ],
+          "ci95_hi": [
+            0.5489,
+            0.739,
+            1.251,
+            1.3382,
+            1.2342,
+            1.006,
+            0.6776,
+            0.5012,
+            0.3991,
+            0.2771,
+            0.2127,
+            0.1438
+          ]
+        },
+        "uhs_2475": {
+          "mean_g": [
+            0.8806,
+            1.1823,
+            1.9955,
+            2.145,
+            2.0032,
+            1.6537,
+            1.155,
+            0.866,
+            0.6925,
+            0.4861,
+            0.379,
+            0.2614
+          ],
+          "median_g": [
+            0.8678,
+            1.1641,
+            1.9639,
+            2.1157,
+            1.9745,
+            1.6295,
+            1.1339,
+            0.8534,
+            0.677,
+            0.4739,
+            0.3671,
+            0.2515
+          ],
+          "ci90_lo": [
+            0.69,
+            0.9293,
+            1.5712,
+            1.6955,
+            1.5741,
+            1.2978,
+            0.89,
+            0.6533,
+            0.5159,
+            0.3541,
+            0.2711,
+            0.1825
+          ],
+          "ci90_hi": [
+            1.0976,
+            1.4759,
+            2.4823,
+            2.6639,
+            2.5075,
+            2.0809,
+            1.468,
+            1.1121,
+            0.8999,
+            0.6463,
+            0.5106,
+            0.3574
+          ],
+          "ci95_lo": [
+            0.6668,
+            0.8987,
+            1.5211,
+            1.6401,
+            1.5315,
+            1.2593,
+            0.8615,
+            0.6306,
+            0.4903,
+            0.3347,
+            0.2551,
+            0.1723
+          ],
+          "ci95_hi": [
+            1.1426,
+            1.5343,
+            2.5798,
+            2.7644,
+            2.5761,
+            2.1385,
+            1.492,
+            1.159,
+            0.9448,
+            0.6898,
+            0.5452,
+            0.3769
+          ]
+        }
+      },
+      "Biratnagar": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "annual_rate_mean": [
+          0.9468242684888359,
+          0.5078752662366903,
+          0.3220202934550075,
+          0.22261908884756948,
+          0.12332844674171604,
+          0.05172277302625523,
+          0.023466449572004805,
+          0.012726711709776095,
+          0.005034958286596032,
+          0.002500537321401352,
+          0.0014201972588464462,
+          0.0008816607490361557,
+          0.00040520443462723345,
+          0.0002177829486505148,
+          0.00013017521399430175,
+          6.924228951618143e-05,
+          3.110737414922516e-05,
+          1.706873352261361e-05,
+          1.0590288908930706e-05,
+          5.020353233023966e-06,
+          2.7609743886176486e-06,
+          1.6435452977824246e-06
+        ],
+        "annual_rate_median": [
+          0.937727822053141,
+          0.5013765160071162,
+          0.31674562537227685,
+          0.21977039270738108,
+          0.12172544680532116,
+          0.05119194536058103,
+          0.02330050660286445,
+          0.012601108554206958,
+          0.004975642712778861,
+          0.0024614804862626277,
+          0.0013880005580271008,
+          0.0008572103481627746,
+          0.00039082954215115154,
+          0.00020731780475916967,
+          0.00012301319535880343,
+          6.482760563525136e-05,
+          2.8856471243454062e-05,
+          1.566679057470681e-05,
+          9.617306411293504e-06,
+          4.4724653257850524e-06,
+          2.441403218941071e-06,
+          1.4331391176542114e-06
+        ],
+        "annual_rate_ci50": [
+          [
+            0.8502291600487812,
+            0.45101582803418727,
+            0.2841023279937803,
+            0.1954063408418214,
+            0.10766550480420066,
+            0.04510379907764716,
+            0.020424189231656332,
+            0.01102570052408354,
+            0.004301272628155052,
+            0.002086768441370879,
+            0.0011582611181484056,
+            0.00070493953112045,
+            0.00031236390493922383,
+            0.000163126901011545,
+            9.542977472381864e-05,
+            4.911313141504947e-05,
+            2.1084351509077383e-05,
+            1.1067598600806372e-05,
+            6.640970172436339e-06,
+            3.006229438470141e-06,
+            1.6041429429417293e-06,
+            9.354863744893424e-07
+          ],
+          [
+            1.0359778765848366,
+            0.5600920314780675,
+            0.35614300476545174,
+            0.2464665196680722,
+            0.13733912433271417,
+            0.05793841749050388,
+            0.026372456401775175,
+            0.014378913756377334,
+            0.005719142199208066,
+            0.002881338941072567,
+            0.0016595615920358628,
+            0.0010383136950928656,
+            0.0004852263514170267,
+            0.00026318418173684093,
+            0.00015981829465443255,
+            8.56790314597382e-05,
+            3.906702579451414e-05,
+            2.1514362294070186e-05,
+            1.3470218398174435e-05,
+            6.4000361309897175e-06,
+            3.50237313824886e-06,
+            2.078525853363116e-06
+          ]
+        ],
+        "annual_rate_ci90": [
+          [
+            0.7371339724316891,
+            0.3856780489548715,
+            0.24104301198456277,
+            0.1653000908967178,
+            0.0900153323570839,
+            0.03724354841965369,
+            0.016698159467104085,
+            0.008834782130198744,
+            0.0033742414982114934,
+            0.0016219553261096883,
+            0.0008634002955451992,
+            0.0005112713301684938,
+            0.00021724151806044826,
+            0.00010929487943386792,
+            6.261037820860561e-05,
+            3.120397514150849e-05,
+            1.268116318653965e-05,
+            6.463542190501838e-06,
+            3.7349077075344563e-06,
+            1.6071478614179152e-06,
+            8.464815500629011e-07,
+            4.831928844478525e-07
+          ],
+          [
+            1.1934101131948327,
+            0.6528639904413936,
+            0.4160614673081076,
+            0.28842936206695385,
+            0.1599387727871023,
+            0.06775116751680144,
+            0.03085541833809626,
+            0.016829930750796487,
+            0.006845769209276488,
+            0.0035498366156131757,
+            0.002083111805404247,
+            0.0013333998033597395,
+            0.0006412726953602445,
+            0.00035727630643827163,
+            0.00022060567549285178,
+            0.00012113072711586559,
+            5.6595643817535e-05,
+            3.210661962004845e-05,
+            2.0568331552988355e-05,
+            1.0317023326823374e-05,
+            5.867486696553086e-06,
+            3.593965889351153e-06
+          ]
+        ],
+        "annual_rate_ci95": [
+          [
+            0.713502252420826,
+            0.3716587664888002,
+            0.23102410361177536,
+            0.1582000842578271,
+            0.08628936614262413,
+            0.035074769972090636,
+            0.015387385874507125,
+            0.008271784176396256,
+            0.003093093179592599,
+            0.0014295673658585306,
+            0.0007794013304541733,
+            0.0004652221391409322,
+            0.00019687108069481757,
+            9.763084181275244e-05,
+            5.4746073950816066e-05,
+            2.6938328299794585e-05,
+            1.083308961746462e-05,
+            5.367408023800123e-06,
+            3.1265928944744804e-06,
+            1.30379662665711e-06,
+            6.765368461845565e-07,
+            3.812368911597811e-07
+          ],
+          [
+            1.2333997726185546,
+            0.674522497799822,
+            0.4330114392265275,
+            0.3022592015824233,
+            0.16943880898703123,
+            0.07080397888382985,
+            0.0322647314372805,
+            0.01755094543365042,
+            0.007258060528328689,
+            0.003739378896360035,
+            0.002215678062481979,
+            0.001423192266150317,
+            0.0006907857227552897,
+            0.0003886625656699205,
+            0.0002413776039599214,
+            0.00013496525737283902,
+            6.41653924590005e-05,
+            3.628961287103791e-05,
+            2.3524860536668694e-05,
+            1.1630811370472906e-05,
+            6.701132753436071e-06,
+            4.123496391767025e-06
+          ]
+        ],
+        "pexc50_mean": [
+          0.9999999999999994,
+          0.9999999979477775,
+          0.9999985996197686,
+          0.9999393596329871,
+          0.9965065292281583,
+          0.9164987818050301,
+          0.6834148952817435,
+          0.4668464512432044,
+          0.22145373726764553,
+          0.11714154728291103,
+          0.06838819982794082,
+          0.04305159674319999,
+          0.02003601086732653,
+          0.010823007814146074,
+          0.006484717658634944,
+          0.00345515757096162,
+          0.0015539186748489483,
+          0.0008529879162858025,
+          0.0005293375973262756,
+          0.00025097644542938124,
+          0.00013803592139863345,
+          8.217263890195377e-05
+        ],
+        "pga_475_mean_curve_g": 0.214,
+        "pga_475_median_g": 0.2125,
+        "pga_475_ci50_g": [
+          0.1993,
+          0.2271
+        ],
+        "pga_475_ci90_g": [
+          0.1807,
+          0.249
+        ],
+        "pga_475_ci95_g": [
+          0.1732,
+          0.2554
+        ],
+        "pga_2475_mean_curve_g": 0.4004,
+        "pga_2475_median_g": 0.3952,
+        "pga_2475_ci90_g": [
+          0.3249,
+          0.4771
+        ],
+        "pga_2475_ci95_g": [
+          0.3152,
+          0.4925
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475": {
+          "mean_g": [
+            0.2133,
+            0.2629,
+            0.4559,
+            0.5309,
+            0.5395,
+            0.4996,
+            0.394,
+            0.3163,
+            0.2682,
+            0.1961,
+            0.1551,
+            0.107
+          ],
+          "median_g": [
+            0.212,
+            0.2604,
+            0.4515,
+            0.5271,
+            0.5353,
+            0.4948,
+            0.3911,
+            0.3132,
+            0.2649,
+            0.1928,
+            0.152,
+            0.1045
+          ],
+          "ci50_lo": [
+            0.1994,
+            0.2451,
+            0.4252,
+            0.4975,
+            0.5057,
+            0.4669,
+            0.3628,
+            0.2877,
+            0.2416,
+            0.1747,
+            0.1368,
+            0.0935
+          ],
+          "ci50_hi": [
+            0.2264,
+            0.279,
+            0.4836,
+            0.5627,
+            0.5729,
+            0.5284,
+            0.4195,
+            0.3389,
+            0.2899,
+            0.2142,
+            0.1702,
+            0.118
+          ],
+          "ci90_lo": [
+            0.1802,
+            0.2222,
+            0.3869,
+            0.4496,
+            0.456,
+            0.4198,
+            0.3225,
+            0.2545,
+            0.2113,
+            0.1501,
+            0.1161,
+            0.0783
+          ],
+          "ci90_hi": [
+            0.2462,
+            0.3062,
+            0.5308,
+            0.6114,
+            0.6158,
+            0.5742,
+            0.4653,
+            0.3836,
+            0.3314,
+            0.2487,
+            0.1994,
+            0.1402
+          ],
+          "ci95_lo": [
+            0.1737,
+            0.2146,
+            0.3727,
+            0.4347,
+            0.4426,
+            0.4043,
+            0.315,
+            0.2486,
+            0.206,
+            0.1446,
+            0.1114,
+            0.0741
+          ],
+          "ci95_hi": [
+            0.2523,
+            0.3103,
+            0.5374,
+            0.6253,
+            0.6355,
+            0.5916,
+            0.4825,
+            0.3975,
+            0.3417,
+            0.2571,
+            0.2071,
+            0.146
+          ]
+        },
+        "uhs_2475": {
+          "mean_g": [
+            0.3989,
+            0.4962,
+            0.8573,
+            0.9921,
+            1.0054,
+            0.9404,
+            0.7722,
+            0.6446,
+            0.5646,
+            0.4327,
+            0.3539,
+            0.2547
+          ],
+          "median_g": [
+            0.3938,
+            0.4883,
+            0.8435,
+            0.9787,
+            0.9895,
+            0.9273,
+            0.7635,
+            0.6325,
+            0.5525,
+            0.4208,
+            0.343,
+            0.2464
+          ],
+          "ci90_lo": [
+            0.3247,
+            0.4029,
+            0.6986,
+            0.8115,
+            0.8263,
+            0.7755,
+            0.6216,
+            0.5043,
+            0.4294,
+            0.3172,
+            0.2552,
+            0.1793
+          ],
+          "ci90_hi": [
+            0.4706,
+            0.5902,
+            1.0202,
+            1.169,
+            1.1782,
+            1.1115,
+            0.9356,
+            0.7972,
+            0.7102,
+            0.5575,
+            0.4678,
+            0.3421
+          ],
+          "ci95_lo": [
+            0.316,
+            0.3916,
+            0.6808,
+            0.792,
+            0.7998,
+            0.7478,
+            0.6011,
+            0.487,
+            0.414,
+            0.3035,
+            0.2409,
+            0.1676
+          ],
+          "ci95_hi": [
+            0.4825,
+            0.6042,
+            1.0442,
+            1.1937,
+            1.2064,
+            1.1482,
+            0.9841,
+            0.842,
+            0.7503,
+            0.5867,
+            0.4871,
+            0.3573
+          ]
+        }
+      },
+      "Dhangadhi": {
+        "iml_grid_g": [
+          0.005,
+          0.01,
+          0.015,
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ],
+        "annual_rate_mean": [
+          1.6825321261872017,
+          1.05760315069581,
+          0.7600211269183409,
+          0.5846502266015722,
+          0.38802404371575355,
+          0.2157806421219553,
+          0.12717412512646648,
+          0.08402724999830588,
+          0.043974928333380445,
+          0.026445147991012462,
+          0.017315660597127226,
+          0.012028497961709562,
+          0.006564451631043556,
+          0.004014591600528368,
+          0.002656874146605108,
+          0.0015874897633425989,
+          0.000807943787605486,
+          0.00047412094037560526,
+          0.00030385735721831085,
+          0.00014608610022543857,
+          7.946411109845354e-05,
+          4.653425825424675e-05
+        ],
+        "annual_rate_median": [
+          1.6620022875095204,
+          1.0473145776138142,
+          0.7528661347918106,
+          0.5793028918966215,
+          0.3842939617526429,
+          0.21345264684488963,
+          0.12544483488560376,
+          0.08291042621474017,
+          0.04343924864703726,
+          0.02610381540153257,
+          0.017065740363731575,
+          0.011798238148135097,
+          0.00640177882610574,
+          0.003893296004956098,
+          0.0025658917198881524,
+          0.0015133190179832537,
+          0.0007605457199014393,
+          0.00044245901281098234,
+          0.0002820401874877198,
+          0.00013338292750599045,
+          7.159591098181896e-05,
+          4.168745249297515e-05
+        ],
+        "annual_rate_ci50": [
+          [
+            1.5346974353351868,
+            0.9529940116489043,
+            0.6791809113503655,
+            0.5210298126787122,
+            0.34539793058391605,
+            0.1922181200256111,
+            0.11399880057709823,
+            0.07554904294569365,
+            0.039572046121207766,
+            0.023628280689828245,
+            0.015324588267964147,
+            0.01052604526198174,
+            0.005594299290448783,
+            0.003354235576385887,
+            0.002174629478892354,
+            0.001267545981684432,
+            0.0006192341848019558,
+            0.0003495779464956209,
+            0.00021747734171610235,
+            9.912128675224417e-05,
+            5.198406385427538e-05,
+            2.9659037975015265e-05
+          ],
+          [
+            1.8073966264370607,
+            1.1445180083988569,
+            0.8276380613603123,
+            0.6381671785145341,
+            0.42504698352640485,
+            0.23670220540978879,
+            0.13906104592163224,
+            0.09160253414825414,
+            0.047951482040320105,
+            0.02890569483129312,
+            0.01910507129416381,
+            0.01332576349401456,
+            0.007358879065516486,
+            0.004540777552508731,
+            0.003026644546004431,
+            0.001826676083607205,
+            0.0009421936657103444,
+            0.000561422840619481,
+            0.00036504312797409227,
+            0.00017810859002474514,
+            9.740275812410441e-05,
+            5.722155320323589e-05
+          ]
+        ],
+        "annual_rate_ci90": [
+          [
+            1.373110160718233,
+            0.8407049744067646,
+            0.5975853038082155,
+            0.4557714186707084,
+            0.30139362058808866,
+            0.16763211052609622,
+            0.09932418915000132,
+            0.06601804996517012,
+            0.03468080774066726,
+            0.02067022786746416,
+            0.013297817973542635,
+            0.009042496715984212,
+            0.0047430020780768745,
+            0.0027788993545729995,
+            0.0017729575059634165,
+            0.001004327210284009,
+            0.00047132094921940203,
+            0.0002612935440686394,
+            0.00015793807383101697,
+            6.925654373717722e-05,
+            3.548577316400517e-05,
+            1.9812858785609773e-05
+          ],
+          [
+            2.069126826776418,
+            1.329965490931496,
+            0.9653341613131092,
+            0.7449619755353631,
+            0.49669899991000693,
+            0.2758751479838969,
+            0.16120036907954102,
+            0.1056619015593048,
+            0.05472860797539076,
+            0.03311122235211875,
+            0.022127329093184857,
+            0.015780467516857105,
+            0.008931405301528698,
+            0.005679533854940508,
+            0.0038815862605456465,
+            0.002418122490454817,
+            0.001295730151240079,
+            0.0008021032961388925,
+            0.0005313482915760654,
+            0.00026890759230695775,
+            0.00015094259460276692,
+            9.055413186554045e-05
+          ]
+        ],
+        "annual_rate_ci95": [
+          [
+            1.3210205042541387,
+            0.805356276117423,
+            0.5701346729128208,
+            0.43511314191974715,
+            0.28681010103581606,
+            0.15916514754005207,
+            0.09490294713687819,
+            0.06330098195695964,
+            0.033029073596612085,
+            0.019643757535042224,
+            0.012696864970145851,
+            0.008618391011429378,
+            0.004501125829827779,
+            0.002628215943731637,
+            0.001662589605222795,
+            0.0009356352053641666,
+            0.0004264257471567605,
+            0.0002311644614634882,
+            0.00013782214986204574,
+            5.979066487338323e-05,
+            2.9577136785774732e-05,
+            1.6282387527506356e-05
+          ],
+          [
+            2.1456307137204416,
+            1.378104445733238,
+            1.0040600507566262,
+            0.7772521871412599,
+            0.51781061979075,
+            0.2871740524173099,
+            0.16715375065368485,
+            0.10976409579036017,
+            0.05689219592657609,
+            0.03451777245304528,
+            0.023228742630206564,
+            0.016444842932850454,
+            0.009471432757511845,
+            0.0060845549409405345,
+            0.004183893792122518,
+            0.0026697226443733466,
+            0.0014567708203325831,
+            0.0008913619783664384,
+            0.0006027210974624287,
+            0.00031126762222790093,
+            0.00017465506257787736,
+            0.00010510418467843097
+          ]
+        ],
+        "pexc50_mean": [
+          1.0,
+          1.0,
+          0.9999999999998553,
+          0.9999999999402606,
+          0.9999999301034952,
+          0.9999419910137091,
+          0.9974782219285955,
+          0.9823238592158872,
+          0.8836904326648866,
+          0.7283899964401788,
+          0.5753542431240625,
+          0.4491111894634122,
+          0.27831239630301263,
+          0.18106200462949978,
+          0.12393555704329062,
+          0.0760823599614916,
+          0.039509810578364786,
+          0.023391189548680733,
+          0.015060369887567648,
+          0.007272523163220392,
+          0.003963550321546894,
+          0.002323337551578715
+        ],
+        "pga_475_mean_curve_g": 0.6637,
+        "pga_475_median_g": 0.6517,
+        "pga_475_ci50_g": [
+          0.6081,
+          0.7044
+        ],
+        "pga_475_ci90_g": [
+          0.5596,
+          0.8005
+        ],
+        "pga_475_ci95_g": [
+          0.5462,
+          0.8397
+        ],
+        "pga_2475_mean_curve_g": 1.3347,
+        "pga_2475_median_g": 1.297,
+        "pga_2475_ci90_g": [
+          1.0596,
+          1.6837
+        ],
+        "pga_2475_ci95_g": [
+          1.0195,
+          1.7866
+        ],
+        "uhs_periods_s": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "uhs_475": {
+          "mean_g": [
+            0.6627,
+            0.8566,
+            1.4602,
+            1.6282,
+            1.5777,
+            1.37,
+            1.0111,
+            0.7822,
+            0.6397,
+            0.4503,
+            0.3486,
+            0.2342
+          ],
+          "median_g": [
+            0.649,
+            0.8415,
+            1.4327,
+            1.5958,
+            1.5498,
+            1.3424,
+            0.9797,
+            0.7514,
+            0.612,
+            0.4283,
+            0.3303,
+            0.2217
+          ],
+          "ci50_lo": [
+            0.605,
+            0.785,
+            1.3365,
+            1.4918,
+            1.4439,
+            1.2469,
+            0.9061,
+            0.6922,
+            0.5586,
+            0.3853,
+            0.2959,
+            0.1967
+          ],
+          "ci50_hi": [
+            0.7039,
+            0.9081,
+            1.5477,
+            1.726,
+            1.6784,
+            1.4583,
+            1.0825,
+            0.8447,
+            0.6937,
+            0.4921,
+            0.3825,
+            0.259
+          ],
+          "ci90_lo": [
+            0.5619,
+            0.7307,
+            1.2459,
+            1.3908,
+            1.3387,
+            1.1494,
+            0.8261,
+            0.6248,
+            0.4989,
+            0.3424,
+            0.2588,
+            0.169
+          ],
+          "ci90_hi": [
+            0.8009,
+            1.0317,
+            1.7445,
+            1.953,
+            1.921,
+            1.6789,
+            1.2651,
+            1.0137,
+            0.8477,
+            0.6203,
+            0.4912,
+            0.3375
+          ],
+          "ci95_lo": [
+            0.5477,
+            0.7092,
+            1.2128,
+            1.3515,
+            1.3108,
+            1.1326,
+            0.8104,
+            0.6107,
+            0.4859,
+            0.3267,
+            0.2457,
+            0.1597
+          ],
+          "ci95_hi": [
+            0.8435,
+            1.081,
+            1.8321,
+            2.0521,
+            1.9929,
+            1.7785,
+            1.3798,
+            1.1011,
+            0.9202,
+            0.6729,
+            0.5351,
+            0.3727
+          ]
+        },
+        "uhs_2475": {
+          "mean_g": [
+            1.334,
+            1.71,
+            2.8888,
+            3.2504,
+            3.1925,
+            2.8494,
+            2.22,
+            1.7926,
+            1.516,
+            1.1177,
+            0.8934,
+            0.6241
+          ],
+          "median_g": [
+            1.2924,
+            1.6611,
+            2.8054,
+            3.153,
+            3.0924,
+            2.7559,
+            2.1168,
+            1.6927,
+            1.4247,
+            1.0439,
+            0.8326,
+            0.577
+          ],
+          "ci90_lo": [
+            1.0694,
+            1.3828,
+            2.3448,
+            2.6308,
+            2.5709,
+            2.2729,
+            1.7028,
+            1.3445,
+            1.1106,
+            0.7913,
+            0.6221,
+            0.4214
+          ],
+          "ci90_hi": [
+            1.7071,
+            2.1785,
+            3.6755,
+            4.1774,
+            4.0984,
+            3.681,
+            2.9714,
+            2.4534,
+            2.1512,
+            1.6348,
+            1.3275,
+            0.9521
+          ],
+          "ci95_lo": [
+            1.0457,
+            1.3498,
+            2.2836,
+            2.57,
+            2.5184,
+            2.2144,
+            1.6608,
+            1.2988,
+            1.0635,
+            0.749,
+            0.5822,
+            0.3942
+          ],
+          "ci95_hi": [
+            1.7972,
+            2.2794,
+            3.854,
+            4.4053,
+            4.39,
+            4.0267,
+            3.211,
+            2.6506,
+            2.2782,
+            1.7158,
+            1.4088,
+            1.0156
+          ]
+        }
+      }
+    },
+    "clustering_vs_poisson": {
+      "Kathmandu": {
+        "poisson_mc_pga475_g": 0.5509,
+        "etas_mc_pga475_g": 0.9033,
+        "bpt_renewal_mc_pga475_g": 0.458,
+        "etas_vs_poisson_rel_diff_475": 0.6397,
+        "bpt_vs_poisson_rel_diff_475": -0.1686,
+        "poisson_mc_pga2475_g": 1.2161,
+        "etas_mc_pga2475_g": 1.9122,
+        "bpt_renewal_mc_pga2475_g": 1.0656,
+        "etas_vs_poisson_rel_diff_2475": 0.5724,
+        "poisson_mc_sa1_475_g": 0.4151,
+        "etas_mc_sa1_475_g": 0.682
+      },
+      "Pokhara": {
+        "poisson_mc_pga475_g": 0.4766,
+        "etas_mc_pga475_g": 0.7715,
+        "bpt_renewal_mc_pga475_g": 0.3943,
+        "etas_vs_poisson_rel_diff_475": 0.6188,
+        "bpt_vs_poisson_rel_diff_475": -0.1727,
+        "poisson_mc_pga2475_g": 1.0557,
+        "etas_mc_pga2475_g": 1.5625,
+        "bpt_renewal_mc_pga2475_g": 0.8443,
+        "etas_vs_poisson_rel_diff_2475": 0.4801,
+        "poisson_mc_sa1_475_g": 0.3185,
+        "etas_mc_sa1_475_g": 0.5292
+      },
+      "Biratnagar": {
+        "poisson_mc_pga475_g": 0.2218,
+        "etas_mc_pga475_g": 0.3792,
+        "bpt_renewal_mc_pga475_g": 0.2165,
+        "etas_vs_poisson_rel_diff_475": 0.7092,
+        "bpt_vs_poisson_rel_diff_475": -0.024,
+        "poisson_mc_pga2475_g": 0.4598,
+        "etas_mc_pga2475_g": 0.8583,
+        "bpt_renewal_mc_pga2475_g": 0.4621,
+        "etas_vs_poisson_rel_diff_2475": 0.8669,
+        "poisson_mc_sa1_475_g": 0.2749,
+        "etas_mc_sa1_475_g": 0.4568
+      },
+      "Dhangadhi": {
+        "poisson_mc_pga475_g": 0.7483,
+        "etas_mc_pga475_g": 1.2587,
+        "bpt_renewal_mc_pga475_g": 0.8809,
+        "etas_vs_poisson_rel_diff_475": 0.6819,
+        "bpt_vs_poisson_rel_diff_475": 0.1771,
+        "poisson_mc_pga2475_g": 1.6008,
+        "etas_mc_pga2475_g": 2.4751,
+        "bpt_renewal_mc_pga2475_g": 1.8523,
+        "etas_vs_poisson_rel_diff_2475": 0.5461,
+        "poisson_mc_sa1_475_g": 0.6482,
+        "etas_mc_sa1_475_g": 1.145
+      }
+    },
+    "hypothesis_H3_check": {
+      "max_abs_etas_rel_diff_475": 0.7092,
+      "mean_abs_etas_rel_diff_475": 0.6624,
+      "mean_abs_etas_rel_diff_2475": 0.6164,
+      "H3a_supported_ge_10pct_shift": true,
+      "H3b_supported_smaller_at_2475": true
+    },
+    "spatial_map_summary": {
+      "grid_shape": [
+        23,
+        39
+      ],
+      "n_grid_nodes": 897,
+      "pga475_mean_min_max_g": [
+        0.1002,
+        0.6322
+      ],
+      "pga475_cov_min_max": [
+        0.0607,
+        0.1171
+      ]
+    },
+    "sobol_decomposition": {
+      "factors": [
+        "Mc",
+        "b_value",
+        "lambda_rate",
+        "Mmax",
+        "zone_geom",
+        "GMM_choice"
+      ],
+      "n_evaluations": 28672,
+      "sites": {
+        "Kathmandu": {
+          "PGA_475": {
+            "S1": {
+              "Mc": 0.0098,
+              "b_value": 0.0204,
+              "lambda_rate": 0.0259,
+              "Mmax": 0.0,
+              "zone_geom": 0.6375,
+              "GMM_choice": 0.158
+            },
+            "S1_conf": {
+              "Mc": 0.007,
+              "b_value": 0.0089,
+              "lambda_rate": 0.0102,
+              "Mmax": 0.0002,
+              "zone_geom": 0.0394,
+              "GMM_choice": 0.0307
+            },
+            "ST": {
+              "Mc": 0.0129,
+              "b_value": 0.0166,
+              "lambda_rate": 0.0291,
+              "Mmax": 0.0,
+              "zone_geom": 0.759,
+              "GMM_choice": 0.2968
+            },
+            "ST_conf": {
+              "Mc": 0.0013,
+              "b_value": 0.0015,
+              "lambda_rate": 0.003,
+              "Mmax": 0.0,
+              "zone_geom": 0.0599,
+              "GMM_choice": 0.0271
+            },
+            "output_mean_g": 0.6567,
+            "output_sd_g": 0.2643
+          },
+          "PGA_2475": {
+            "S1": {
+              "Mc": 0.0035,
+              "b_value": 0.0316,
+              "lambda_rate": 0.0165,
+              "Mmax": 0.0,
+              "zone_geom": 0.7363,
+              "GMM_choice": 0.122
+            },
+            "S1_conf": {
+              "Mc": 0.0044,
+              "b_value": 0.012,
+              "lambda_rate": 0.0086,
+              "Mmax": 0.0004,
+              "zone_geom": 0.0397,
+              "GMM_choice": 0.0274
+            },
+            "ST": {
+              "Mc": 0.0062,
+              "b_value": 0.0421,
+              "lambda_rate": 0.0243,
+              "Mmax": 0.0,
+              "zone_geom": 0.8229,
+              "GMM_choice": 0.2246
+            },
+            "ST_conf": {
+              "Mc": 0.0006,
+              "b_value": 0.0194,
+              "lambda_rate": 0.0137,
+              "Mmax": 0.0,
+              "zone_geom": 0.0469,
+              "GMM_choice": 0.0236
+            },
+            "output_mean_g": 1.311,
+            "output_sd_g": 0.5303
+          },
+          "Sa1p0_475": {
+            "S1": {
+              "Mc": 0.0239,
+              "b_value": 0.35,
+              "lambda_rate": 0.0998,
+              "Mmax": 0.0002,
+              "zone_geom": 0.3698,
+              "GMM_choice": 0.0778
+            },
+            "S1_conf": {
+              "Mc": 0.0111,
+              "b_value": 0.0411,
+              "lambda_rate": 0.0177,
+              "Mmax": 0.0011,
+              "zone_geom": 0.037,
+              "GMM_choice": 0.0253
+            },
+            "ST": {
+              "Mc": 0.027,
+              "b_value": 0.3419,
+              "lambda_rate": 0.0996,
+              "Mmax": 0.0003,
+              "zone_geom": 0.4334,
+              "GMM_choice": 0.1662
+            },
+            "ST_conf": {
+              "Mc": 0.0024,
+              "b_value": 0.0256,
+              "lambda_rate": 0.0087,
+              "Mmax": 0.0,
+              "zone_geom": 0.0388,
+              "GMM_choice": 0.0155
+            },
+            "output_mean_g": 0.4373,
+            "output_sd_g": 0.0925
+          },
+          "Sa1p0_2475": {
+            "S1": {
+              "Mc": 0.0124,
+              "b_value": 0.5301,
+              "lambda_rate": 0.0789,
+              "Mmax": 0.0005,
+              "zone_geom": 0.2626,
+              "GMM_choice": 0.0697
+            },
+            "S1_conf": {
+              "Mc": 0.008,
+              "b_value": 0.0497,
+              "lambda_rate": 0.0165,
+              "Mmax": 0.0022,
+              "zone_geom": 0.0314,
+              "GMM_choice": 0.0218
+            },
+            "ST": {
+              "Mc": 0.0143,
+              "b_value": 0.5227,
+              "lambda_rate": 0.0788,
+              "Mmax": 0.0013,
+              "zone_geom": 0.3013,
+              "GMM_choice": 0.1258
+            },
+            "ST_conf": {
+              "Mc": 0.0012,
+              "b_value": 0.0334,
+              "lambda_rate": 0.0068,
+              "Mmax": 0.0002,
+              "zone_geom": 0.0254,
+              "GMM_choice": 0.0125
+            },
+            "output_mean_g": 0.9631,
+            "output_sd_g": 0.2113
+          }
+        },
+        "Pokhara": {
+          "PGA_475": {
+            "S1": {
+              "Mc": 0.0239,
+              "b_value": 0.1224,
+              "lambda_rate": 0.0753,
+              "Mmax": 0.0003,
+              "zone_geom": 0.6205,
+              "GMM_choice": 0.0481
+            },
+            "S1_conf": {
+              "Mc": 0.0092,
+              "b_value": 0.0226,
+              "lambda_rate": 0.0159,
+              "Mmax": 0.0004,
+              "zone_geom": 0.0427,
+              "GMM_choice": 0.0239
+            },
+            "ST": {
+              "Mc": 0.0278,
+              "b_value": 0.1279,
+              "lambda_rate": 0.0801,
+              "Mmax": 0.0001,
+              "zone_geom": 0.6885,
+              "GMM_choice": 0.1662
+            },
+            "ST_conf": {
+              "Mc": 0.0024,
+              "b_value": 0.0101,
+              "lambda_rate": 0.0061,
+              "Mmax": 0.0,
+              "zone_geom": 0.0504,
+              "GMM_choice": 0.0179
+            },
+            "output_mean_g": 0.4136,
+            "output_sd_g": 0.083
+          },
+          "PGA_2475": {
+            "S1": {
+              "Mc": 0.011,
+              "b_value": 0.2015,
+              "lambda_rate": 0.0494,
+              "Mmax": 0.0009,
+              "zone_geom": 0.5761,
+              "GMM_choice": 0.0586
+            },
+            "S1_conf": {
+              "Mc": 0.0064,
+              "b_value": 0.0294,
+              "lambda_rate": 0.0124,
+              "Mmax": 0.0011,
+              "zone_geom": 0.0413,
+              "GMM_choice": 0.0238
+            },
+            "ST": {
+              "Mc": 0.0132,
+              "b_value": 0.2081,
+              "lambda_rate": 0.0525,
+              "Mmax": 0.0004,
+              "zone_geom": 0.6408,
+              "GMM_choice": 0.1732
+            },
+            "ST_conf": {
+              "Mc": 0.0011,
+              "b_value": 0.0159,
+              "lambda_rate": 0.0041,
+              "Mmax": 0.0001,
+              "zone_geom": 0.0453,
+              "GMM_choice": 0.0189
+            },
+            "output_mean_g": 0.8035,
+            "output_sd_g": 0.1869
+          },
+          "Sa1p0_475": {
+            "S1": {
+              "Mc": 0.0259,
+              "b_value": 0.6463,
+              "lambda_rate": 0.126,
+              "Mmax": 0.0012,
+              "zone_geom": 0.1011,
+              "GMM_choice": 0.0694
+            },
+            "S1_conf": {
+              "Mc": 0.0097,
+              "b_value": 0.0565,
+              "lambda_rate": 0.0203,
+              "Mmax": 0.0018,
+              "zone_geom": 0.0215,
+              "GMM_choice": 0.02
+            },
+            "ST": {
+              "Mc": 0.0283,
+              "b_value": 0.6594,
+              "lambda_rate": 0.1305,
+              "Mmax": 0.0008,
+              "zone_geom": 0.1171,
+              "GMM_choice": 0.0947
+            },
+            "ST_conf": {
+              "Mc": 0.0021,
+              "b_value": 0.0417,
+              "lambda_rate": 0.0112,
+              "Mmax": 0.0001,
+              "zone_geom": 0.0098,
+              "GMM_choice": 0.0068
+            },
+            "output_mean_g": 0.2992,
+            "output_sd_g": 0.0542
+          },
+          "Sa1p0_2475": {
+            "S1": {
+              "Mc": 0.011,
+              "b_value": 0.7819,
+              "lambda_rate": 0.0858,
+              "Mmax": 0.0027,
+              "zone_geom": 0.0643,
+              "GMM_choice": 0.03
+            },
+            "S1_conf": {
+              "Mc": 0.0065,
+              "b_value": 0.0614,
+              "lambda_rate": 0.017,
+              "Mmax": 0.0032,
+              "zone_geom": 0.0175,
+              "GMM_choice": 0.0149
+            },
+            "ST": {
+              "Mc": 0.0125,
+              "b_value": 0.7922,
+              "lambda_rate": 0.0896,
+              "Mmax": 0.0029,
+              "zone_geom": 0.0776,
+              "GMM_choice": 0.0528
+            },
+            "ST_conf": {
+              "Mc": 0.001,
+              "b_value": 0.0443,
+              "lambda_rate": 0.0082,
+              "Mmax": 0.0004,
+              "zone_geom": 0.0067,
+              "GMM_choice": 0.0041
+            },
+            "output_mean_g": 0.67,
+            "output_sd_g": 0.144
+          }
+        },
+        "Biratnagar": {
+          "PGA_475": {
+            "S1": {
+              "Mc": 0.0046,
+              "b_value": 0.0157,
+              "lambda_rate": 0.014,
+              "Mmax": 0.0,
+              "zone_geom": 0.8923,
+              "GMM_choice": 0.0245
+            },
+            "S1_conf": {
+              "Mc": 0.0045,
+              "b_value": 0.0085,
+              "lambda_rate": 0.0086,
+              "Mmax": 0.0003,
+              "zone_geom": 0.0595,
+              "GMM_choice": 0.0165
+            },
+            "ST": {
+              "Mc": 0.0061,
+              "b_value": 0.0168,
+              "lambda_rate": 0.0181,
+              "Mmax": 0.0,
+              "zone_geom": 0.9268,
+              "GMM_choice": 0.0572
+            },
+            "ST_conf": {
+              "Mc": 0.0006,
+              "b_value": 0.0017,
+              "lambda_rate": 0.0019,
+              "Mmax": 0.0,
+              "zone_geom": 0.0585,
+              "GMM_choice": 0.006
+            },
+            "output_mean_g": 0.3432,
+            "output_sd_g": 0.1731
+          },
+          "PGA_2475": {
+            "S1": {
+              "Mc": 0.0026,
+              "b_value": 0.0268,
+              "lambda_rate": 0.0099,
+              "Mmax": 0.0,
+              "zone_geom": 0.8735,
+              "GMM_choice": 0.0289
+            },
+            "S1_conf": {
+              "Mc": 0.0034,
+              "b_value": 0.0114,
+              "lambda_rate": 0.0073,
+              "Mmax": 0.0006,
+              "zone_geom": 0.0583,
+              "GMM_choice": 0.0175
+            },
+            "ST": {
+              "Mc": 0.0035,
+              "b_value": 0.0304,
+              "lambda_rate": 0.0132,
+              "Mmax": 0.0001,
+              "zone_geom": 0.9181,
+              "GMM_choice": 0.0676
+            },
+            "ST_conf": {
+              "Mc": 0.0004,
+              "b_value": 0.0031,
+              "lambda_rate": 0.0014,
+              "Mmax": 0.0,
+              "zone_geom": 0.0593,
+              "GMM_choice": 0.0069
+            },
+            "output_mean_g": 0.669,
+            "output_sd_g": 0.3555
+          },
+          "Sa1p0_475": {
+            "S1": {
+              "Mc": 0.0086,
+              "b_value": 0.175,
+              "lambda_rate": 0.0415,
+              "Mmax": 0.0003,
+              "zone_geom": 0.727,
+              "GMM_choice": 0.0104
+            },
+            "S1_conf": {
+              "Mc": 0.006,
+              "b_value": 0.0277,
+              "lambda_rate": 0.0138,
+              "Mmax": 0.0017,
+              "zone_geom": 0.0525,
+              "GMM_choice": 0.0104
+            },
+            "ST": {
+              "Mc": 0.01,
+              "b_value": 0.1839,
+              "lambda_rate": 0.048,
+              "Mmax": 0.0006,
+              "zone_geom": 0.7493,
+              "GMM_choice": 0.0235
+            },
+            "ST_conf": {
+              "Mc": 0.0009,
+              "b_value": 0.014,
+              "lambda_rate": 0.0044,
+              "Mmax": 0.0001,
+              "zone_geom": 0.045,
+              "GMM_choice": 0.0019
+            },
+            "output_mean_g": 0.3335,
+            "output_sd_g": 0.1074
+          },
+          "Sa1p0_2475": {
+            "S1": {
+              "Mc": 0.0042,
+              "b_value": 0.2246,
+              "lambda_rate": 0.0299,
+              "Mmax": 0.0011,
+              "zone_geom": 0.6866,
+              "GMM_choice": 0.0068
+            },
+            "S1_conf": {
+              "Mc": 0.0043,
+              "b_value": 0.032,
+              "lambda_rate": 0.012,
+              "Mmax": 0.0029,
+              "zone_geom": 0.0506,
+              "GMM_choice": 0.0099
+            },
+            "ST": {
+              "Mc": 0.0052,
+              "b_value": 0.2402,
+              "lambda_rate": 0.0362,
+              "Mmax": 0.0018,
+              "zone_geom": 0.7204,
+              "GMM_choice": 0.0215
+            },
+            "ST_conf": {
+              "Mc": 0.0005,
+              "b_value": 0.0184,
+              "lambda_rate": 0.0035,
+              "Mmax": 0.0002,
+              "zone_geom": 0.0454,
+              "GMM_choice": 0.0021
+            },
+            "output_mean_g": 0.7188,
+            "output_sd_g": 0.2568
+          }
+        },
+        "Dhangadhi": {
+          "PGA_475": {
+            "S1": {
+              "Mc": 0.0191,
+              "b_value": 0.1677,
+              "lambda_rate": 0.052,
+              "Mmax": 0.0,
+              "zone_geom": 0.5556,
+              "GMM_choice": 0.1273
+            },
+            "S1_conf": {
+              "Mc": 0.0099,
+              "b_value": 0.0285,
+              "lambda_rate": 0.013,
+              "Mmax": 0.0009,
+              "zone_geom": 0.0388,
+              "GMM_choice": 0.03
+            },
+            "ST": {
+              "Mc": 0.0221,
+              "b_value": 0.1585,
+              "lambda_rate": 0.0519,
+              "Mmax": 0.0002,
+              "zone_geom": 0.6285,
+              "GMM_choice": 0.2262
+            },
+            "ST_conf": {
+              "Mc": 0.002,
+              "b_value": 0.0135,
+              "lambda_rate": 0.0043,
+              "Mmax": 0.0,
+              "zone_geom": 0.0471,
+              "GMM_choice": 0.0211
+            },
+            "output_mean_g": 0.6856,
+            "output_sd_g": 0.1503
+          },
+          "PGA_2475": {
+            "S1": {
+              "Mc": 0.0088,
+              "b_value": 0.2573,
+              "lambda_rate": 0.038,
+              "Mmax": 0.0004,
+              "zone_geom": 0.4767,
+              "GMM_choice": 0.1543
+            },
+            "S1_conf": {
+              "Mc": 0.0069,
+              "b_value": 0.0351,
+              "lambda_rate": 0.0113,
+              "Mmax": 0.0021,
+              "zone_geom": 0.0363,
+              "GMM_choice": 0.03
+            },
+            "ST": {
+              "Mc": 0.0111,
+              "b_value": 0.2452,
+              "lambda_rate": 0.0369,
+              "Mmax": 0.0011,
+              "zone_geom": 0.5382,
+              "GMM_choice": 0.2373
+            },
+            "ST_conf": {
+              "Mc": 0.001,
+              "b_value": 0.019,
+              "lambda_rate": 0.0031,
+              "Mmax": 0.0002,
+              "zone_geom": 0.0382,
+              "GMM_choice": 0.0217
+            },
+            "output_mean_g": 1.3697,
+            "output_sd_g": 0.3226
+          },
+          "Sa1p0_475": {
+            "S1": {
+              "Mc": 0.0216,
+              "b_value": 0.7507,
+              "lambda_rate": 0.0932,
+              "Mmax": 0.0007,
+              "zone_geom": 0.0908,
+              "GMM_choice": 0.0268
+            },
+            "S1_conf": {
+              "Mc": 0.0099,
+              "b_value": 0.065,
+              "lambda_rate": 0.0186,
+              "Mmax": 0.002,
+              "zone_geom": 0.0193,
+              "GMM_choice": 0.0142
+            },
+            "ST": {
+              "Mc": 0.0235,
+              "b_value": 0.751,
+              "lambda_rate": 0.0957,
+              "Mmax": 0.001,
+              "zone_geom": 0.1012,
+              "GMM_choice": 0.0478
+            },
+            "ST_conf": {
+              "Mc": 0.0021,
+              "b_value": 0.0416,
+              "lambda_rate": 0.0092,
+              "Mmax": 0.0002,
+              "zone_geom": 0.0092,
+              "GMM_choice": 0.0043
+            },
+            "output_mean_g": 0.6427,
+            "output_sd_g": 0.1246
+          },
+          "Sa1p0_2475": {
+            "S1": {
+              "Mc": 0.0099,
+              "b_value": 0.8357,
+              "lambda_rate": 0.0598,
+              "Mmax": 0.0128,
+              "zone_geom": 0.0479,
+              "GMM_choice": 0.023
+            },
+            "S1_conf": {
+              "Mc": 0.0066,
+              "b_value": 0.0695,
+              "lambda_rate": 0.0158,
+              "Mmax": 0.013,
+              "zone_geom": 0.0187,
+              "GMM_choice": 0.014
+            },
+            "ST": {
+              "Mc": 0.0098,
+              "b_value": 0.8599,
+              "lambda_rate": 0.0803,
+              "Mmax": 0.061,
+              "zone_geom": 0.0694,
+              "GMM_choice": 0.0713
+            },
+            "ST_conf": {
+              "Mc": 0.0009,
+              "b_value": 0.0444,
+              "lambda_rate": 0.0305,
+              "Mmax": 0.0689,
+              "zone_geom": 0.0387,
+              "GMM_choice": 0.0562
+            },
+            "output_mean_g": 1.497,
+            "output_sd_g": 0.3305
+          }
+        }
+      },
+      "hypothesis_H1_check": {
+        "H1a_sum_GMM_b_Mc_PGA475": {
+          "Kathmandu": 0.3263,
+          "Pokhara": 0.3219,
+          "Biratnagar": 0.0801,
+          "Dhangadhi": 0.4068
+        },
+        "H1a_supported": false,
+        "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+          "Kathmandu": 0.0013,
+          "Pokhara": 0.0028,
+          "Biratnagar": 0.0018,
+          "Dhangadhi": 0.0608
+        },
+        "H1b_supported": true
+      }
+    }
+  },
+  "phase5": {
+    "mode": "prod",
+    "posterior_predictive_check": {
+      "bayesian_ppc_pvalue": 0.02,
+      "ppc_well_calibrated": false,
+      "obs_total_events_m4p5": 611,
+      "rep_total_median": 609.5,
+      "rep_total_ci95": [
+        565,
+        663
+      ],
+      "figure_saved": "D:\\projects\\bayesian_earthquake_sim\\figures\\diagnostics\\posterior_predictive_check.pdf"
+    },
+    "psis_loo_waic_comparison": {
+      "hierarchical_truncated_gr": {
+        "n_obs_cells": 180,
+        "lppd": -209.79,
+        "elpd_loo": -262.83,
+        "se_elpd_loo": 33.84,
+        "p_loo": 53.04,
+        "max_pareto_k": 0.465,
+        "frac_pareto_k_lt_0p7": 1.0,
+        "elpd_waic": -263.08,
+        "se_elpd_waic": 36.01,
+        "p_waic": 53.29
+      },
+      "gamma_poisson_baseline": {
+        "n_obs_cells": 180,
+        "lppd": -341.89,
+        "elpd_loo": -394.97,
+        "se_elpd_loo": 71.87,
+        "p_loo": 53.08,
+        "max_pareto_k": 0.4956,
+        "frac_pareto_k_lt_0p7": 1.0,
+        "elpd_waic": -394.98,
+        "se_elpd_waic": 72.26,
+        "p_waic": 53.08
+      },
+      "delta_elpd_loo_hier_minus_base": 132.14,
+      "se_delta_elpd_loo": 57.76,
+      "hierarchical_preferred": true
+    },
+    "csep_prospective_validation": {
+      "test_window": "2015-2025",
+      "declustered_mainshock_evaluation": {
+        "bayesian_hierarchical": {
+          "n_obs_events": 131,
+          "forecast_mean_events": 121.15,
+          "forecast_ci95_events": [
+            92,
+            155
+          ],
+          "N_test_delta1": 0.2625,
+          "N_test_delta2": 0.7595,
+          "N_test_pass": true,
+          "L_test_gamma": 0.1135,
+          "L_test_pass": true,
+          "S_test_gamma": 0.98,
+          "S_test_pass": true,
+          "joint_log_score": -297.826,
+          "crps_space_mag": 0.06881,
+          "crps_spatial": 0.4442
+        },
+        "classical_logic_tree": {
+          "n_obs_events": 131,
+          "forecast_mean_events": 125.89,
+          "forecast_ci95_events": [
+            105,
+            148
+          ],
+          "N_test_delta1": 0.3465,
+          "N_test_delta2": 0.6845,
+          "N_test_pass": true,
+          "L_test_gamma": 0.2385,
+          "L_test_pass": true,
+          "S_test_gamma": 0.9675,
+          "S_test_pass": true,
+          "joint_log_score": -298.997,
+          "crps_space_mag": 0.06859,
+          "crps_spatial": 0.44197
+        },
+        "uniform_poisson_null": {
+          "n_obs_events": 131,
+          "forecast_mean_events": 126.35,
+          "forecast_ci95_events": [
+            105,
+            149
+          ],
+          "N_test_delta1": 0.352,
+          "N_test_delta2": 0.677,
+          "N_test_pass": true,
+          "L_test_gamma": 0.074,
+          "L_test_pass": true,
+          "S_test_gamma": 0.0,
+          "S_test_pass": false,
+          "joint_log_score": -331.068,
+          "crps_space_mag": 0.07494,
+          "crps_spatial": 0.50685
+        }
+      },
+      "full_undeclustered_evaluation": {
+        "bayesian_etas": {
+          "n_obs_events": 538,
+          "forecast_mean_events": 313.19,
+          "forecast_ci95_events": [
+            206,
+            495
+          ],
+          "N_test_delta1": 0.017,
+          "N_test_delta2": 0.983,
+          "N_test_pass": false,
+          "L_test_gamma": 0.0045,
+          "L_test_pass": false,
+          "S_test_gamma": 0.9915,
+          "S_test_pass": true,
+          "joint_log_score": -1203.833,
+          "crps_space_mag": 0.32573,
+          "crps_spatial": 2.25119
+        },
+        "bayesian_stationary_poisson": {
+          "n_obs_events": 538,
+          "forecast_mean_events": 121.15,
+          "forecast_ci95_events": [
+            92,
+            155
+          ],
+          "N_test_delta1": 0.0,
+          "N_test_delta2": 1.0,
+          "N_test_pass": false,
+          "L_test_gamma": 0.0,
+          "L_test_pass": false,
+          "S_test_gamma": 0.997,
+          "S_test_pass": true,
+          "joint_log_score": -1509.032,
+          "crps_space_mag": 0.33454,
+          "crps_spatial": 2.31651
+        },
+        "classical_stationary_poisson": {
+          "n_obs_events": 538,
+          "forecast_mean_events": 125.89,
+          "forecast_ci95_events": [
+            105,
+            148
+          ],
+          "N_test_delta1": 0.0,
+          "N_test_delta2": 1.0,
+          "N_test_pass": false,
+          "L_test_gamma": 0.0,
+          "L_test_pass": false,
+          "S_test_gamma": 1.0,
+          "S_test_pass": true,
+          "joint_log_score": -1563.07,
+          "crps_space_mag": 0.3336,
+          "crps_spatial": 2.30864
+        }
+      },
+      "hypothesis_H2_and_clustering_forecast_check": {
+        "ig_bayes_vs_classical_bits_per_event": 0.0129,
+        "ig_bayes_vs_uniform_bits_per_event": 0.3661,
+        "crps_bayes_lt_classical_declustered": false,
+        "H2a_supported": false,
+        "H2b_supported": true,
+        "etas_beats_poisson_on_full_catalog": true
+      }
+    },
+    "uncertainty_ablations": {
+      "Kathmandu": {
+        "Nominal_Joint_Bayesian": {
+          "pga475_mean_curve_g": 0.6324,
+          "pga475_sample_mean_g": 0.6308,
+          "pga475_ci90_width_g": 0.3957,
+          "pga475_ci90_g": [
+            0.4635,
+            0.8592
+          ],
+          "pga2475_mean_curve_g": 1.4,
+          "pga2475_ci90_width_g": 0.8727,
+          "mean_shift_pct_475": 0.0,
+          "ci90_width_change_pct_475": 0.0
+        },
+        "Freeze_GMM_Weights": {
+          "pga475_mean_curve_g": 0.6322,
+          "pga475_sample_mean_g": 0.6303,
+          "pga475_ci90_width_g": 0.1753,
+          "pga475_ci90_g": [
+            0.5461,
+            0.7214
+          ],
+          "pga2475_mean_curve_g": 1.3998,
+          "pga2475_ci90_width_g": 0.3306,
+          "mean_shift_pct_475": -0.03,
+          "ci90_width_change_pct_475": -55.7
+        },
+        "Freeze_b_Value": {
+          "pga475_mean_curve_g": 0.6277,
+          "pga475_sample_mean_g": 0.6265,
+          "pga475_ci90_width_g": 0.3763,
+          "pga475_ci90_g": [
+            0.4639,
+            0.8402
+          ],
+          "pga2475_mean_curve_g": 1.3885,
+          "pga2475_ci90_width_g": 0.8221,
+          "mean_shift_pct_475": -0.74,
+          "ci90_width_change_pct_475": -4.9
+        },
+        "Freeze_Activity_Rate": {
+          "pga475_mean_curve_g": 0.6326,
+          "pga475_sample_mean_g": 0.6326,
+          "pga475_ci90_width_g": 0.3693,
+          "pga475_ci90_g": [
+            0.4749,
+            0.8442
+          ],
+          "pga2475_mean_curve_g": 1.4006,
+          "pga2475_ci90_width_g": 0.8324,
+          "mean_shift_pct_475": 0.03,
+          "ci90_width_change_pct_475": -6.67
+        },
+        "Freeze_Mc_Coupling": {
+          "pga475_mean_curve_g": 0.6325,
+          "pga475_sample_mean_g": 0.6311,
+          "pga475_ci90_width_g": 0.4016,
+          "pga475_ci90_g": [
+            0.4647,
+            0.8663
+          ],
+          "pga2475_mean_curve_g": 1.4003,
+          "pga2475_ci90_width_g": 0.8766,
+          "mean_shift_pct_475": 0.02,
+          "ci90_width_change_pct_475": 1.49
+        },
+        "Freeze_Mmax": {
+          "pga475_mean_curve_g": 0.6325,
+          "pga475_sample_mean_g": 0.6309,
+          "pga475_ci90_width_g": 0.3956,
+          "pga475_ci90_g": [
+            0.4635,
+            0.8591
+          ],
+          "pga2475_mean_curve_g": 1.4005,
+          "pga2475_ci90_width_g": 0.8731,
+          "mean_shift_pct_475": 0.02,
+          "ci90_width_change_pct_475": -0.03
+        },
+        "All_Point_Estimates": {
+          "pga475_mean_curve_g": 0.6276,
+          "pga475_sample_mean_g": 0.6276,
+          "pga475_ci90_width_g": 0.0,
+          "pga475_ci90_g": [
+            0.6276,
+            0.6276
+          ],
+          "pga2475_mean_curve_g": 1.3886,
+          "pga2475_ci90_width_g": 0.0,
+          "mean_shift_pct_475": -0.76,
+          "ci90_width_change_pct_475": -100.0
+        },
+        "With_Zone_Geometry_Uncertainty": {
+          "pga475_mean_curve_g": 0.5671,
+          "pga475_sample_mean_g": 0.5717,
+          "pga475_ci90_width_g": 0.3948,
+          "pga475_ci90_g": [
+            0.4233,
+            0.8181
+          ],
+          "pga2475_mean_curve_g": 1.2441,
+          "pga2475_ci90_width_g": 0.9796,
+          "mean_shift_pct_475": -10.33,
+          "ci90_width_change_pct_475": -0.23,
+          "freeze_geom_ci90_contraction_pct_475": 0.23
+        }
+      },
+      "Pokhara": {
+        "Nominal_Joint_Bayesian": {
+          "pga475_mean_curve_g": 0.4495,
+          "pga475_sample_mean_g": 0.4482,
+          "pga475_ci90_width_g": 0.1617,
+          "pga475_ci90_g": [
+            0.3736,
+            0.5353
+          ],
+          "pga2475_mean_curve_g": 0.8848,
+          "pga2475_ci90_width_g": 0.4001,
+          "mean_shift_pct_475": 0.0,
+          "ci90_width_change_pct_475": 0.0
+        },
+        "Freeze_GMM_Weights": {
+          "pga475_mean_curve_g": 0.4494,
+          "pga475_sample_mean_g": 0.4486,
+          "pga475_ci90_width_g": 0.115,
+          "pga475_ci90_g": [
+            0.3933,
+            0.5083
+          ],
+          "pga2475_mean_curve_g": 0.8847,
+          "pga2475_ci90_width_g": 0.2865,
+          "mean_shift_pct_475": -0.02,
+          "ci90_width_change_pct_475": -28.88
+        },
+        "Freeze_b_Value": {
+          "pga475_mean_curve_g": 0.4457,
+          "pga475_sample_mean_g": 0.4444,
+          "pga475_ci90_width_g": 0.1359,
+          "pga475_ci90_g": [
+            0.3805,
+            0.5164
+          ],
+          "pga2475_mean_curve_g": 0.8717,
+          "pga2475_ci90_width_g": 0.3031,
+          "mean_shift_pct_475": -0.85,
+          "ci90_width_change_pct_475": -15.96
+        },
+        "Freeze_Activity_Rate": {
+          "pga475_mean_curve_g": 0.45,
+          "pga475_sample_mean_g": 0.4495,
+          "pga475_ci90_width_g": 0.1458,
+          "pga475_ci90_g": [
+            0.3836,
+            0.5294
+          ],
+          "pga2475_mean_curve_g": 0.886,
+          "pga2475_ci90_width_g": 0.3879,
+          "mean_shift_pct_475": 0.11,
+          "ci90_width_change_pct_475": -9.83
+        },
+        "Freeze_Mc_Coupling": {
+          "pga475_mean_curve_g": 0.4497,
+          "pga475_sample_mean_g": 0.4484,
+          "pga475_ci90_width_g": 0.1633,
+          "pga475_ci90_g": [
+            0.3734,
+            0.5367
+          ],
+          "pga2475_mean_curve_g": 0.885,
+          "pga2475_ci90_width_g": 0.4041,
+          "mean_shift_pct_475": 0.04,
+          "ci90_width_change_pct_475": 0.99
+        },
+        "Freeze_Mmax": {
+          "pga475_mean_curve_g": 0.4496,
+          "pga475_sample_mean_g": 0.4483,
+          "pga475_ci90_width_g": 0.1615,
+          "pga475_ci90_g": [
+            0.3737,
+            0.5352
+          ],
+          "pga2475_mean_curve_g": 0.8851,
+          "pga2475_ci90_width_g": 0.4042,
+          "mean_shift_pct_475": 0.02,
+          "ci90_width_change_pct_475": -0.12
+        },
+        "All_Point_Estimates": {
+          "pga475_mean_curve_g": 0.4457,
+          "pga475_sample_mean_g": 0.4457,
+          "pga475_ci90_width_g": 0.0,
+          "pga475_ci90_g": [
+            0.4457,
+            0.4457
+          ],
+          "pga2475_mean_curve_g": 0.8719,
+          "pga2475_ci90_width_g": 0.0,
+          "mean_shift_pct_475": -0.85,
+          "ci90_width_change_pct_475": -100.0
+        },
+        "With_Zone_Geometry_Uncertainty": {
+          "pga475_mean_curve_g": 0.4246,
+          "pga475_sample_mean_g": 0.4231,
+          "pga475_ci90_width_g": 0.1634,
+          "pga475_ci90_g": [
+            0.3474,
+            0.5108
+          ],
+          "pga2475_mean_curve_g": 0.8273,
+          "pga2475_ci90_width_g": 0.3973,
+          "mean_shift_pct_475": -5.54,
+          "ci90_width_change_pct_475": 1.05,
+          "freeze_geom_ci90_contraction_pct_475": -1.04
+        }
+      },
+      "Biratnagar": {
+        "Nominal_Joint_Bayesian": {
+          "pga475_mean_curve_g": 0.214,
+          "pga475_sample_mean_g": 0.2132,
+          "pga475_ci90_width_g": 0.0683,
+          "pga475_ci90_g": [
+            0.1807,
+            0.249
+          ],
+          "pga2475_mean_curve_g": 0.4004,
+          "pga2475_ci90_width_g": 0.1522,
+          "mean_shift_pct_475": 0.0,
+          "ci90_width_change_pct_475": 0.0
+        },
+        "Freeze_GMM_Weights": {
+          "pga475_mean_curve_g": 0.2142,
+          "pga475_sample_mean_g": 0.2138,
+          "pga475_ci90_width_g": 0.0451,
+          "pga475_ci90_g": [
+            0.1911,
+            0.2362
+          ],
+          "pga2475_mean_curve_g": 0.4007,
+          "pga2475_ci90_width_g": 0.1001,
+          "mean_shift_pct_475": 0.09,
+          "ci90_width_change_pct_475": -33.97
+        },
+        "Freeze_b_Value": {
+          "pga475_mean_curve_g": 0.2121,
+          "pga475_sample_mean_g": 0.2114,
+          "pga475_ci90_width_g": 0.0577,
+          "pga475_ci90_g": [
+            0.1838,
+            0.2415
+          ],
+          "pga2475_mean_curve_g": 0.3948,
+          "pga2475_ci90_width_g": 0.1217,
+          "mean_shift_pct_475": -0.89,
+          "ci90_width_change_pct_475": -15.52
+        },
+        "Freeze_Activity_Rate": {
+          "pga475_mean_curve_g": 0.2144,
+          "pga475_sample_mean_g": 0.2137,
+          "pga475_ci90_width_g": 0.0669,
+          "pga475_ci90_g": [
+            0.1807,
+            0.2476
+          ],
+          "pga2475_mean_curve_g": 0.4013,
+          "pga2475_ci90_width_g": 0.1521,
+          "mean_shift_pct_475": 0.19,
+          "ci90_width_change_pct_475": -2.05
+        },
+        "Freeze_Mc_Coupling": {
+          "pga475_mean_curve_g": 0.2141,
+          "pga475_sample_mean_g": 0.2132,
+          "pga475_ci90_width_g": 0.0686,
+          "pga475_ci90_g": [
+            0.1803,
+            0.2489
+          ],
+          "pga2475_mean_curve_g": 0.4003,
+          "pga2475_ci90_width_g": 0.1515,
+          "mean_shift_pct_475": 0.05,
+          "ci90_width_change_pct_475": 0.44
+        },
+        "Freeze_Mmax": {
+          "pga475_mean_curve_g": 0.2142,
+          "pga475_sample_mean_g": 0.2133,
+          "pga475_ci90_width_g": 0.0679,
+          "pga475_ci90_g": [
+            0.1807,
+            0.2486
+          ],
+          "pga2475_mean_curve_g": 0.4009,
+          "pga2475_ci90_width_g": 0.1527,
+          "mean_shift_pct_475": 0.09,
+          "ci90_width_change_pct_475": -0.59
+        },
+        "All_Point_Estimates": {
+          "pga475_mean_curve_g": 0.2124,
+          "pga475_sample_mean_g": 0.2124,
+          "pga475_ci90_width_g": 0.0,
+          "pga475_ci90_g": [
+            0.2124,
+            0.2124
+          ],
+          "pga2475_mean_curve_g": 0.3956,
+          "pga2475_ci90_width_g": 0.0,
+          "mean_shift_pct_475": -0.75,
+          "ci90_width_change_pct_475": -100.0
+        },
+        "With_Zone_Geometry_Uncertainty": {
+          "pga475_mean_curve_g": 0.2344,
+          "pga475_sample_mean_g": 0.2277,
+          "pga475_ci90_width_g": 0.1672,
+          "pga475_ci90_g": [
+            0.1719,
+            0.3391
+          ],
+          "pga2475_mean_curve_g": 0.44,
+          "pga2475_ci90_width_g": 0.3222,
+          "mean_shift_pct_475": 9.53,
+          "ci90_width_change_pct_475": 144.8,
+          "freeze_geom_ci90_contraction_pct_475": -59.15
+        }
+      },
+      "Dhangadhi": {
+        "Nominal_Joint_Bayesian": {
+          "pga475_mean_curve_g": 0.6637,
+          "pga475_sample_mean_g": 0.6624,
+          "pga475_ci90_width_g": 0.2409,
+          "pga475_ci90_g": [
+            0.5596,
+            0.8005
+          ],
+          "pga2475_mean_curve_g": 1.3347,
+          "pga2475_ci90_width_g": 0.6241,
+          "mean_shift_pct_475": 0.0,
+          "ci90_width_change_pct_475": 0.0
+        },
+        "Freeze_GMM_Weights": {
+          "pga475_mean_curve_g": 0.6637,
+          "pga475_sample_mean_g": 0.6631,
+          "pga475_ci90_width_g": 0.1991,
+          "pga475_ci90_g": [
+            0.5843,
+            0.7834
+          ],
+          "pga2475_mean_curve_g": 1.3349,
+          "pga2475_ci90_width_g": 0.526,
+          "mean_shift_pct_475": 0.0,
+          "ci90_width_change_pct_475": -17.35
+        },
+        "Freeze_b_Value": {
+          "pga475_mean_curve_g": 0.6566,
+          "pga475_sample_mean_g": 0.6551,
+          "pga475_ci90_width_g": 0.1709,
+          "pga475_ci90_g": [
+            0.5786,
+            0.7495
+          ],
+          "pga2475_mean_curve_g": 1.3096,
+          "pga2475_ci90_width_g": 0.4116,
+          "mean_shift_pct_475": -1.07,
+          "ci90_width_change_pct_475": -29.06
+        },
+        "Freeze_Activity_Rate": {
+          "pga475_mean_curve_g": 0.6654,
+          "pga475_sample_mean_g": 0.6647,
+          "pga475_ci90_width_g": 0.242,
+          "pga475_ci90_g": [
+            0.5603,
+            0.8023
+          ],
+          "pga2475_mean_curve_g": 1.3396,
+          "pga2475_ci90_width_g": 0.6428,
+          "mean_shift_pct_475": 0.26,
+          "ci90_width_change_pct_475": 0.46
+        },
+        "Freeze_Mc_Coupling": {
+          "pga475_mean_curve_g": 0.6638,
+          "pga475_sample_mean_g": 0.6625,
+          "pga475_ci90_width_g": 0.237,
+          "pga475_ci90_g": [
+            0.5603,
+            0.7973
+          ],
+          "pga2475_mean_curve_g": 1.3344,
+          "pga2475_ci90_width_g": 0.6267,
+          "mean_shift_pct_475": 0.02,
+          "ci90_width_change_pct_475": -1.62
+        },
+        "Freeze_Mmax": {
+          "pga475_mean_curve_g": 0.6639,
+          "pga475_sample_mean_g": 0.6627,
+          "pga475_ci90_width_g": 0.2412,
+          "pga475_ci90_g": [
+            0.5603,
+            0.8015
+          ],
+          "pga2475_mean_curve_g": 1.336,
+          "pga2475_ci90_width_g": 0.6285,
+          "mean_shift_pct_475": 0.03,
+          "ci90_width_change_pct_475": 0.12
+        },
+        "All_Point_Estimates": {
+          "pga475_mean_curve_g": 0.657,
+          "pga475_sample_mean_g": 0.657,
+          "pga475_ci90_width_g": 0.0,
+          "pga475_ci90_g": [
+            0.657,
+            0.657
+          ],
+          "pga2475_mean_curve_g": 1.3113,
+          "pga2475_ci90_width_g": 0.0,
+          "mean_shift_pct_475": -1.01,
+          "ci90_width_change_pct_475": -100.0
+        },
+        "With_Zone_Geometry_Uncertainty": {
+          "pga475_mean_curve_g": 0.89,
+          "pga475_sample_mean_g": 0.8827,
+          "pga475_ci90_width_g": 0.8052,
+          "pga475_ci90_g": [
+            0.5856,
+            1.3908
+          ],
+          "pga2475_mean_curve_g": 1.928,
+          "pga2475_ci90_width_g": 1.5385,
+          "mean_shift_pct_475": 34.1,
+          "ci90_width_change_pct_475": 234.25,
+          "freeze_geom_ci90_contraction_pct_475": -70.08
+        }
+      }
+    },
+    "sensitivity_analyses": {
+      "Reference_Hierarchical_GK": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.6324,
+          "pga475_ci90_g": [
+            0.4635,
+            0.8592
+          ],
+          "pga2475_mean_g": 1.4,
+          "pga2475_ci90_g": [
+            0.9531,
+            1.8258
+          ],
+          "mean_shift_pct_475": 0.0
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.6637,
+          "pga475_ci90_g": [
+            0.5596,
+            0.8005
+          ],
+          "pga2475_mean_g": 1.3347,
+          "pga2475_ci90_g": [
+            1.0596,
+            1.6837
+          ],
+          "mean_shift_pct_475": 0.0
+        },
+        "regional_b_mean": 1.3186,
+        "regional_lambda_sum": 11.432
+      },
+      "Declustering_Reasenberg_1985": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.778,
+          "pga475_ci90_g": [
+            0.5427,
+            1.0431
+          ],
+          "pga2475_mean_g": 1.5888,
+          "pga2475_ci90_g": [
+            1.0677,
+            2.0207
+          ],
+          "mean_shift_pct_475": 23.02
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.7745,
+          "pga475_ci90_g": [
+            0.6435,
+            0.942
+          ],
+          "pga2475_mean_g": 1.545,
+          "pga2475_ci90_g": [
+            1.1985,
+            1.9544
+          ],
+          "mean_shift_pct_475": 16.69
+        },
+        "regional_b_mean": 1.4207,
+        "regional_lambda_sum": 17.764
+      },
+      "Undeclustered_Naive_Poisson": {
+        "Kathmandu": {
+          "pga475_mean_g": 1.2333,
+          "pga475_ci90_g": [
+            0.8271,
+            1.5878
+          ],
+          "pga2475_mean_g": 2.2351,
+          "pga2475_ci90_g": [
+            1.534,
+            2.7508
+          ],
+          "mean_shift_pct_475": 95.02
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.8507,
+          "pga475_ci90_g": [
+            0.7101,
+            1.0179
+          ],
+          "pga2475_mean_g": 1.6468,
+          "pga2475_ci90_g": [
+            1.3017,
+            2.0369
+          ],
+          "mean_shift_pct_475": 28.18
+        },
+        "regional_b_mean": 1.4946,
+        "regional_lambda_sum": 32.239
+      },
+      "Prior_Diffuse_b_sd0p35": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.624,
+          "pga475_ci90_g": [
+            0.4514,
+            0.8571
+          ],
+          "pga2475_mean_g": 1.374,
+          "pga2475_ci90_g": [
+            0.9149,
+            1.7951
+          ],
+          "mean_shift_pct_475": -1.33
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.6409,
+          "pga475_ci90_g": [
+            0.544,
+            0.7666
+          ],
+          "pga2475_mean_g": 1.263,
+          "pga2475_ci90_g": [
+            1.0091,
+            1.6013
+          ],
+          "mean_shift_pct_475": -3.44
+        },
+        "regional_b_mean": 1.372,
+        "regional_lambda_sum": 11.844
+      },
+      "Prior_LowThrust_b_0p88": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.6384,
+          "pga475_ci90_g": [
+            0.4694,
+            0.8594
+          ],
+          "pga2475_mean_g": 1.4209,
+          "pga2475_ci90_g": [
+            0.9725,
+            1.8272
+          ],
+          "mean_shift_pct_475": 0.95
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.6868,
+          "pga475_ci90_g": [
+            0.5728,
+            0.8325
+          ],
+          "pga2475_mean_g": 1.4075,
+          "pga2475_ci90_g": [
+            1.1037,
+            1.7874
+          ],
+          "mean_shift_pct_475": 3.48
+        },
+        "regional_b_mean": 1.28,
+        "regional_lambda_sum": 11.081
+      },
+      "Mmax_Conservative_minus0p35": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.634,
+          "pga475_ci90_g": [
+            0.4676,
+            0.8493
+          ],
+          "pga2475_mean_g": 1.4018,
+          "pga2475_ci90_g": [
+            0.9644,
+            1.7966
+          ],
+          "mean_shift_pct_475": 0.25
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.6621,
+          "pga475_ci90_g": [
+            0.5591,
+            0.7865
+          ],
+          "pga2475_mean_g": 1.3231,
+          "pga2475_ci90_g": [
+            1.0539,
+            1.6257
+          ],
+          "mean_shift_pct_475": -0.24
+        },
+        "regional_b_mean": 1.309,
+        "regional_lambda_sum": 11.349
+      },
+      "Mmax_Supercycle_plus0p35": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.6345,
+          "pga475_ci90_g": [
+            0.469,
+            0.8589
+          ],
+          "pga2475_mean_g": 1.4063,
+          "pga2475_ci90_g": [
+            0.9614,
+            1.8197
+          ],
+          "mean_shift_pct_475": 0.33
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.6623,
+          "pga475_ci90_g": [
+            0.5556,
+            0.7915
+          ],
+          "pga2475_mean_g": 1.3365,
+          "pga2475_ci90_g": [
+            1.05,
+            1.6783
+          ],
+          "mean_shift_pct_475": -0.21
+        },
+        "regional_b_mean": 1.3205,
+        "regional_lambda_sum": 11.442
+      },
+      "Mc_Fixed_Stepp1972": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.4892,
+          "pga475_ci90_g": [
+            0.3733,
+            0.6559
+          ],
+          "pga2475_mean_g": 1.1513,
+          "pga2475_ci90_g": [
+            0.784,
+            1.5097
+          ],
+          "mean_shift_pct_475": -22.64
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.5526,
+          "pga475_ci90_g": [
+            0.4687,
+            0.6606
+          ],
+          "pga2475_mean_g": 1.1333,
+          "pga2475_ci90_g": [
+            0.9081,
+            1.4349
+          ],
+          "mean_shift_pct_475": -16.74
+        },
+        "regional_b_mean": 1.3067,
+        "regional_lambda_sum": 7.133
+      },
+      "Mc_Fixed_MAXC": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.6258,
+          "pga475_ci90_g": [
+            0.4577,
+            0.8415
+          ],
+          "pga2475_mean_g": 1.3984,
+          "pga2475_ci90_g": [
+            0.9393,
+            1.8044
+          ],
+          "mean_shift_pct_475": -1.04
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.6642,
+          "pga475_ci90_g": [
+            0.5575,
+            0.794
+          ],
+          "pga2475_mean_g": 1.3514,
+          "pga2475_ci90_g": [
+            1.0651,
+            1.6831
+          ],
+          "mean_shift_pct_475": 0.08
+        },
+        "regional_b_mean": 1.2882,
+        "regional_lambda_sum": 10.734
+      },
+      "Mc_Fixed_MBS": {
+        "Kathmandu": {
+          "pga475_mean_g": 0.5845,
+          "pga475_ci90_g": [
+            0.4366,
+            0.7851
+          ],
+          "pga2475_mean_g": 1.3399,
+          "pga2475_ci90_g": [
+            0.9228,
+            1.735
+          ],
+          "mean_shift_pct_475": -7.57
+        },
+        "Dhangadhi": {
+          "pga475_mean_g": 0.6449,
+          "pga475_ci90_g": [
+            0.5394,
+            0.769
+          ],
+          "pga2475_mean_g": 1.3472,
+          "pga2475_ci90_g": [
+            1.0568,
+            1.686
+          ],
+          "mean_shift_pct_475": -2.83
+        },
+        "regional_b_mean": 1.2372,
+        "regional_lambda_sum": 8.882
+      }
+    }
+  },
+  "phase6": {
+    "mode": "prod",
+    "metrics_source_mode": "prod",
+    "results_json": "D:\\projects\\bayesian_earthquake_sim\\results\\prod\\results.json",
+    "doi_verification": {
+      "n_verified": 47,
+      "n_flagged": 2,
+      "flagged": [
+        {
+          "key": "Stepp1972",
+          "doi": null,
+          "reason": "Historical/conference work without assigned Crossref DOI"
+        },
+        {
+          "key": "Aki1965",
+          "doi": null,
+          "reason": "Historical/conference work without assigned Crossref DOI"
+        }
+      ]
+    },
+    "figures_generated": [
+      "fig1_seismotectonic_catalog_mc.pdf",
+      "fig2_methods_dag.pdf",
+      "fig3_posterior_zones_etas.pdf",
+      "fig4_site_hazard_curves.pdf",
+      "fig5_uniform_hazard_spectra.pdf",
+      "fig6_spatial_hazard_uncertainty_maps.pdf",
+      "fig7_sobol_variance_decomposition.pdf",
+      "fig8_csep_ablations_sensitivity.pdf"
+    ],
+    "pdf_compilation": {
+      "compiler": "tectonic (.venv)",
+      "return_code": 0,
+      "pdf_path": "D:\\projects\\bayesian_earthquake_sim\\paper\\main.pdf",
+      "pdf_size_bytes": 877503
+    }
+  },
+  "derived": {
+    "sbc_min_ks_pvalue": 0.3078,
+    "sbc_max_ks_pvalue": 0.982,
+    "min_ess_across_all_models": 735.3,
+    "regional_hier_lambda_m45": 11.43,
+    "regional_hier_lambda_m46_equiv": 8.47,
+    "zone_b_min_max": [
+      1.2587,
+      1.3564
+    ],
+    "ktm_uhs_peak_period_s": 0.15,
+    "ktm_uhs_peak_475_g": 1.528,
+    "etas_rel_diff_475_min_max": [
+      0.6188,
+      0.7092
+    ],
+    "sobol_summary_ranges": {
+      "n_factors": 6,
+      "n_sites": 4,
+      "h1a_sum_min_max": [
+        0.0801,
+        0.4068
+      ],
+      "geom_pga475_min_max": [
+        0.6285,
+        0.9268
+      ],
+      "b_sa1_2475_all_min_max": [
+        0.2402,
+        0.8599
+      ],
+      "b_sa1_2475_dominant_min_max": [
+        0.5227,
+        0.8599
+      ],
+      "n_sites_b_dominant_sa1_2475": 3,
+      "mmax_pga475_max": 0.0002,
+      "mmax_sa1_2475_min_max": [
+        0.0013,
+        0.061
+      ]
+    },
+    "n_csep_mag_bins": 7,
+    "etas_minus_poisson_full_logscore_nats": 305.2,
+    "csep_crps_rel_diff_pct": 0.5,
+    "sens_prior_mmax_max_abs_pct_ktm": 1.33,
+    "site_ci90_widths_475_g": {
+      "Kathmandu": 0.3957,
+      "Pokhara": 0.1617,
+      "Biratnagar": 0.0683,
+      "Dhangadhi": 0.2409
+    }
+  }
+}

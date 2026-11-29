@@ -1,4 +1,4 @@
-"""Phase 6 Orchestrator: Figures, Programmatic Tables/Macros, DOI Audit, and PDF Compilation."""
+"""Phase 6 Orchestrator: Unified results.json, Figures, Tables/Macros, DOI Audit, and PDF Compilation."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from bayesian_psha.figures_tables import (
     generate_all_publication_figures,
     generate_latex_tables_and_macros,
 )
+from bayesian_psha.results_bundle import build_unified_results_json
 from bayesian_psha.verify_citations import verify_bibtex_dois
 
 
@@ -68,16 +69,16 @@ def run_phase6(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
     root = Path(cfg["_project_root"])
     mode = cfg["mode"]
 
-    # Always pull prod results for paper macros/tables if available, else current mode
     target_mode = "prod" if (root / "results" / "prod" / "phase5_summary.json").exists() else mode
     res_dir = root / "results" / target_mode
 
-    p2 = json.loads((res_dir / "phase2_summary.json").read_text(encoding="utf-8"))
-    p3 = json.loads((res_dir / "phase3_summary.json").read_text(encoding="utf-8"))
-    p4 = json.loads((res_dir / "phase4_summary.json").read_text(encoding="utf-8"))
-    p5 = json.loads((res_dir / "phase5_summary.json").read_text(encoding="utf-8"))
+    # 1. Build unified canonical results.json before rendering figures/tables/macros
+    logger.info("Assembling unified results/%s/results.json...", target_mode)
+    results_json_path = build_unified_results_json(root, cfg, mode=target_mode)
+    res_all = json.loads(results_json_path.read_text(encoding="utf-8"))
+    p2, p3, p4, p5 = res_all["phase2"], res_all["phase3"], res_all["phase4"], res_all["phase5"]
 
-    # 1. Verify BibTeX citations & DOIs against live doi.org Handle API
+    # 2. Verify BibTeX citations & DOIs against live doi.org Handle API
     bib_path = root / "paper" / "references.bib"
     audit_md = root / "docs" / "CITATIONS_TO_VERIFY.md"
     if mode == "prod" or not audit_md.exists() or audit_md.stat().st_size < 500:
@@ -86,23 +87,26 @@ def run_phase6(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
     else:
         doi_audit = {"note": "Using cached citation verification in smoke mode"}
 
-    # 2. Generate all 8 vector publication figures (PDF + SVG)
+    # 3. Generate all 8 vector publication figures (PDF + SVG) from results.json
     logger.info("Generating 8 publication vector figures (PDF + SVG)...")
     figs = generate_all_publication_figures(root, cfg, p2, p3, p4, p5, mode=target_mode)
 
-    # 3. Generate programmatic LaTeX tables & metrics.tex macros
-    logger.info("Generating paper/metrics.tex and paper/tables/*.tex...")
-    generate_latex_tables_and_macros(root, p2, p3, p4, p5)
+    # 4. Generate programmatic LaTeX tables & metrics.tex macros strictly from results.json
+    logger.info("Generating paper/metrics.tex and paper/tables/*.tex from %s...", results_json_path)
+    generate_latex_tables_and_macros(root, results_path=results_json_path)
 
-    # 4. Compile paper/main.tex -> paper/main.pdf
+    # 5. Compile paper/main.tex -> paper/main.pdf
     pdf_info = compile_manuscript_pdf(root, logger)
 
     summary = {
         "mode": mode,
         "metrics_source_mode": target_mode,
+        "results_json": str(results_json_path),
         "doi_verification": doi_audit,
         "figures_generated": figs,
         "pdf_compilation": pdf_info,
     }
     (root / "results" / mode / "phase6_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    # Refresh results.json so phase6 compilation metadata is also embedded
+    build_unified_results_json(root, cfg, mode=target_mode)
     return summary

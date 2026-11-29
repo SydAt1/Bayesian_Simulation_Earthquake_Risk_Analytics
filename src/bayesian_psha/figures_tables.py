@@ -1,4 +1,8 @@
-"""Programmatic Generation of BSSA Vector Figures (PDF/SVG), LaTeX Tables, and Traceable Macros."""
+"""Programmatic Generation of BSSA Vector Figures (PDF/SVG), LaTeX Tables, and Traceable Macros.
+
+All figures, tables (`paper/tables/*.tex`), and in-text macros (`paper/metrics.tex`) read
+exclusively from the unified pipeline output `results/{mode}/results.json`.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +12,6 @@ from typing import Any
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -46,18 +49,29 @@ def generate_all_publication_figures(
     p5: dict[str, Any],
     mode: str = "prod",
 ) -> list[str]:
-    """Generate all 8 publication vector figures in figures/results/."""
+    """Generate all 8 publication vector figures in figures/results/ from unified results.json."""
     fig_dir = root / "figures" / "results"
     interim_dir = root / "data" / "interim"
     res_dir = root / "results" / mode
+
+    results_json_path = res_dir / "results.json"
+    if results_json_path.exists():
+        res_all = json.loads(results_json_path.read_text(encoding="utf-8"))
+        p2 = res_all["phase2"]
+        p3 = res_all["phase3"]
+        p4 = res_all["phase4"]
+        p5 = res_all["phase5"]
+        classical = res_all["classical"]
+        sites = res_all["config"]["sites"]
+    else:
+        classical = json.loads((res_dir / "classical_baseline.json").read_text(encoding="utf-8"))
+        sites = cfg["sites"]
 
     df_cat = pd.read_parquet(interim_dir / f"catalog_harmonized_{mode}.parquet")
     df_study = df_cat[df_cat["in_study_bbox"]].copy()
     p3_npz = np.load(interim_dir / f"phase3_posteriors_{mode}.npz")
     maps_npz = np.load(res_dir / "spatial_hazard_maps.npz")
-    classical = json.loads((res_dir / "classical_baseline.json").read_text(encoding="utf-8"))
     zones = load_tectonic_zones(root / "data" / "processed" / "zones" / "himalayan_zones.geojson")
-    sites = cfg["sites"]
 
     created = []
 
@@ -70,8 +84,17 @@ def generate_all_publication_figures(
         xs, ys = z.polygon.exterior.xy
         ax1.fill(xs, ys, facecolor=zone_colors[zi], alpha=0.14, edgecolor=zone_colors[zi], lw=1.4)
         c = z.polygon.centroid
-        ax1.text(c.x, c.y, z.zone_id.replace("_", "-"), fontsize=7.8, fontweight="bold", ha="center", va="center", color="#222222",
-                 bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.72})
+        ax1.text(
+            c.x,
+            c.y,
+            z.zone_id.replace("_", "-"),
+            fontsize=7.8,
+            fontweight="bold",
+            ha="center",
+            va="center",
+            color="#222222",
+            bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.72},
+        )
 
     sub_plot = df_study[df_study["mw_mean"] >= 4.2].sort_values("mw_mean")
     sizes = 4.0 + 3.2 * ((sub_plot["mw_mean"].to_numpy() - 4.0) ** 2.3)
@@ -93,31 +116,51 @@ def generate_all_publication_figures(
         ax1.scatter(sinfo["lon"], sinfo["lat"], marker="^", s=85, color="#D55E00", edgecolors="white", lw=0.9, zorder=7)
         ax1.text(sinfo["lon"] + 0.12, sinfo["lat"] + 0.08, sname, fontsize=8.3, fontweight="bold", color="#881100", zorder=8)
 
-    # Annotate key historical/modern ruptures
-    ax1.annotate("1934 $M_w$ 8.0", xy=(86.94, 27.28), xytext=(87.4, 26.0),
-                 arrowprops={"arrowstyle": "->", "lw": 0.8}, fontsize=7.8, fontweight="bold")
-    ax1.annotate("2015 $M_w$ 7.8", xy=(84.73, 28.23), xytext=(83.2, 29.5),
-                 arrowprops={"arrowstyle": "->", "lw": 0.8}, fontsize=7.8, fontweight="bold")
-    ax1.annotate("2025 $M_w$ 7.1", xy=(87.38, 28.60), xytext=(87.2, 30.2),
-                 arrowprops={"arrowstyle": "->", "lw": 0.8}, fontsize=7.8, fontweight="bold")
+    ax1.annotate("1934 $M_w$ 8.0", xy=(86.94, 27.28), xytext=(87.4, 26.0), arrowprops={"arrowstyle": "->", "lw": 0.8}, fontsize=7.8, fontweight="bold")
+    ax1.annotate("2015 $M_w$ 7.8", xy=(84.73, 28.23), xytext=(83.2, 29.5), arrowprops={"arrowstyle": "->", "lw": 0.8}, fontsize=7.8, fontweight="bold")
+    ax1.annotate("2025 $M_w$ 7.1", xy=(87.38, 28.60), xytext=(87.2, 30.2), arrowprops={"arrowstyle": "->", "lw": 0.8}, fontsize=7.8, fontweight="bold")
 
     ax1.set_xlim(79.3, 89.2)
     ax1.set_ylim(25.3, 31.2)
     ax1.set_xlabel("Longitude ($^\\circ$E)")
     ax1.set_ylabel("Latitude ($^\\circ$N)")
-    ax1.set_title("(a) Himalayan Source Zones & Harmonized Catalog (1900–2025)")
+    ax1.set_title("(a) Himalayan Source Zones & Harmonized Catalog (1900-2025)")
     ax1.grid(True, ls=":", alpha=0.45)
 
     mc_rows = p2["mc_comparison_gk"]
     x_ep = np.arange(len(mc_rows))
-    ep_labels = [f"{r['start_year']}–{r['end_year']}" for r in mc_rows]
+    ep_labels = [f"{r['start_year']}-{r['end_year']}" for r in mc_rows]
     ax2.plot(x_ep - 0.12, [r["mc_stepp"] for r in mc_rows], "s--", color=OKABE_ITO[4], lw=1.5, label="Stepp (1972)")
-    ax2.errorbar(x_ep - 0.04, [r["mc_maxc"] for r in mc_rows], yerr=[1.645 * r["mc_maxc_sd"] for r in mc_rows],
-                 fmt="o-", color=OKABE_ITO[2], lw=1.6, capsize=3, label="MAXC+0.2 (90% CI)")
-    ax2.errorbar(x_ep + 0.04, [r["mc_mbs"] for r in mc_rows], yerr=[1.645 * r["mc_mbs_sd"] for r in mc_rows],
-                 fmt="^-", color=OKABE_ITO[3], lw=1.6, capsize=3, label="MBS (90% CI)")
-    ax2.errorbar(x_ep + 0.12, [r["mc_bayes_90"] for r in mc_rows], yerr=[1.645 * r["mc_bayes_90_sd"] for r in mc_rows],
-                 fmt="D-", color=OKABE_ITO[0], lw=2.0, capsize=3.5, label="Bayesian $M_{c,90}$ (90% CI)")
+    ax2.errorbar(
+        x_ep - 0.04,
+        [r["mc_maxc"] for r in mc_rows],
+        yerr=[1.645 * r["mc_maxc_sd"] for r in mc_rows],
+        fmt="o-",
+        color=OKABE_ITO[2],
+        lw=1.6,
+        capsize=3,
+        label="MAXC+0.2 (90% CI)",
+    )
+    ax2.errorbar(
+        x_ep + 0.04,
+        [r["mc_mbs"] for r in mc_rows],
+        yerr=[1.645 * r["mc_mbs_sd"] for r in mc_rows],
+        fmt="^-",
+        color=OKABE_ITO[3],
+        lw=1.6,
+        capsize=3,
+        label="MBS (90% CI)",
+    )
+    ax2.errorbar(
+        x_ep + 0.12,
+        [r["mc_bayes_90"] for r in mc_rows],
+        yerr=[1.645 * r["mc_bayes_90_sd"] for r in mc_rows],
+        fmt="D-",
+        color=OKABE_ITO[0],
+        lw=2.0,
+        capsize=3.5,
+        label="Bayesian $M_{c,90}$ (90% CI)",
+    )
     ax2.plot(x_ep + 0.12, [r["mc_bayes_mu"] for r in mc_rows], "d:", color=OKABE_ITO[5], lw=1.4, label="Bayesian $\\mu_c$ (50% det.)")
     ax2.set_xticks(x_ep)
     ax2.set_xticklabels(ep_labels, rotation=15)
@@ -152,7 +195,13 @@ def generate_all_publication_figures(
     for x, y, txt, col, shp in nodes:
         box_style = "round,pad=0.38" if shp == "rect" else "round4,pad=0.42"
         ax.text(
-            x, y, txt, ha="center", va="center", fontsize=8.4, fontweight="medium",
+            x,
+            y,
+            txt,
+            ha="center",
+            va="center",
+            fontsize=8.4,
+            fontweight="medium",
             bbox={"boxstyle": box_style, "fc": col, "ec": "#333333", "lw": 1.3},
         )
 
@@ -185,25 +234,46 @@ def generate_all_publication_figures(
     b_b = p3_npz["base_b"]
     w_full = classical["weichert_full"]
 
-    ax1.errorbar(x_z - 0.12, np.mean(h_b, axis=0),
-                 yerr=[np.mean(h_b, axis=0) - np.percentile(h_b, 5, axis=0), np.percentile(h_b, 95, axis=0) - np.mean(h_b, axis=0)],
-                 fmt="o", color=OKABE_ITO[0], lw=1.8, capsize=3.5, label="Hierarchical Bayes (90% CI)")
-    ax1.errorbar(x_z + 0.02, np.mean(b_b, axis=0),
-                 yerr=[np.mean(b_b, axis=0) - np.percentile(b_b, 5, axis=0), np.percentile(b_b, 95, axis=0) - np.mean(b_b, axis=0)],
-                 fmt="s", color=OKABE_ITO[2], lw=1.4, capsize=3, label="Unpooled Gamma–Poisson")
+    ax1.errorbar(
+        x_z - 0.12,
+        np.mean(h_b, axis=0),
+        yerr=[np.mean(h_b, axis=0) - np.percentile(h_b, 5, axis=0), np.percentile(h_b, 95, axis=0) - np.mean(h_b, axis=0)],
+        fmt="o",
+        color=OKABE_ITO[0],
+        lw=1.8,
+        capsize=3.5,
+        label="Hierarchical Bayes (90% CI)",
+    )
+    ax1.errorbar(
+        x_z + 0.02,
+        np.mean(b_b, axis=0),
+        yerr=[np.mean(b_b, axis=0) - np.percentile(b_b, 5, axis=0), np.percentile(b_b, 95, axis=0) - np.mean(b_b, axis=0)],
+        fmt="s",
+        color=OKABE_ITO[2],
+        lw=1.4,
+        capsize=3,
+        label="Unpooled Gamma-Poisson",
+    )
     ax1.scatter(x_z + 0.15, [w["b_mle"] for w in w_full], marker="^", s=48, color=OKABE_ITO[1], zorder=5, label="Classical Weichert MLE")
     ax1.axhline(p3["hierarchical_posterior_summary"]["hyperparameters"]["mu_b"]["mean"], color="gray", ls="--", lw=1.0, label="Hyper-mean $\\mu_b$")
     ax1.set_xticks(x_z)
     ax1.set_xticklabels([z.replace("_", "\n") for z in z_ids], fontsize=7.8)
-    ax1.set_ylabel("Gutenberg–Richter $b$-value")
+    ax1.set_ylabel("Gutenberg-Richter $b$-value")
     ax1.set_title("(a) Partial Pooling Shrinkage of Zone $b_z$")
     ax1.grid(True, ls=":", alpha=0.5)
     ax1.legend(fontsize=7.5)
 
     h_lam = p3_npz["hier_lambda"]
-    ax2.errorbar(x_z - 0.08, np.mean(h_lam, axis=0),
-                 yerr=[np.mean(h_lam, axis=0) - np.percentile(h_lam, 5, axis=0), np.percentile(h_lam, 95, axis=0) - np.mean(h_lam, axis=0)],
-                 fmt="o", color=OKABE_ITO[0], lw=1.8, capsize=3.5, label="Hierarchical Bayes (90% CI)")
+    ax2.errorbar(
+        x_z - 0.08,
+        np.mean(h_lam, axis=0),
+        yerr=[np.mean(h_lam, axis=0) - np.percentile(h_lam, 5, axis=0), np.percentile(h_lam, 95, axis=0) - np.mean(h_lam, axis=0)],
+        fmt="o",
+        color=OKABE_ITO[0],
+        lw=1.8,
+        capsize=3.5,
+        label="Hierarchical Bayes (90% CI)",
+    )
     ax2.scatter(x_z + 0.10, [w["lambda_mle"] for w in w_full], marker="^", s=48, color=OKABE_ITO[1], zorder=5, label="Classical Weichert MLE")
     ax2.set_xticks(x_z)
     ax2.set_xticklabels([z.replace("_", "\n") for z in z_ids], fontsize=7.8)
@@ -238,7 +308,7 @@ def generate_all_publication_figures(
         ax.fill_between(x, np.maximum(sd["annual_rate_ci50"][0], 1e-7), sd["annual_rate_ci50"][1], color=OKABE_ITO[0], alpha=0.45, label="50% Credible Interval")
         ax.loglog(x, sd["annual_rate_mean"], color=OKABE_ITO[0], lw=2.2, label="Bayesian Mean")
         ax.loglog(x, sd["annual_rate_median"], color="#003366", lw=1.4, ls="--", label="Bayesian Median")
-        ax.loglog(cd["iml_grid_g"], cd["mean_annual_rate"], color=OKABE_ITO[1], lw=1.9, ls="-.", label="Classical Logic Tree")
+        ax.loglog(cd["iml_grid_g"], cd["mean_annual_rate"], color=OKABE_ITO[1], lw=1.9, ls="-.", label="Classical 108-Branch Logic Tree")
 
         ax.axhline(1.0 / 475.0, color="#444444", ls=":", lw=1.0)
         ax.axhline(1.0 / 2475.0, color="#777777", ls=":", lw=1.0)
@@ -249,7 +319,7 @@ def generate_all_publication_figures(
         ax.set_ylim(1e-5, 2.0)
         ax.set_xlabel("Peak Ground Acceleration, PGA ($g$)")
         ax.set_ylabel("Annual Rate of Exceedance $\\nu$ ($\\mathrm{yr}^{-1}$)")
-        ax.set_title(f"{sname} ($V_{{S30}}={int(sites[sname]['vs30'])}$ m/s) — 475-yr Mean: {sd['pga_475_mean_curve_g']:.2f}$g$")
+        ax.set_title(f"{sname} ($V_{{S30}}={int(sites[sname]['vs30'])}$ m/s) - 475-yr Mean: {sd['pga_475_mean_curve_g']:.3f}$g$")
         ax.grid(True, which="both", ls=":", alpha=0.4)
         if sname == "Kathmandu":
             ax.legend(loc="lower left", fontsize=7.5)
@@ -326,7 +396,6 @@ def generate_all_publication_figures(
     axes[1, 0].set_title("(c) Posterior Mean 2475-yr PGA ($g$)")
     fig.colorbar(im2, ax=axes[1, 0], fraction=0.045, pad=0.02, label="PGA ($g$)")
 
-    # Panel (d): Stationary Poisson vs ETAS Clustering vs BPT MHT Renewal (RQ3 / H3)
     cl_comp = p4["clustering_vs_poisson"]
     s_list = list(sites.keys())
     x_s = np.arange(len(s_list))
@@ -355,8 +424,8 @@ def generate_all_publication_figures(
     f_cols = [OKABE_ITO[4], OKABE_ITO[0], OKABE_ITO[2], OKABE_ITO[6], OKABE_ITO[1], OKABE_ITO[3]]
 
     for ax, metric_key, title_tag in [
-        (axes[0], "PGA_475", "(a) Total-Order Sobol $S_T$ — 475-yr Short-Period PGA"),
-        (axes[1], "Sa1p0_2475", "(b) Total-Order Sobol $S_T$ — 2475-yr Long-Period $\\mathrm{Sa}(1.0\\,\\mathrm{s})$"),
+        (axes[0], "PGA_475", "(a) Total-Order Sobol $S_T$ - 475-yr Short-Period PGA"),
+        (axes[1], "Sa1p0_2475", "(b) Total-Order Sobol $S_T$ - 2475-yr Long-Period $\\mathrm{Sa}(1.0\\,\\mathrm{s})$"),
     ]:
         s_names = list(sites.keys())
         x_pos = np.arange(len(s_names))
@@ -381,7 +450,7 @@ def generate_all_publication_figures(
     # =========================================================================
     # FIGURE 8: Prospective CSEP Validation, Single-Source Ablations & Sensitivity
     # =========================================================================
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.0, 4.6))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.2, 4.6))
 
     csep_gk = p5["csep_prospective_validation"]["declustered_mainshock_evaluation"]
     csep_full = p5["csep_prospective_validation"]["full_undeclustered_evaluation"]
@@ -409,18 +478,48 @@ def generate_all_publication_figures(
     ]
     xc = np.arange(len(models_c))
     ax1.errorbar(xc, means_c, yerr=[ci_lo, ci_hi], fmt="o", color=OKABE_ITO[0], lw=1.8, capsize=4, label="Forecast 95% PI")
-    ax1.scatter([0, 1, 2], [csep_gk["bayesian_hierarchical"]["n_obs_events"]] * 3, marker="*", s=95, color=OKABE_ITO[1], zorder=6, label="Observed GK ($N=131$)")
-    ax1.scatter([3, 4], [csep_full["bayesian_etas"]["n_obs_events"]] * 2, marker="D", s=55, color="#AA0000", zorder=6, label="Observed Full ($N=538$)")
+    ax1.scatter(
+        [0, 1, 2],
+        [csep_gk["bayesian_hierarchical"]["n_obs_events"]] * 3,
+        marker="*",
+        s=95,
+        color=OKABE_ITO[1],
+        zorder=6,
+        label=f"Observed GK ($N={csep_gk['bayesian_hierarchical']['n_obs_events']}$)",
+    )
+    ax1.scatter(
+        [3, 4],
+        [csep_full["bayesian_etas"]["n_obs_events"]] * 2,
+        marker="D",
+        s=55,
+        color="#AA0000",
+        zorder=6,
+        label=f"Observed Full ($N={csep_full['bayesian_etas']['n_obs_events']}$)",
+    )
     ax1.set_xticks(xc)
     ax1.set_xticklabels(models_c, fontsize=7.6)
-    ax1.set_ylabel("2015–2025 Event Count ($M_w \\geq 4.5$)")
-    ax1.set_title("(a) Prospective CSEP N-Test (2015–2025)")
+    ax1.set_ylabel("2015-2025 Event Count ($M_w \\geq 4.5$)")
+    ax1.set_title("(a) Prospective CSEP N-Test (2015-2025)")
     ax1.grid(True, ls=":", alpha=0.5)
     ax1.legend(fontsize=7.4, loc="upper left")
 
-    # Panel (b): Ablations (% change in 90% CI width at Kathmandu & Dhangadhi)
-    ab_keys = ["Freeze_Zone_Geometry", "Freeze_GMM_Weights", "Freeze_b_Value", "Freeze_Activity_Rate", "Freeze_Mc_Coupling", "Freeze_Mmax"]
-    ab_labs = ["No Zone Geom.", "No GMM Unc.", "No $b$ Unc.", "No $\\lambda$ Unc.", "No $M_c$ Coupl.", "No $M_{\\max}$ Unc."]
+    # Panel (b): Unified Single-Source Epistemic Ablations (% change in 90% CI width relative to Nominal Bayes)
+    ab_keys = [
+        "Freeze_GMM_Weights",
+        "Freeze_b_Value",
+        "Freeze_Activity_Rate",
+        "Freeze_Mc_Coupling",
+        "Freeze_Mmax",
+        "All_Point_Estimates",
+    ]
+    ab_labs = [
+        "No GMM Unc.",
+        "No $b$ Unc.",
+        "No $\\lambda$ Unc.",
+        "No $M_c$ Coupl.",
+        "No $M_{\\max}$ Unc.",
+        "Point Means",
+    ]
     ya = np.arange(len(ab_keys))
     ktm_ab = [p5["uncertainty_ablations"]["Kathmandu"][k]["ci90_width_change_pct_475"] for k in ab_keys]
     dng_ab = [p5["uncertainty_ablations"]["Dhangadhi"][k]["ci90_width_change_pct_475"] for k in ab_keys]
@@ -430,7 +529,7 @@ def generate_all_publication_figures(
     ax2.set_yticks(ya)
     ax2.set_yticklabels(ab_labs, fontsize=8.0)
     ax2.set_xlabel("Change in 475-yr PGA 90% CI Width (%)")
-    ax2.set_title("(b) Single-Source Epistemic Ablations")
+    ax2.set_title("(b) Single-Source Epistemic Ablations ($\\delta\\phi = 0^\\circ$)")
     ax2.grid(True, axis="x", ls=":", alpha=0.5)
     ax2.legend(fontsize=7.8)
 
@@ -469,74 +568,421 @@ def generate_all_publication_figures(
 
 def generate_latex_tables_and_macros(
     root: Path,
-    p2: dict[str, Any],
-    p3: dict[str, Any],
-    p4: dict[str, Any],
-    p5: dict[str, Any],
+    p2: dict[str, Any] | None = None,
+    p3: dict[str, Any] | None = None,
+    p4: dict[str, Any] | None = None,
+    p5: dict[str, Any] | None = None,
+    results_path: Path | None = None,
 ) -> None:
-    """Programmatically write paper/metrics.tex and paper/tables/*.tex from pipeline JSONs."""
+    """Programmatically write paper/metrics.tex and paper/tables/*.tex strictly from results.json."""
     paper_dir = root / "paper"
     tab_dir = paper_dir / "tables"
     tab_dir.mkdir(parents=True, exist_ok=True)
-    res_prod = root / "results" / "prod"
-    classical = json.loads((res_prod / "classical_baseline.json").read_text(encoding="utf-8"))
-    meta_raw = json.loads((root / "data" / "raw" / "metadata.json").read_text(encoding="utf-8"))
 
-    banner = "% AUTO-GENERATED by src/bayesian_psha/figures_tables.py -- DO NOT EDIT MANUALLY\n"
+    if results_path is None:
+        results_path = root / "results" / "prod" / "results.json"
+        if not results_path.exists():
+            results_path = root / "results" / "smoke" / "results.json"
+
+    res = json.loads(results_path.read_text(encoding="utf-8"))
+    cfg = res["config"]
+    mc = res["model_constants"]
+    meta_raw = res["raw_metadata"]
+    p2 = res["phase2"]
+    p3 = res["phase3"]
+    classical = res["classical"]
+    p4 = res["phase4"]
+    p5 = res["phase5"]
+    drv = res["derived"]
+
+    banner = "% AUTO-GENERATED from results.json by src/bayesian_psha/figures_tables.py -- DO NOT EDIT MANUALLY\n"
 
     # -------------------------------------------------------------------------
-    # 1. Macro definitions in paper/metrics.tex
+    # 1. Comprehensive Macro Definitions in paper/metrics.tex (zero hardcoded manuscript numbers)
     # -------------------------------------------------------------------------
     ktm = p4["focus_sites_hazard"]["Kathmandu"]
     pok = p4["focus_sites_hazard"]["Pokhara"]
     bir = p4["focus_sites_hazard"]["Biratnagar"]
     dhg = p4["focus_sites_hazard"]["Dhangadhi"]
+
     csep_gk = p5["csep_prospective_validation"]["declustered_mainshock_evaluation"]
     csep_fl = p5["csep_prospective_validation"]["full_undeclustered_evaluation"]
     csep_h2 = p5["csep_prospective_validation"]["hypothesis_H2_and_clustering_forecast_check"]
     loo = p5["psis_loo_waic_comparison"]
+    ppc_post = p5["posterior_predictive_check"]
+    ppc_prior = p3["prior_predictive_checks"]
     diag_h = p3["mcmc_diagnostics"]["hierarchical_truncated_gr"]
     etas_f = p3["etas_posterior_full"]
     eq_v = p3["equivalence_verification"]
+    hyp = p3["hierarchical_posterior_summary"]["hyperparameters"]
+    z_post = p3["hierarchical_posterior_summary"]["zones"]
+
+    ab_ktm = p5["uncertainty_ablations"]["Kathmandu"]
+    ab_dhg = p5["uncertainty_ablations"]["Dhangadhi"]
+    sens = p5["sensitivity_analyses"]
+    sob = p4["sobol_decomposition"]["sites"]
+    sob_r = drv["sobol_summary_ranges"]
+
+    hist = mc["historical_events"]
+    zon = mc["zonation"]
+    cat_c = mc["catalog_processing"]
+    pm_c = mc["priors_and_models"]
+    gmm_c = pm_c["gmm_config"]
+    gates = pm_c["validation_gates"]
+    mc_ep = p2["mc_comparison_gk"]
+
+    def _fmt_vec(vals: list[float | int]) -> str:
+        return "[" + ", ".join(str(x) for x in vals) + "]"
 
     macros = [
         banner,
+        # Study region & sites
+        f"\\newcommand{{\\StudyMinLat}}{{{cfg['region']['bbox']['min_lat']:.1f}}}",
+        f"\\newcommand{{\\StudyMaxLat}}{{{cfg['region']['bbox']['max_lat']:.1f}}}",
+        f"\\newcommand{{\\StudyMinLon}}{{{cfg['region']['bbox']['min_lon']:.1f}}}",
+        f"\\newcommand{{\\StudyMaxLon}}{{{cfg['region']['bbox']['max_lon']:.1f}}}",
+        f"\\newcommand{{\\BufferDeg}}{{{cfg['region']['buffer_deg']:.1f}}}",
+        f"\\newcommand{{\\QueryMinLat}}{{{cfg['region']['query_bbox']['min_lat']:.1f}}}",
+        f"\\newcommand{{\\QueryMaxLat}}{{{cfg['region']['query_bbox']['max_lat']:.1f}}}",
+        f"\\newcommand{{\\QueryMinLon}}{{{cfg['region']['query_bbox']['min_lon']:.1f}}}",
+        f"\\newcommand{{\\QueryMaxLon}}{{{cfg['region']['query_bbox']['max_lon']:.1f}}}",
+        f"\\newcommand{{\\ArcConvMin}}{{{mc['arc_convergence_mm_yr'][0]}}}",
+        f"\\newcommand{{\\ArcConvMax}}{{{mc['arc_convergence_mm_yr'][1]}}}",
+        f"\\newcommand{{\\HistWestYr}}{{{hist['west_nepal_1505']['year']}}}",
+        f"\\newcommand{{\\HistWestMw}}{{{hist['west_nepal_1505']['mw_approx']:.1f}}}",
+        f"\\newcommand{{\\WestGapElapsedYr}}{{{hist['west_nepal_1505']['elapsed_years']}}}",
+        f"\\newcommand{{\\HistBiharYr}}{{{hist['bihar_nepal_1934']['year']}}}",
+        f"\\newcommand{{\\HistBiharCatMw}}{{{hist['bihar_nepal_1934']['mw_catalog']:.1f}}}",
+        f"\\newcommand{{\\HistBiharLitMaxMw}}{{{hist['bihar_nepal_1934']['mw_lit_max']:.1f}}}",
+        f"\\newcommand{{\\EastElapsedYr}}{{{hist['bihar_nepal_1934']['elapsed_years']}}}",
+        f"\\newcommand{{\\HistUdayapurYr}}{{{hist['udayapur_1988']['year']}}}",
+        f"\\newcommand{{\\HistUdayapurMw}}{{{hist['udayapur_1988']['mw']:.2f}}}",
+        f"\\newcommand{{\\HistUdayapurDepthKm}}{{{hist['udayapur_1988']['depth_km']:.1f}}}",
+        f"\\newcommand{{\\HistGorkhaDay}}{{{hist['gorkha_2015']['day']}}}",
+        f"\\newcommand{{\\HistGorkhaYr}}{{{hist['gorkha_2015']['year']}}}",
+        f"\\newcommand{{\\HistGorkhaMw}}{{{hist['gorkha_2015']['mw']:.1f}}}",
+        f"\\newcommand{{\\HistKodariDay}}{{{hist['kodari_2015']['day']}}}",
+        f"\\newcommand{{\\HistKodariMw}}{{{hist['kodari_2015']['mw']:.2f}}}",
+        f"\\newcommand{{\\HistDingriDay}}{{{hist['dingri_2025']['day']}}}",
+        f"\\newcommand{{\\HistDingriYr}}{{{hist['dingri_2025']['year']}}}",
+        f"\\newcommand{{\\HistDingriMw}}{{{hist['dingri_2025']['mw']:.1f}}}",
+        # Site coordinates & Vs30 / Z2.5
+        f"\\newcommand{{\\NSites}}{{{sob_r['n_sites']}}}",
+        f"\\newcommand{{\\KtmLat}}{{{cfg['sites']['Kathmandu']['lat']:.3f}}}",
+        f"\\newcommand{{\\KtmLon}}{{{cfg['sites']['Kathmandu']['lon']:.3f}}}",
+        f"\\newcommand{{\\KtmVs}}{{{int(cfg['sites']['Kathmandu']['vs30'])}}}",
+        f"\\newcommand{{\\KtmZTwoFive}}{{{cfg['sites']['Kathmandu']['z2p5']:.1f}}}",
+        f"\\newcommand{{\\PokLat}}{{{cfg['sites']['Pokhara']['lat']:.3f}}}",
+        f"\\newcommand{{\\PokLon}}{{{cfg['sites']['Pokhara']['lon']:.3f}}}",
+        f"\\newcommand{{\\PokVs}}{{{int(cfg['sites']['Pokhara']['vs30'])}}}",
+        f"\\newcommand{{\\BirLat}}{{{cfg['sites']['Biratnagar']['lat']:.3f}}}",
+        f"\\newcommand{{\\BirLon}}{{{cfg['sites']['Biratnagar']['lon']:.3f}}}",
+        f"\\newcommand{{\\BirVs}}{{{int(cfg['sites']['Biratnagar']['vs30'])}}}",
+        f"\\newcommand{{\\BirZTwoFive}}{{{cfg['sites']['Biratnagar']['z2p5']:.1f}}}",
+        f"\\newcommand{{\\DhgLat}}{{{cfg['sites']['Dhangadhi']['lat']:.3f}}}",
+        f"\\newcommand{{\\DhgLon}}{{{cfg['sites']['Dhangadhi']['lon']:.3f}}}",
+        f"\\newcommand{{\\DhgVs}}{{{int(cfg['sites']['Dhangadhi']['vs30'])}}}",
+        # Tectonic zones
+        f"\\newcommand{{\\NZones}}{{{zon['n_zones']}}}",
+        f"\\newcommand{{\\NMhtSegments}}{{{zon['n_mht_segments']}}}",
+        f"\\newcommand{{\\SlabDepthKm}}{{{zon['slab_depth_boundary_km']}}}",
+        f"\\newcommand{{\\MhtWLonMin}}{{{zon['mht_w_lon_range'][0]:.1f}}}",
+        f"\\newcommand{{\\MhtWLonMax}}{{{zon['mht_w_lon_range'][1]:.1f}}}",
+        f"\\newcommand{{\\MhtWDipDeg}}{{{zon['mht_w_dip_deg']}}}",
+        f"\\newcommand{{\\MhtCLonMin}}{{{zon['mht_c_lon_range'][0]:.1f}}}",
+        f"\\newcommand{{\\MhtCLonMax}}{{{zon['mht_c_lon_range'][1]:.1f}}}",
+        f"\\newcommand{{\\MhtELonMin}}{{{zon['mht_e_lon_range'][0]:.1f}}}",
+        f"\\newcommand{{\\MhtELonMax}}{{{zon['mht_e_lon_range'][1]:.1f}}}",
+        # Catalog acquisition, harmonization, completeness, declustering
+        f"\\newcommand{{\\CatStartDay}}{{{cat_c['start_day']}}}",
+        f"\\newcommand{{\\CatStartYr}}{{{cat_c['start_year']}}}",
+        f"\\newcommand{{\\CatEndDay}}{{{cat_c['end_day']}}}",
+        f"\\newcommand{{\\CatEndYr}}{{{cat_c['end_year']}}}",
+        f"\\newcommand{{\\UsgsMinMag}}{{{cat_c['usgs_min_mag']:.1f}}}",
+        f"\\newcommand{{\\IscMinMag}}{{{cat_c['isc_min_mag']:.1f}}}",
+        f"\\newcommand{{\\NIscChunks}}{{{cat_c['n_isc_chunks']}}}",
         f"\\newcommand{{\\NUsgsRaw}}{{{meta_raw['deduplication']['n_usgs_input']}}}",
+        f"\\newcommand{{\\NIscGemInUsgs}}{{{meta_raw['sources']['usgs_comcat']['n_iscgem_tagged_in_comcat']}}}",
         f"\\newcommand{{\\NIscRaw}}{{{meta_raw['deduplication']['n_isc_input']}}}",
+        f"\\newcommand{{\\DmgHttpCode}}{{{meta_raw['sources']['nepal_dmg_nsc_audit']['http_status']}}}",
+        f"\\newcommand{{\\DedupDtModS}}{{{cat_c['dedup_modern_dt_s']}}}",
+        f"\\newcommand{{\\DedupDistModKm}}{{{cat_c['dedup_modern_dist_km']}}}",
+        f"\\newcommand{{\\DedupDtHistS}}{{{cat_c['dedup_hist_dt_s']}}}",
+        f"\\newcommand{{\\DedupDistHistKm}}{{{cat_c['dedup_hist_dist_km']}}}",
+        f"\\newcommand{{\\DedupSplitYr}}{{{cat_c['dedup_split_year']}}}",
         f"\\newcommand{{\\NDedupTotal}}{{{p2['n_total_with_buffer']}}}",
         f"\\newcommand{{\\NStudyEvents}}{{{p2['n_study_bbox']}}}",
+        f"\\newcommand{{\\MbSlope}}{{{cat_c['scordilis_mb']['slope']:.2f}}}",
+        f"\\newcommand{{\\MbIntercept}}{{{cat_c['scordilis_mb']['intercept']:.2f}}}",
+        f"\\newcommand{{\\MbSigma}}{{{cat_c['scordilis_mb']['sigma']:.2f}}}",
+        f"\\newcommand{{\\MsLowSlope}}{{{cat_c['scordilis_ms_low']['slope']:.2f}}}",
+        f"\\newcommand{{\\MsLowIntercept}}{{{cat_c['scordilis_ms_low']['intercept']:.2f}}}",
+        f"\\newcommand{{\\MsLowSigma}}{{{cat_c['scordilis_ms_low']['sigma']:.2f}}}",
+        f"\\newcommand{{\\MsSplit}}{{{cat_c['scordilis_ms_low']['split_ms']:.1f}}}",
+        f"\\newcommand{{\\MsHighSlope}}{{{cat_c['scordilis_ms_high']['slope']:.2f}}}",
+        f"\\newcommand{{\\MsHighIntercept}}{{{cat_c['scordilis_ms_high']['intercept']:.2f}}}",
+        f"\\newcommand{{\\MsHighSigma}}{{{cat_c['scordilis_ms_high']['sigma']:.2f}}}",
+        f"\\newcommand{{\\MlSlope}}{{{cat_c['regional_ml']['slope']:.2f}}}",
+        f"\\newcommand{{\\MlIntercept}}{{{cat_c['regional_ml']['intercept']:.2f}}}",
+        f"\\newcommand{{\\MlSigma}}{{{cat_c['regional_ml']['sigma']:.2f}}}",
+        f"\\newcommand{{\\MwSigmaMod}}{{{cat_c['direct_mw_sigma']['modern']:.2f}}}",
+        f"\\newcommand{{\\MwSigmaHist}}{{{cat_c['direct_mw_sigma']['historical']:.2f}}}",
+        f"\\newcommand{{\\MwModSplitYr}}{{{cat_c['direct_mw_sigma']['split_year']}}}",
+        f"\\newcommand{{\\NMwRealizations}}{{{cfg['catalog']['mw_realizations']}}}",
+        f"\\newcommand{{\\ConvSigmaMin}}{{{cat_c['conv_sigma_range'][0]:.2f}}}",
+        f"\\newcommand{{\\ConvSigmaMax}}{{{cat_c['conv_sigma_range'][1]:.2f}}}",
+        f"\\newcommand{{\\SparseObsMw}}{{{cat_c['sparse_zone_obs_mw']:.1f}}}",
+        f"\\newcommand{{\\TypDeclustMinPct}}{{{cat_c['typical_declustering_removed_pct'][0]}\\%}}",
+        f"\\newcommand{{\\TypDeclustMaxPct}}{{{cat_c['typical_declustering_removed_pct'][1]}\\%}}",
+        f"\\newcommand{{\\NEpochs}}{{{cat_c['n_epochs']}}}",
+        f"\\newcommand{{\\MaxcCorr}}{{{cat_c['maxc_correction']:+.1f}}}",
+        f"\\newcommand{{\\EpOneStart}}{{{mc_ep[0]['start_year']}}}",
+        f"\\newcommand{{\\EpOneEnd}}{{{mc_ep[0]['end_year']}}}",
+        f"\\newcommand{{\\EpTwoStart}}{{{mc_ep[1]['start_year']}}}",
+        f"\\newcommand{{\\EpTwoEnd}}{{{mc_ep[1]['end_year']}}}",
+        f"\\newcommand{{\\EpThreeStart}}{{{mc_ep[2]['start_year']}}}",
+        f"\\newcommand{{\\EpThreeEnd}}{{{mc_ep[2]['end_year']}}}",
+        f"\\newcommand{{\\EpFourStart}}{{{mc_ep[3]['start_year']}}}",
+        f"\\newcommand{{\\EpFourEnd}}{{{mc_ep[3]['end_year']}}}",
+        f"\\newcommand{{\\McNinetyEpOne}}{{{mc_ep[0]['mc_bayes_90']:.2f} \\pm {mc_ep[0]['mc_bayes_90_sd']:.2f}}}",
+        f"\\newcommand{{\\McNinetyEpTwo}}{{{mc_ep[1]['mc_bayes_90']:.2f} \\pm {mc_ep[1]['mc_bayes_90_sd']:.2f}}}",
+        f"\\newcommand{{\\McNinetyEpThree}}{{{mc_ep[2]['mc_bayes_90']:.2f} \\pm {mc_ep[2]['mc_bayes_90_sd']:.2f}}}",
+        f"\\newcommand{{\\McNinetyEpFour}}{{{mc_ep[3]['mc_bayes_90']:.2f} \\pm {mc_ep[3]['mc_bayes_90_sd']:.2f}}}",
         f"\\newcommand{{\\NGKMain}}{{{p2['n_mainshocks_gardner_knopoff']}}}",
         f"\\newcommand{{\\NReasMain}}{{{p2['n_mainshocks_reasenberg']}}}",
         f"\\newcommand{{\\PctRemovedGK}}{{{100.0 * p2['fraction_removed_gk']:.1f}\\%}}",
         f"\\newcommand{{\\PctRemovedReas}}{{{100.0 * p2['fraction_removed_reas']:.1f}\\%}}",
+        # Priors, ETAS, BPT, GMMs, Logic Tree
+        f"\\newcommand{{\\GrMinMw}}{{{pm_c['gr_m0']:.1f}}}",
+        f"\\newcommand{{\\BaseGamAlpha}}{{{pm_c['unpooled_gamma_prior'][0]:.1f}}}",
+        f"\\newcommand{{\\BaseGamBeta}}{{{pm_c['unpooled_gamma_prior'][1]:.1f}}}",
+        f"\\newcommand{{\\BaseBMu}}{{{pm_c['unpooled_b_prior']['mean']:.2f}}}",
+        f"\\newcommand{{\\BaseBSd}}{{{pm_c['unpooled_b_prior']['sd']:.2f}}}",
+        f"\\newcommand{{\\BaseBMin}}{{{pm_c['unpooled_b_prior']['min']:.2f}}}",
+        f"\\newcommand{{\\BaseBMax}}{{{pm_c['unpooled_b_prior']['max']:.2f}}}",
+        f"\\newcommand{{\\PriorMuBMean}}{{{pm_c['hier_b_prior']['mu_mean']:.2f}}}",
+        f"\\newcommand{{\\PriorMuBSd}}{{{pm_c['hier_b_prior']['mu_sd']:.2f}}}",
+        f"\\newcommand{{\\PriorTauBSd}}{{{pm_c['hier_b_prior']['tau_sd']:.2f}}}",
+        f"\\newcommand{{\\BLogitMin}}{{{pm_c['hier_b_prior']['logit_min']:.2f}}}",
+        f"\\newcommand{{\\BLogitSpan}}{{{pm_c['hier_b_prior']['logit_span']:.2f}}}",
+        f"\\newcommand{{\\BLogitScale}}{{{pm_c['hier_b_prior']['logit_scale']:.2f}}}",
+        f"\\newcommand{{\\PriorLogRMean}}{{{pm_c['hier_log_r_prior']['mu_mean']:.1f}}}",
+        f"\\newcommand{{\\PriorLogRSd}}{{{pm_c['hier_log_r_prior']['mu_sd']:.1f}}}",
+        f"\\newcommand{{\\PriorTauLogRSd}}{{{pm_c['hier_log_r_prior']['tau_sd']:.2f}}}",
+        f"\\newcommand{{\\MmaxMhtMeanMin}}{{{pm_c['mmax_priors']['mht_mean_range'][0]:.2f}}}",
+        f"\\newcommand{{\\MmaxMhtMeanMax}}{{{pm_c['mmax_priors']['mht_mean_range'][1]:.2f}}}",
+        f"\\newcommand{{\\MmaxPriorSd}}{{{pm_c['mmax_priors']['sd']:.2f}}}",
+        f"\\newcommand{{\\MmaxMhtMin}}{{{pm_c['mmax_priors']['mht_support'][0]:.1f}}}",
+        f"\\newcommand{{\\MmaxMhtMax}}{{{pm_c['mmax_priors']['mht_support'][1]:.1f}}}",
+        f"\\newcommand{{\\MmaxThsMean}}{{{pm_c['mmax_priors']['ths_mean']:.2f}}}",
+        f"\\newcommand{{\\MmaxDeepMean}}{{{pm_c['mmax_priors']['deep_mean']:.2f}}}",
+        f"\\newcommand{{\\SigmaCPriorSd}}{{{pm_c['sigma_c_prior']['halfnormal_sd']:.2f}}}",
+        f"\\newcommand{{\\SigmaCPriorMin}}{{{pm_c['sigma_c_prior']['min_offset']:.2f}}}",
+        f"\\newcommand{{\\EtasStartYr}}{{{pm_c['etas_config']['start_year']}}}",
+        f"\\newcommand{{\\EtasEndYr}}{{{pm_c['etas_config']['end_year']}}}",
+        f"\\newcommand{{\\EtasMinMw}}{{{pm_c['etas_config']['m0']:.1f}}}",
+        f"\\newcommand{{\\NEtasFullEvents}}{{{etas_f['n_events_fitted']}}}",
+        f"\\newcommand{{\\EtasDScale}}{{{pm_c['etas_config']['d_scale']:.1f}}}",
+        f"\\newcommand{{\\EtasKdeBwKm}}{{{pm_c['etas_config']['kde_bw_km']}}}",
+        f"\\newcommand{{\\EtasBranchMax}}{{{pm_c['etas_config']['branch_max']:.2f}}}",
+        f"\\newcommand{{\\BptAlpha}}{{{pm_c['bpt_config']['alpha']:.2f}}}",
+        f"\\newcommand{{\\BptRecMinYr}}{{{pm_c['bpt_config']['mean_recurrence_yr_range'][0]}}}",
+        f"\\newcommand{{\\BptRecMaxYr}}{{{pm_c['bpt_config']['mean_recurrence_yr_range'][1]}}}",
+        f"\\newcommand{{\\NUhsPeriods}}{{{gmm_c['n_periods']}}}",
+        f"\\newcommand{{\\UhsMinPeriodS}}{{{gmm_c['min_period_s']:.1f}}}",
+        f"\\newcommand{{\\UhsMaxPeriodS}}{{{gmm_c['max_period_s']:.1f}}}",
+        f"\\newcommand{{\\SaRefPeriodS}}{{{gmm_c['sa_ref_period_s']:.1f}}}",
+        f"\\newcommand{{\\UhsLongMinS}}{{{gmm_c['long_uhs_range_s'][0]:.1f}}}",
+        f"\\newcommand{{\\UhsLongMaxS}}{{{gmm_c['long_uhs_range_s'][1]:.1f}}}",
+        f"\\newcommand{{\\BasinZTwoFiveMin}}{{{gmm_c['basin_z25_range_km'][0]:.1f}}}",
+        f"\\newcommand{{\\BasinZTwoFiveMax}}{{{gmm_c['basin_z25_range_km'][1]:.1f}}}",
+        f"\\newcommand{{\\NGMMs}}{{{gmm_c['n_gmms']}}}",
+        f"\\newcommand{{\\NCrustalGMMs}}{{{gmm_c['n_crustal_gmms']}}}",
+        f"\\newcommand{{\\NgaMaxMw}}{{{gmm_c['nga_max_mw']:.1f}}}",
+        f"\\newcommand{{\\NgaMaxRrupKm}}{{{gmm_c['nga_max_rrup_km']}}}",
+        f"\\newcommand{{\\AgaMaxMw}}{{{gmm_c['aga_max_mw']:.1f}}}",
+        f"\\newcommand{{\\AgaMaxDepthKm}}{{{gmm_c['aga_max_depth_km']}}}",
+        f"\\newcommand{{\\DirMhtVec}}{{{_fmt_vec(gmm_c['dirichlet_mht'])}}}",
+        f"\\newcommand{{\\DirCrustVec}}{{{_fmt_vec(gmm_c['dirichlet_crust'])}}}",
+        f"\\newcommand{{\\DirDeepVec}}{{{_fmt_vec(gmm_c['dirichlet_deep'])}}}",
+        f"\\newcommand{{\\NearRrupKm}}{{{gmm_c['near_source_rrup_km']}}}",
+        f"\\newcommand{{\\LargeMagMw}}{{{gmm_c['large_mag_ref_mw']:.1f}}}",
+        f"\\newcommand{{\\SobolScaleMw}}{{{gmm_c['sobol_mag_scale_mw']:.1f}}}",
+        f"\\newcommand{{\\BasinFreqMinHz}}{{{gmm_c['ktm_basin_freq_hz'][0]:.1f}}}",
+        f"\\newcommand{{\\BasinFreqMaxHz}}{{{gmm_c['ktm_basin_freq_hz'][1]:.1f}}}",
+        f"\\newcommand{{\\NLogicTreeBranches}}{{{cfg['classical_logic_tree']['n_total_branches']}}}",
+        f"\\newcommand{{\\NLogicLevels}}{{{cfg['classical_logic_tree']['n_b_levels']}}}",
+        f"\\newcommand{{\\NCatalogsMC}}{{{p4['n_synthetic_catalogs']:,}}}",
+        f"\\newcommand{{\\HorizonYr}}{{{int(p4['horizon_years'])}}}",
+        f"\\newcommand{{\\TRDesign}}{{{int(cfg['simulation']['return_periods'][0])}}}",
+        f"\\newcommand{{\\TRMax}}{{{int(cfg['simulation']['return_periods'][1])}}}",
+        f"\\newcommand{{\\NSpatialNodes}}{{{p4['spatial_map_summary']['n_grid_nodes']}}}",
+        f"\\newcommand{{\\MapGridStepDeg}}{{{cfg['region']['map_grid_step_deg']:.2f}}}",
+        # Validation, MCMC, SBC, Equivalence, Posterior Recurrence & ETAS
+        f"\\newcommand{{\\CIFiftyPct}}{{{gates['ci_levels_pct'][0]}\\%}}",
+        f"\\newcommand{{\\CINinetyPct}}{{{gates['ci_levels_pct'][1]}\\%}}",
+        f"\\newcommand{{\\CINinetyFivePct}}{{{gates['ci_levels_pct'][2]}\\%}}",
+        f"\\newcommand{{\\McmcChains}}{{{cfg['mcmc']['chains']}}}",
+        f"\\newcommand{{\\McmcDraws}}{{{cfg['mcmc']['draws']:,}}}",
+        f"\\newcommand{{\\McmcTargetAccept}}{{{cfg['mcmc']['target_accept']:.2f}}}",
+        f"\\newcommand{{\\GateRhatMax}}{{{gates['rhat_max_gate']:.2f}}}",
+        f"\\newcommand{{\\GateMinESS}}{{{gates['ess_min_gate']}}}",
+        f"\\newcommand{{\\NSbcReps}}{{{p3['sbc_calibration']['n_replications']}}}",
+        f"\\newcommand{{\\NEquivCatalogs}}{{{eq_v['n_mc_catalogs']:,}}}",
+        f"\\newcommand{{\\EquivAnalytPGA}}{{{eq_v['pga475_analytical_g']:.4f}}}",
+        f"\\newcommand{{\\EquivMcPGA}}{{{eq_v['pga475_mc_g']:.4f}}}",
+        f"\\newcommand{{\\EquivRelDiffPct}}{{{100.0 * eq_v['rel_diff_pga475']:.2f}\\%}}",
+        f"\\newcommand{{\\EquivMaxPexcDiff}}{{{eq_v['max_abs_pexc50_diff']:.4f}}}",
+        f"\\newcommand{{\\PpcPriorRateMed}}{{{ppc_prior['rate_median_yr']:.1f}}}",
+        f"\\newcommand{{\\PpcPriorRateLo}}{{{ppc_prior['rate_95ci_yr'][0]:.1f}}}",
+        f"\\newcommand{{\\PpcPriorRateHi}}{{{ppc_prior['rate_95ci_yr'][1]:.1f}}}",
+        f"\\newcommand{{\\PpcSubcritPct}}{{{int(round(100.0 * ppc_prior['etas_subcritical_fraction']))}\\%}}",
+        f"\\newcommand{{\\PpcPriorKtmPGA}}{{{ppc_prior['ktm_pga475_prior_median_g']:.3f}}}",
         f"\\newcommand{{\\HierMaxRhat}}{{{diag_h['max_rhat']:.4f}}}",
         f"\\newcommand{{\\HierMinESS}}{{{int(round(diag_h['min_ess_bulk']))}}}",
+        f"\\newcommand{{\\AllFitsMinESS}}{{{int(drv['min_ess_across_all_models'])}}}",
         f"\\newcommand{{\\HierDivergences}}{{{diag_h['n_divergences']}}}",
-        f"\\newcommand{{\\EquivRelDiffPct}}{{{100.0 * eq_v['rel_diff_pga475']:.2f}\\%}}",
-        f"\\newcommand{{\\HyperMuB}}{{{p3['hierarchical_posterior_summary']['hyperparameters']['mu_b']['mean']:.2f}}}",
+        f"\\newcommand{{\\SBCMinKSPval}}{{{drv['sbc_min_ks_pvalue']:.3f}}}",
+        f"\\newcommand{{\\SBCMaxKSPval}}{{{drv['sbc_max_ks_pvalue']:.3f}}}",
+        f"\\newcommand{{\\HyperMuB}}{{{hyp['mu_b']['mean']:.2f}}}",
+        f"\\newcommand{{\\HyperMuBSd}}{{{hyp['mu_b']['sd']:.2f}}}",
+        f"\\newcommand{{\\HyperTauB}}{{{hyp['tau_b']['mean']:.2f}}}",
+        f"\\newcommand{{\\HyperTauBSd}}{{{hyp['tau_b']['sd']:.2f}}}",
+        f"\\newcommand{{\\LamMhtW}}{{{z_post['MHT_W']['lambda_mean']:.2f}}}",
+        f"\\newcommand{{\\LamThsCrust}}{{{z_post['THS_CRUST']['lambda_mean']:.2f}}}",
         f"\\newcommand{{\\EtasMuYr}}{{{etas_f['mu_yr_mean']:.2f}}}",
+        f"\\newcommand{{\\EtasMuYrSd}}{{{etas_f['mu_yr_sd']:.2f}}}",
+        f"\\newcommand{{\\RegHierLamFourSix}}{{{drv['regional_hier_lambda_m46_equiv']:.2f}}}",
         f"\\newcommand{{\\EtasBranch}}{{{etas_f['branching_ratio_mean']:.3f}}}",
+        f"\\newcommand{{\\EtasBranchSd}}{{{etas_f['branching_ratio_sd']:.3f}}}",
         f"\\newcommand{{\\EtasPOmori}}{{{etas_f['p_omori_mean']:.3f}}}",
-        f"\\newcommand{{\\NCatalogsMC}}{{{p4['n_synthetic_catalogs']:,}}}",
+        f"\\newcommand{{\\ZoneBMin}}{{{drv['zone_b_min_max'][0]:.2f}}}",
+        f"\\newcommand{{\\ZoneBMax}}{{{drv['zone_b_min_max'][1]:.2f}}}",
+        # Site Hazard, UHS, Maps, Clustering
         f"\\newcommand{{\\KtmPGAFourSevenFive}}{{{ktm['pga_475_mean_curve_g']:.3f}}}",
         f"\\newcommand{{\\KtmPGAFourSevenFiveCI}}{{{ktm['pga_475_ci90_g'][0]:.3f}\\text{{--}}{ktm['pga_475_ci90_g'][1]:.3f}}}",
+        f"\\newcommand{{\\KtmWFourSevenFive}}{{{drv['site_ci90_widths_475_g']['Kathmandu']:.3f}}}",
         f"\\newcommand{{\\KtmPGATwoFourSevenFive}}{{{ktm['pga_2475_mean_curve_g']:.3f}}}",
         f"\\newcommand{{\\PokPGAFourSevenFive}}{{{pok['pga_475_mean_curve_g']:.3f}}}",
         f"\\newcommand{{\\BirPGAFourSevenFive}}{{{bir['pga_475_mean_curve_g']:.3f}}}",
         f"\\newcommand{{\\DhgPGAFourSevenFive}}{{{dhg['pga_475_mean_curve_g']:.3f}}}",
+        f"\\newcommand{{\\DhgWFourSevenFive}}{{{drv['site_ci90_widths_475_g']['Dhangadhi']:.3f}}}",
         f"\\newcommand{{\\ClassKtmPGAFourSevenFive}}{{{classical['sites_hazard']['Kathmandu']['pga_475_mean_curve']:.3f}}}",
+        f"\\newcommand{{\\KtmUhsPeakPeriodS}}{{{drv['ktm_uhs_peak_period_s']:.2f}}}",
+        f"\\newcommand{{\\KtmUhsPeakSaG}}{{{drv['ktm_uhs_peak_475_g']:.2f}}}",
+        f"\\newcommand{{\\MapPgaMin}}{{{p4['spatial_map_summary']['pga475_mean_min_max_g'][0]:.3f}}}",
+        f"\\newcommand{{\\MapPgaMax}}{{{p4['spatial_map_summary']['pga475_mean_min_max_g'][1]:.3f}}}",
+        f"\\newcommand{{\\MapCovMin}}{{{p4['spatial_map_summary']['pga475_cov_min_max'][0]:.3f}}}",
+        f"\\newcommand{{\\MapCovMax}}{{{p4['spatial_map_summary']['pga475_cov_min_max'][1]:.3f}}}",
+        f"\\newcommand{{\\PoisCountMean}}{{{int(round(p4['catalog_statistics']['poisson_50yr_count_mean']))}}}",
+        f"\\newcommand{{\\EtasCountMean}}{{{int(round(p4['catalog_statistics']['etas_50yr_count_mean'])):,}}}",
+        f"\\newcommand{{\\EtasShiftMinPct}}{{{100.0 * drv['etas_rel_diff_475_min_max'][0]:+.1f}\\%}}",
+        f"\\newcommand{{\\EtasShiftMaxPct}}{{{100.0 * drv['etas_rel_diff_475_min_max'][1]:.1f}\\%}}",
         f"\\newcommand{{\\EtasMeanShiftFourSevenFive}}{{{100.0 * p4['hypothesis_H3_check']['mean_abs_etas_rel_diff_475']:.1f}\\%}}",
         f"\\newcommand{{\\EtasMeanShiftTwoFourSevenFive}}{{{100.0 * p4['hypothesis_H3_check']['mean_abs_etas_rel_diff_2475']:.1f}\\%}}",
+        f"\\newcommand{{\\HThreeThreshPct}}{{{int(round(100.0 * gates['h3a_shift_threshold']))}\\%}}",
         f"\\newcommand{{\\DhgBPTRelShift}}{{{100.0 * p4['clustering_vs_poisson']['Dhangadhi']['bpt_vs_poisson_rel_diff_475']:+.1f}\\%}}",
         f"\\newcommand{{\\KtmBPTRelShift}}{{{100.0 * p4['clustering_vs_poisson']['Kathmandu']['bpt_vs_poisson_rel_diff_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\ShortHorizonMinYr}}{{{gates['short_horizon_min_yr']}}}",
+        # Sobol variance attribution
+        f"\\newcommand{{\\NSobolGroups}}{{{sob_r['n_factors']}}}",
+        f"\\newcommand{{\\GeomShiftDeg}}{{{gates['geom_shift_deg']:.2f}}}",
+        f"\\newcommand{{\\GeomShiftKm}}{{{gates['geom_shift_km']}}}",
+        f"\\newcommand{{\\SobolBaseN}}{{{cfg['simulation']['sobol_base_n']:,}}}",
+        f"\\newcommand{{\\NSobolEvals}}{{{p4['sobol_decomposition']['n_evaluations']:,}}}",
+        f"\\newcommand{{\\HOneThresh}}{{{gates['h1a_threshold']:.2f}}}",
+        f"\\newcommand{{\\HOnePct}}{{{int(round(100.0 * gates['h1a_threshold']))}\\%}}",
+        f"\\newcommand{{\\HOneSumMin}}{{{sob_r['h1a_sum_min_max'][0]:.3f}}}",
+        f"\\newcommand{{\\HOneSumMax}}{{{sob_r['h1a_sum_min_max'][1]:.3f}}}",
+        f"\\newcommand{{\\SobolGeomMin}}{{{sob_r['geom_pga475_min_max'][0]:.3f}}}",
+        f"\\newcommand{{\\SobolGeomMax}}{{{sob_r['geom_pga475_min_max'][1]:.3f}}}",
+        f"\\newcommand{{\\SobolGeomKtm}}{{{sob['Kathmandu']['PGA_475']['ST']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomPok}}{{{sob['Pokhara']['PGA_475']['ST']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomBir}}{{{sob['Biratnagar']['PGA_475']['ST']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomDhg}}{{{sob['Dhangadhi']['PGA_475']['ST']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmKtm}}{{{sob['Kathmandu']['PGA_475']['ST']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmDhg}}{{{sob['Dhangadhi']['PGA_475']['ST']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\NSitesBDom}}{{{sob_r['n_sites_b_dominant_sa1_2475']}}}",
+        f"\\newcommand{{\\SobolBDomMin}}{{{sob_r['b_sa1_2475_dominant_min_max'][0]:.3f}}}",
+        f"\\newcommand{{\\SobolBDomMax}}{{{sob_r['b_sa1_2475_dominant_min_max'][1]:.3f}}}",
+        f"\\newcommand{{\\SobolBKtmSa}}{{{sob['Kathmandu']['Sa1p0_2475']['ST']['b_value']:.3f}}}",
+        f"\\newcommand{{\\SobolBPokSa}}{{{sob['Pokhara']['Sa1p0_2475']['ST']['b_value']:.3f}}}",
+        f"\\newcommand{{\\SobolBDhgSa}}{{{sob['Dhangadhi']['Sa1p0_2475']['ST']['b_value']:.3f}}}",
+        f"\\newcommand{{\\SobolMmaxPgaMax}}{{{sob_r['mmax_pga475_max']:.4f}}}",
+        f"\\newcommand{{\\SobolMmaxSaMin}}{{{sob_r['mmax_sa1_2475_min_max'][0]:.4f}}}",
+        f"\\newcommand{{\\SobolMmaxSaMax}}{{{sob_r['mmax_sa1_2475_min_max'][1]:.4f}}}",
+        # Validation, PSIS-LOO, PPC, CSEP
+        f"\\newcommand{{\\TrainStartYr}}{{{cat_c['start_year']}}}",
+        f"\\newcommand{{\\TrainEndYr}}{{{cfg['catalog']['train_end_year']}}}",
+        f"\\newcommand{{\\TestStartYr}}{{{cfg['catalog']['test_start_year']}}}",
+        f"\\newcommand{{\\TestEndYr}}{{{cfg['catalog']['test_end_year']}}}",
+        f"\\newcommand{{\\CsepCellDeg}}{{{cfg['csep']['spatial_cell_deg']:.1f}}}",
+        f"\\newcommand{{\\NCsepMagBins}}{{{drv['n_csep_mag_bins']}}}",
         f"\\newcommand{{\\DeltaELPDLoo}}{{{loo['delta_elpd_loo_hier_minus_base']:+.2f}}}",
         f"\\newcommand{{\\SEDeltaELPDLoo}}{{{loo['se_delta_elpd_loo']:.2f}}}",
         f"\\newcommand{{\\MaxParetoK}}{{{loo['hierarchical_truncated_gr']['max_pareto_k']:.3f}}}",
+        f"\\newcommand{{\\ParetoKGate}}{{{gates['pareto_k_gate']:.1f}}}",
+        f"\\newcommand{{\\PpcObsTotal}}{{{ppc_post['obs_total_events_m4p5']}}}",
+        f"\\newcommand{{\\PpcRepMed}}{{{ppc_post['rep_total_median']:.1f}}}",
+        f"\\newcommand{{\\PpcRepLo}}{{{ppc_post['rep_total_ci95'][0]}}}",
+        f"\\newcommand{{\\PpcRepHi}}{{{ppc_post['rep_total_ci95'][1]}}}",
+        f"\\newcommand{{\\PpcFTpval}}{{{ppc_post['bayesian_ppc_pvalue']:.3f}}}",
+        f"\\newcommand{{\\ThsSwarmVMR}}{{{gates['ths_swarm_vmr']:.1f}}}",
         f"\\newcommand{{\\CSEPObsGK}}{{{csep_gk['bayesian_hierarchical']['n_obs_events']}}}",
-        f"\\newcommand{{\\CSEPObsFull}}{{{csep_fl['bayesian_etas']['n_obs_events']}}}",
+        f"\\newcommand{{\\CsepBayesMeanGK}}{{{csep_gk['bayesian_hierarchical']['forecast_mean_events']:.1f}}}",
+        f"\\newcommand{{\\CsepBayesLoGK}}{{{csep_gk['bayesian_hierarchical']['forecast_ci95_events'][0]}}}",
+        f"\\newcommand{{\\CsepBayesHiGK}}{{{csep_gk['bayesian_hierarchical']['forecast_ci95_events'][1]}}}",
+        f"\\newcommand{{\\CsepBayesDeltaOne}}{{{csep_gk['bayesian_hierarchical']['N_test_delta1']:.3f}}}",
+        f"\\newcommand{{\\CsepBayesDeltaTwo}}{{{csep_gk['bayesian_hierarchical']['N_test_delta2']:.3f}}}",
+        f"\\newcommand{{\\CsepBayesGammaL}}{{{csep_gk['bayesian_hierarchical']['L_test_gamma']:.3f}}}",
+        f"\\newcommand{{\\CsepBayesGammaS}}{{{csep_gk['bayesian_hierarchical']['S_test_gamma']:.3f}}}",
+        f"\\newcommand{{\\CsepBayesLogScoreGK}}{{{csep_gk['bayesian_hierarchical']['joint_log_score']:.2f}}}",
+        f"\\newcommand{{\\CsepClassLogScoreGK}}{{{csep_gk['classical_logic_tree']['joint_log_score']:.2f}}}",
+        f"\\newcommand{{\\CsepUnifLogScoreGK}}{{{csep_gk['uniform_poisson_null']['joint_log_score']:.2f}}}",
+        f"\\newcommand{{\\CsepUnifGammaS}}{{{csep_gk['uniform_poisson_null']['S_test_gamma']:.3f}}}",
         f"\\newcommand{{\\IGBayesVsClass}}{{{csep_h2['ig_bayes_vs_classical_bits_per_event']:+.4f}}}",
         f"\\newcommand{{\\IGBayesVsUnif}}{{{csep_h2['ig_bayes_vs_uniform_bits_per_event']:+.4f}}}",
-        f"\\newcommand{{\\SBCMinKSPval}}{{{min(v['ks_pvalue'] for v in p3['sbc_calibration']['ks_uniformity_tests'].values()):.3f}}}",
+        f"\\newcommand{{\\CsepBayesCrpsGK}}{{{csep_gk['bayesian_hierarchical']['crps_spatial']:.4f}}}",
+        f"\\newcommand{{\\CsepClassCrpsGK}}{{{csep_gk['classical_logic_tree']['crps_spatial']:.4f}}}",
+        f"\\newcommand{{\\CsepCrpsRelDiffPct}}{{{drv['csep_crps_rel_diff_pct']:.1f}\\%}}",
+        f"\\newcommand{{\\CSEPObsFull}}{{{csep_fl['bayesian_etas']['n_obs_events']}}}",
+        f"\\newcommand{{\\CsepPoisDeltaOneFull}}{{{csep_fl['bayesian_stationary_poisson']['N_test_delta1']:.3f}}}",
+        f"\\newcommand{{\\CsepEtasMeanFull}}{{{csep_fl['bayesian_etas']['forecast_mean_events']:.1f}}}",
+        f"\\newcommand{{\\CsepEtasLoFull}}{{{csep_fl['bayesian_etas']['forecast_ci95_events'][0]}}}",
+        f"\\newcommand{{\\CsepEtasHiFull}}{{{csep_fl['bayesian_etas']['forecast_ci95_events'][1]}}}",
+        f"\\newcommand{{\\CsepEtasLogGainFull}}{{{drv['etas_minus_poisson_full_logscore_nats']:+.1f}}}",
+        f"\\newcommand{{\\CsepEtasLogScoreFull}}{{{csep_fl['bayesian_etas']['joint_log_score']:.1f}}}",
+        f"\\newcommand{{\\CsepPoisLogScoreFull}}{{{csep_fl['bayesian_stationary_poisson']['joint_log_score']:.1f}}}",
+        f"\\newcommand{{\\CsepEtasCrpsFull}}{{{csep_fl['bayesian_etas']['crps_spatial']:.3f}}}",
+        f"\\newcommand{{\\CsepPoisCrpsFull}}{{{csep_fl['bayesian_stationary_poisson']['crps_spatial']:.3f}}}",
+        # Unified Ablations & Sensitivities
+        f"\\newcommand{{\\AbKtmGmmWidthPct}}{{{ab_ktm['Freeze_GMM_Weights']['ci90_width_change_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbDhgGmmWidthPct}}{{{ab_dhg['Freeze_GMM_Weights']['ci90_width_change_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbKtmBWidthPct}}{{{ab_ktm['Freeze_b_Value']['ci90_width_change_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbDhgBWidthPct}}{{{ab_dhg['Freeze_b_Value']['ci90_width_change_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbKtmPtMeanPGA}}{{{ab_ktm['All_Point_Estimates']['pga475_mean_curve_g']:.3f}}}",
+        f"\\newcommand{{\\AbKtmPtMeanShiftPct}}{{{ab_ktm['All_Point_Estimates']['mean_shift_pct_475']:+.2f}\\%}}",
+        f"\\newcommand{{\\AbKtmPtMeanAbsPct}}{{{abs(ab_ktm['All_Point_Estimates']['mean_shift_pct_475']):.2f}\\%}}",
+        f"\\newcommand{{\\AbDhgPtMeanPGA}}{{{ab_dhg['All_Point_Estimates']['pga475_mean_curve_g']:.3f}}}",
+        f"\\newcommand{{\\AbDhgPtMeanShiftPct}}{{{ab_dhg['All_Point_Estimates']['mean_shift_pct_475']:+.2f}\\%}}",
+        f"\\newcommand{{\\AbPtWidthCollapsePct}}{{{abs(ab_ktm['All_Point_Estimates']['ci90_width_change_pct_475']):.0f}\\%}}",
+        f"\\newcommand{{\\AbKtmWithGeomPGA}}{{{ab_ktm['With_Zone_Geometry_Uncertainty']['pga475_mean_curve_g']:.3f}}}",
+        f"\\newcommand{{\\AbKtmWithGeomShiftPct}}{{{ab_ktm['With_Zone_Geometry_Uncertainty']['mean_shift_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbKtmWithGeomW}}{{{ab_ktm['With_Zone_Geometry_Uncertainty']['pga475_ci90_width_g']:.3f}}}",
+        f"\\newcommand{{\\AbKtmWithGeomWidthPct}}{{{ab_ktm['With_Zone_Geometry_Uncertainty']['ci90_width_change_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbDhgWithGeomPGA}}{{{ab_dhg['With_Zone_Geometry_Uncertainty']['pga475_mean_curve_g']:.3f}}}",
+        f"\\newcommand{{\\AbDhgWithGeomShiftPct}}{{{ab_dhg['With_Zone_Geometry_Uncertainty']['mean_shift_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbDhgWithGeomW}}{{{ab_dhg['With_Zone_Geometry_Uncertainty']['pga475_ci90_width_g']:.3f}}}",
+        f"\\newcommand{{\\AbDhgWithGeomWidthPct}}{{{ab_dhg['With_Zone_Geometry_Uncertainty']['ci90_width_change_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\AbKtmFreezeGeomContrPct}}{{{abs(ab_ktm['With_Zone_Geometry_Uncertainty']['freeze_geom_ci90_contraction_pct_475']):.1f}\\%}}",
+        f"\\newcommand{{\\AbDhgFreezeGeomContrPct}}{{{abs(ab_dhg['With_Zone_Geometry_Uncertainty']['freeze_geom_ci90_contraction_pct_475']):.1f}\\%}}",
+        f"\\newcommand{{\\PriorBWidenFactor}}{{{gates['prior_b_widen_factor']}}}",
+        f"\\newcommand{{\\MmaxSensShiftMag}}{{{gates['mmax_sens_shift_mag']:.2f}}}",
+        f"\\newcommand{{\\SensPriorMmaxMaxAbsPct}}{{{drv['sens_prior_mmax_max_abs_pct_ktm']:.1f}\\%}}",
+        f"\\newcommand{{\\SensSteppKtmShiftPct}}{{{sens['Mc_Fixed_Stepp1972']['Kathmandu']['mean_shift_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\SensReasKtmShiftPct}}{{{sens['Declustering_Reasenberg_1985']['Kathmandu']['mean_shift_pct_475']:+.1f}\\%}}",
+        f"\\newcommand{{\\SensReasAbsKtmPct}}{{{abs(sens['Declustering_Reasenberg_1985']['Kathmandu']['mean_shift_pct_475']):.1f}\\%}}",
+        f"\\newcommand{{\\SensUndeclKtmShiftPct}}{{{sens['Undeclustered_Naive_Poisson']['Kathmandu']['mean_shift_pct_475']:+.1f}\\%}}",
     ]
     (paper_dir / "metrics.tex").write_text("\n".join(macros) + "\n", encoding="utf-8")
 
@@ -571,7 +1017,6 @@ def generate_latex_tables_and_macros(
             "\\midrule",
         ]
     )
-    z_post = p3["hierarchical_posterior_summary"]["zones"]
     for zid, zstat in p2["zone_statistics"].items():
         zp = z_post[zid]
         z_tex = zid.replace("_", "\\_")
@@ -591,7 +1036,7 @@ def generate_latex_tables_and_macros(
         banner,
         "\\begin{table}[htbp]",
         "\\centering",
-        "\\caption{Site-specific ground-motion hazard summary ($g$) at 475-year and 2475-year return periods comparing the joint Bayesian hierarchical model (mean, median, 90\\% and 95\\% epistemic credible intervals), classical fixed logic-tree PSHA, and 10,000-catalog Monte Carlo Poisson, ETAS, and BPT renewal models.}",
+        "\\caption{Site-specific ground-motion hazard summary ($g$) at 475-year and 2475-year return periods comparing the joint Bayesian hierarchical model (nominal zone geometry $\\delta\\phi = 0^\\circ$: mean, 90\\%, and 95\\% epistemic credible intervals), classical 108-branch logic-tree PSHA, and 10,000-catalog Monte Carlo Poisson, ETAS, and BPT renewal models.}",
         "\\label{tab:site_hazard}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{lcccccc}",
@@ -628,12 +1073,11 @@ def generate_latex_tables_and_macros(
     # -------------------------------------------------------------------------
     # TABLE 3: Global Sobol Variance Decomposition Indices (ST and S1)
     # -------------------------------------------------------------------------
-    sob = p4["sobol_decomposition"]["sites"]
     t3 = [
         banner,
         "\\begin{table}[htbp]",
         "\\centering",
-        "\\caption{Saltelli--Jansen total-order Sobol sensitivity indices $S_{T,i}$ (with first-order $S_{1,i}$ in parentheses for dominant terms) across epistemic uncertainty sources ($N = 28{,}672$ evaluations per site), demonstrating the regime shift from MHT boundary geometry + GMM dominance at short-period PGA to $b$-value dominance at $\\mathrm{Sa}(1.0\\,\\mathrm{s})$ (RQ1).}",
+        f"\\caption{{Saltelli--Jansen total-order Sobol sensitivity indices $S_{{T,i}}$ (with first-order $S_{{1,i}}$ in parentheses for dominant terms) across epistemic uncertainty sources ($N = {p4['sobol_decomposition']['n_evaluations']:,}$ evaluations per site), demonstrating the regime shift from MHT boundary geometry + GMM dominance at short-period PGA to $b$-value dominance at $\\mathrm{{Sa}}(1.0\\,\\mathrm{{s}})$ (RQ1).}}",
         "\\label{tab:sobol}",
         "\\small",
         "\\begin{tabular}{llcccccc}",
@@ -642,7 +1086,7 @@ def generate_latex_tables_and_macros(
         "\\midrule",
     ]
     for sname in ["Kathmandu", "Pokhara", "Biratnagar", "Dhangadhi"]:
-        for mkey, mlbl in [("PGA_475", "475-yr PGA"), ("PGA_2475", "2475-yr PGA"), ("Sa1p0_475", "475-yr Sa(1s)"), ("Sa1p0_2475", "2475-yr Sa(1s)")]:
+        for mkey, mlbl in [("PGA_475", "475-yr PGA"), ("PGA_2475", "2475-yr PGA"), ("Sa1p0_475", "475-yr Sa(1.0s)"), ("Sa1p0_2475", "2475-yr Sa(1.0s)")]:
             st = sob[sname][mkey]["ST"]
             s1 = sob[sname][mkey]["S1"]
             t3.append(
@@ -673,7 +1117,7 @@ def generate_latex_tables_and_macros(
     ]
     for mkey, mlbl in [
         ("bayesian_hierarchical", "Bayesian Hierarchical PSHA"),
-        ("classical_logic_tree", "Classical Logic-Tree PSHA"),
+        ("classical_logic_tree", "Classical 108-Branch Logic-Tree PSHA"),
         ("uniform_poisson_null", "Spatially Uniform Poisson Null"),
     ]:
         r = csep_gk[mkey]
@@ -708,33 +1152,30 @@ def generate_latex_tables_and_macros(
     (tab_dir / "table4_csep_loo_validation.tex").write_text("\n".join(t4) + "\n", encoding="utf-8")
 
     # -------------------------------------------------------------------------
-    # TABLE 5: Single-Source Ablations & Methodological Sensitivity Synthesis
+    # TABLE 5: Unified Single-Source Ablations & Methodological Sensitivity Synthesis
     # -------------------------------------------------------------------------
-    ab_ktm = p5["uncertainty_ablations"]["Kathmandu"]
-    ab_dhg = p5["uncertainty_ablations"]["Dhangadhi"]
-    sens = p5["sensitivity_analyses"]
     t5 = [
         banner,
         "\\begin{table}[htbp]",
         "\\centering",
-        "\\caption{Single-source epistemic uncertainty ablations (top) and prior, completeness ($M_c$), declustering, and $M_{\\max}$ sensitivity analyses (bottom) at Kathmandu and Dhangadhi (475-year PGA).}",
+        "\\caption{Single-source epistemic uncertainty ablations anchored to the nominal-geometry joint Bayesian ensemble ($\\delta\\phi = 0^\\circ$, $0.25^\\circ$ grid, matching Table~\\ref{tab:site_hazard}; top) and prior, completeness ($M_c$), declustering, and $M_{\\max}$ sensitivity analyses (bottom) at Kathmandu and Dhangadhi (475-year PGA).}",
         "\\label{tab:ablations_sens}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{lcccc}",
         "\\toprule",
-        "\\textbf{Ablation / Sensitivity Configuration} & \\textbf{Kathmandu Mean ($g$)} & \\textbf{Kathmandu $\\Delta W_{90}$ / 90\\% CI} & \\textbf{Dhangadhi Mean ($g$)} & \\textbf{Dhangadhi $\\Delta W_{90}$ / 90\\% CI} \\\\",
+        "\\textbf{Ablation / Sensitivity Configuration} & \\textbf{Kathmandu Mean ($g$)} & \\textbf{Kathmandu $W_{90}$ ($\\Delta W_{90}$ / 90\\% CI)} & \\textbf{Dhangadhi Mean ($g$)} & \\textbf{Dhangadhi $W_{90}$ ($\\Delta W_{90}$ / 90\\% CI)} \\\\",
         "\\midrule",
-        "\\multicolumn{5}{l}{\\textit{Panel A: Single-Source Epistemic Uncertainty Ablations ($\\Delta W_{90}$ = 90\\% CI Width Change)}} \\\\",
+        "\\multicolumn{5}{l}{\\textit{Panel A: Single-Source Epistemic Uncertainty Ablations (Relative to Nominal Joint Bayesian, $\\delta\\phi = 0^\\circ$)}} \\\\",
     ]
     for akey, albl in [
-        ("Full_Joint_Bayesian", "Full Joint Bayesian Ensemble"),
-        ("Freeze_Zone_Geometry", "Freeze Zone Geometry ($\\delta\\phi = 0$)"),
+        ("Nominal_Joint_Bayesian", "Nominal Joint Bayesian ($\\delta\\phi = 0^\\circ$, Ref.)"),
         ("Freeze_GMM_Weights", "Freeze GMM Ensemble Weights"),
         ("Freeze_b_Value", "Freeze Gutenberg--Richter $b_z$"),
         ("Freeze_Activity_Rate", "Freeze Activity Rate $\\lambda_z$"),
         ("Freeze_Mc_Coupling", "Freeze $M_c$ Coupling"),
         ("Freeze_Mmax", "Freeze Tectonic $M_{\\max,z}$"),
-        ("All_Point_Estimates", "Collapse All Sources to Point Means"),
+        ("All_Point_Estimates", "Collapse Parameters to Point Means ($\\delta\\phi = 0^\\circ$)"),
+        ("With_Zone_Geometry_Uncertainty", "Add Zone Geometry Uncertainty ($\\delta\\phi \\in [-0.30^\\circ, +0.30^\\circ]$)"),
     ]:
         ak = ab_ktm[akey]
         ad = ab_dhg[akey]

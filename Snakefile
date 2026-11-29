@@ -16,6 +16,7 @@ rule all:
         f"results/{MODE}/phase3_summary.json",
         f"results/{MODE}/phase4_summary.json",
         f"results/{MODE}/phase5_summary.json",
+        f"results/{MODE}/results.json",
         "paper/metrics.tex",
         "paper/main.pdf"
 
@@ -63,6 +64,7 @@ rule build_figures_tables_and_paper:
         tex="paper/main.tex",
         bib="paper/references.bib"
     output:
+        results=f"results/{MODE}/results.json",
         metrics="paper/metrics.tex",
         pdf="paper/main.pdf"
     shell:
