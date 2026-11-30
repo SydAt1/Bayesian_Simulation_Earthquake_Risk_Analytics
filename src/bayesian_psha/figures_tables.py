@@ -911,6 +911,11 @@ def generate_latex_tables_and_macros(
         f"\\newcommand{{\\DhgPGAFourSevenFive}}{{{dhg['pga_475_mean_curve_g']:.3f}}}",
         f"\\newcommand{{\\DhgWFourSevenFive}}{{{drv['site_ci90_widths_475_g']['Dhangadhi']:.3f}}}",
         f"\\newcommand{{\\ClassKtmPGAFourSevenFive}}{{{classical['sites_hazard']['Kathmandu']['pga_475_mean_curve']:.3f}}}",
+        f"\\newcommand{{\\ClassKtmPGAPointMean}}{{{classical['sites_hazard']['Kathmandu']['pga_475_point_mean']:.3f}}}",
+        f"\\newcommand{{\\ClassKtmPGAUncorr}}{{{classical['sites_hazard_uncorrected']['Kathmandu']['pga_475_mean_curve']:.3f}}}",
+        f"\\newcommand{{\\ClassTmShiftKtmPct}}{{{drv['classical_tm_shift_ktm_pct']:+.1f}\\%}}",
+        f"\\newcommand{{\\ClassFrozenKtmPGAPointMean}}{{{f14_haz['Kathmandu']['classical_frozen2014_pga475_point_mean_g']:.3f}}}",
+        f"\\newcommand{{\\ClassFrozenKtmPGAUncorr}}{{{f14_haz['Kathmandu']['classical_frozen2014_pga475_uncorrected_g']:.3f}}}",
         f"\\newcommand{{\\KtmUhsPeakPeriodS}}{{{drv['ktm_uhs_peak_period_s']:.2f}}}",
         f"\\newcommand{{\\KtmUhsPeakSaG}}{{{drv['ktm_uhs_peak_475_g']:.2f}}}",
         f"\\newcommand{{\\MapPgaMin}}{{{p4['spatial_map_summary']['pga475_mean_min_max_g'][0]:.3f}}}",
@@ -1001,6 +1006,10 @@ def generate_latex_tables_and_macros(
         # Phase 2 revision: CRPS bootstrap SEs
         f"\\newcommand{{\\CsepBayesCrpsSeGK}}{{{csep_gk['bayesian_hierarchical']['crps_spatial_se']:.4f}}}",
         f"\\newcommand{{\\CsepClassCrpsSeGK}}{{{csep_gk['classical_logic_tree']['crps_spatial_se']:.4f}}}",
+        f"\\newcommand{{\\CsepClassMeanGK}}{{{csep_gk['classical_logic_tree']['forecast_mean_events']:.1f}}}",
+        f"\\newcommand{{\\CsepClassPtLogScoreGK}}{{{csep_gk['classical_point_mean']['joint_log_score']:.2f}}}",
+        f"\\newcommand{{\\CsepClassRawLogScoreGK}}{{{csep_gk['classical_logic_tree_uncorrected']['joint_log_score']:.2f}}}",
+        f"\\newcommand{{\\CsepClassRawMeanGK}}{{{csep_gk['classical_logic_tree_uncorrected']['forecast_mean_events']:.1f}}}",
         f"\\newcommand{{\\CsepUnifCrpsGK}}{{{csep_gk['uniform_poisson_null']['crps_spatial']:.4f}}}",
         f"\\newcommand{{\\CsepUnifCrpsSeGK}}{{{csep_gk['uniform_poisson_null']['crps_spatial_se']:.4f}}}",
         f"\\newcommand{{\\CsepEtasCrpsSeFull}}{{{csep_fl['bayesian_etas']['crps_spatial_se']:.3f}}}",
@@ -1008,8 +1017,14 @@ def generate_latex_tables_and_macros(
         f"\\newcommand{{\\PvalFloor}}{{{pfloor:.4f}}}",
         f"\\newcommand{{\\CsepAlpha}}{{{gates['csep_alpha']:.2f}}}",
     ]
-    # Phase 2 revision: paired CSEP comparisons (total nats, IG/event CIs, Rhoades T/W tests, paired CRPS)
-    for tag, ckey in [("BayesClass", "bayes_vs_classical_declustered"), ("BayesUnif", "bayes_vs_uniform_declustered"), ("EtasPois", "etas_vs_bayes_poisson_full")]:
+    # Phase 2 & 3 revision: paired CSEP comparisons (total nats, IG/event CIs, Rhoades T/W tests, paired CRPS)
+    for tag, ckey in [
+        ("BayesClass", "bayes_vs_classical_declustered"),
+        ("BayesClassPt", "bayes_vs_classical_point_declustered"),
+        ("BayesClassRaw", "bayes_vs_classical_uncorrected_declustered"),
+        ("BayesUnif", "bayes_vs_uniform_declustered"),
+        ("EtasPois", "etas_vs_bayes_poisson_full"),
+    ]:
         c = pc[ckey]
         macros.extend(
             [
@@ -1029,6 +1044,24 @@ def generate_latex_tables_and_macros(
                 f"\\newcommand{{\\CrpsPW{tag}}}{{{_prel(c['crps_W_test_pvalue_raw'])}}}",
             ]
         )
+    # Phase 3 revision: 5-rung ELPD ablation ladder macros
+    lad = loo["elpd_ablation_ladder"]
+    lad_d = loo["elpd_ablation_step_deltas"]
+    macros.extend(
+        [
+            f"\\newcommand{{\\ElpdRungZero}}{{{lad['0_unpooled_step_mc']['elpd_loo']:.1f}}}",
+            f"\\newcommand{{\\ElpdRungA}}{{{lad['a_pooled_step_mc']['elpd_loo']:.1f}}}",
+            f"\\newcommand{{\\ElpdRungB}}{{{lad['b_unpooled_smooth_mc']['elpd_loo']:.1f}}}",
+            f"\\newcommand{{\\ElpdRungC}}{{{lad['c_pooled_smooth_mc']['elpd_loo']:.1f}}}",
+            f"\\newcommand{{\\ElpdRungD}}{{{lad['d_full_pooled_smooth_mmax']['elpd_loo']:.1f}}}",
+            f"\\newcommand{{\\DeltaElpdPoolStep}}{{{lad_d['pooling_under_step_mc_a_minus_0']['delta_elpd']:+.1f} \\pm {lad_d['pooling_under_step_mc_a_minus_0']['se']:.1f}}}",
+            f"\\newcommand{{\\DeltaElpdSmoothUnpool}}{{{lad_d['smooth_mc_unpooled_b_minus_0']['delta_elpd']:+.1f} \\pm {lad_d['smooth_mc_unpooled_b_minus_0']['se']:.1f}}}",
+            f"\\newcommand{{\\DeltaElpdSmoothPool}}{{{lad_d['smooth_mc_pooled_c_minus_a']['delta_elpd']:+.1f} \\pm {lad_d['smooth_mc_pooled_c_minus_a']['se']:.1f}}}",
+            f"\\newcommand{{\\DeltaElpdPoolSmooth}}{{{lad_d['pooling_under_smooth_mc_c_minus_b']['delta_elpd']:+.1f} \\pm {lad_d['pooling_under_smooth_mc_c_minus_b']['se']:.1f}}}",
+            f"\\newcommand{{\\DeltaElpdMmax}}{{{lad_d['random_mmax_d_minus_c']['delta_elpd']:+.1f} \\pm {lad_d['random_mmax_d_minus_c']['se']:.1f}}}",
+            f"\\newcommand{{\\DeltaElpdLadderTot}}{{{lad_d['full_minus_unpooled_step_d_minus_0']['delta_elpd']:+.1f} \\pm {lad_d['full_minus_unpooled_step_d_minus_0']['se']:.1f}}}",
+        ]
+    )
     macros += [
         # Unified Ablations & Sensitivities
         f"\\newcommand{{\\AbKtmGmmWidthPct}}{{{ab_ktm['Freeze_GMM_Weights']['ci90_width_change_pct_475']:+.1f}\\%}}",
@@ -1159,14 +1192,14 @@ def generate_latex_tables_and_macros(
         banner,
         "\\begin{table}[htbp]",
         "\\centering",
-        "\\caption{Site-specific ground-motion hazard summary ($g$) at 475-year and 2475-year return periods comparing the joint Bayesian hierarchical model (nominal zone geometry $\\delta\\phi = 0^\\circ$: mean, 90\\%, and 95\\% epistemic credible intervals), classical 108-branch logic-tree PSHA, and 10,000-catalog Monte Carlo Poisson, ETAS, and BPT renewal models.}",
+        "\\caption{Site-specific ground-motion hazard summary ($g$) at 475-year and 2475-year return periods comparing the joint Bayesian hierarchical model (nominal zone geometry $\\delta\\phi = 0^\\circ$: mean, 90\\%, and 95\\% epistemic credible intervals), Tinti--Mulargia-corrected classical 108-branch logic-tree mean and point-mean PSHA (with uncorrected logic-tree mean in footnote), and 10,000-catalog Monte Carlo ETAS and BPT renewal models.}",
         "\\label{tab:site_hazard}",
         "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{lcccccc}",
+        "\\begin{tabular}{lccccccc}",
         "\\toprule",
-        "\\textbf{Focus Site} & \\textbf{Bayes Mean} & \\textbf{Bayes 90\\% CI} & \\textbf{Bayes 95\\% CI} & \\textbf{Classical} & \\textbf{ETAS MC} & \\textbf{BPT Renewal MC} \\\\",
+        "\\textbf{Focus Site} & \\textbf{Bayes Mean} & \\textbf{Bayes 90\\% CI} & \\textbf{Bayes 95\\% CI} & \\textbf{Class.\\ LT Mean (TM)} & \\textbf{Class.\\ Pt Mean (TM)} & \\textbf{ETAS MC} & \\textbf{BPT Renewal MC} \\\\",
         "\\midrule",
-        "\\multicolumn{7}{l}{\\textit{Panel A: 475-Year Return Period PGA ($P_{\\mathrm{exc},50}=10\\%$)}} \\\\",
+        "\\multicolumn{8}{l}{\\textit{Panel A: 475-Year Return Period PGA ($P_{\\mathrm{exc},50}=10\\%$)}} \\\\",
     ]
     for sname in ["Kathmandu", "Pokhara", "Biratnagar", "Dhangadhi"]:
         sh = p4["focus_sites_hazard"][sname]
@@ -1175,11 +1208,12 @@ def generate_latex_tables_and_macros(
         t2.append(
             f"{sname} & {sh['pga_475_mean_curve_g']:.3f} & $[{sh['pga_475_ci90_g'][0]:.3f}, {sh['pga_475_ci90_g'][1]:.3f}]$ & "
             f"$[{sh['pga_475_ci95_g'][0]:.3f}, {sh['pga_475_ci95_g'][1]:.3f}]$ & {ch['pga_475_mean_curve']:.3f} & "
+            f"{ch['pga_475_point_mean']:.3f} & "
             f"{cl['etas_mc_pga475_g']:.3f} ({100*cl['etas_vs_poisson_rel_diff_475']:+.1f}\\%) & "
             f"{cl['bpt_renewal_mc_pga475_g']:.3f} ({100*cl['bpt_vs_poisson_rel_diff_475']:+.1f}\\%) \\\\"
         )
     t2.append("\\midrule")
-    t2.append("\\multicolumn{7}{l}{\\textit{Panel B: 2475-Year Return Period PGA ($P_{\\mathrm{exc},50}=2\\%$)}} \\\\")
+    t2.append("\\multicolumn{8}{l}{\\textit{Panel B: 2475-Year Return Period PGA ($P_{\\mathrm{exc},50}=2\\%$)}} \\\\")
     for sname in ["Kathmandu", "Pokhara", "Biratnagar", "Dhangadhi"]:
         sh = p4["focus_sites_hazard"][sname]
         ch = classical["sites_hazard"][sname]
@@ -1187,10 +1221,20 @@ def generate_latex_tables_and_macros(
         t2.append(
             f"{sname} & {sh['pga_2475_mean_curve_g']:.3f} & $[{sh['pga_2475_ci90_g'][0]:.3f}, {sh['pga_2475_ci90_g'][1]:.3f}]$ & "
             f"$[{sh['pga_2475_ci95_g'][0]:.3f}, {sh['pga_2475_ci95_g'][1]:.3f}]$ & {ch['pga_2475_mean_curve']:.3f} & "
+            f"{ch['pga_2475_point_mean']:.3f} & "
             f"{cl['etas_mc_pga2475_g']:.3f} ({100*cl['etas_vs_poisson_rel_diff_2475']:+.1f}\\%) & "
             f"{cl['bpt_renewal_mc_pga2475_g']:.3f} \\\\"
         )
-    t2.extend(["\\bottomrule", "\\end{tabular}%", "}", "\\end{table}"])
+    ch_u = classical["sites_hazard_uncorrected"]
+    tm_note = (
+        "\\multicolumn{8}{l}{\\footnotesize \\textit{\\citealt{TintiMulargia1985} Effect:} Without magnitude-error rate deflation, "
+        f"uncorrected classical 108-branch 475-yr PGA is {ch_u['Kathmandu']['pga_475_mean_curve']:.3f}$g$ (Kathmandu), "
+        f"{ch_u['Pokhara']['pga_475_mean_curve']:.3f}$g$ (Pokhara), "
+        f"{ch_u['Biratnagar']['pga_475_mean_curve']:.3f}$g$ (Biratnagar), and "
+        f"{ch_u['Dhangadhi']['pga_475_mean_curve']:.3f}$g$ (Dhangadhi).}} \\\\"
+    )
+    tm_note = tm_note.replace(".}} \\\\", ".} \\\\")
+    t2.extend(["\\midrule", tm_note, "\\bottomrule", "\\end{tabular}%", "}", "\\end{table}"])
     (tab_dir / "table2_site_hazard.tex").write_text("\n".join(t2) + "\n", encoding="utf-8")
 
     # -------------------------------------------------------------------------
@@ -1236,26 +1280,30 @@ def generate_latex_tables_and_macros(
         "\\toprule",
         "\\textbf{Forecast Model} & \\textbf{$N_{\\mathrm{obs}}$} & \\textbf{$\\hat{N}$ (95\\% PI)} & \\textbf{N-test ($\\delta_1, \\delta_2$)} & \\textbf{L-test $\\gamma_L$} & \\textbf{S-test $\\gamma_S$} & \\textbf{Log-Score} & \\textbf{CRPS (Spatial, mean $\\pm$ SE)} \\\\",
         "\\midrule",
-        "\\multicolumn{8}{l}{\\textit{Target A: Declustered GK Mainshocks (2015--2025)}} \\\\",
+        "\\multicolumn{8}{l}{\\textit{Target A (Catalog-Matched for Stationary Models): Declustered GK Mainshocks (2015--2025)}} \\\\",
     ]
     for mkey, mlbl in [
         ("bayesian_hierarchical", "Bayesian Hierarchical PSHA"),
-        ("classical_logic_tree", "Classical 108-Branch Logic-Tree PSHA"),
+        ("classical_logic_tree", "Classical Logic-Tree Mean (TM)"),
+        ("classical_point_mean", "Classical Point-Mean (TM)"),
+        ("classical_logic_tree_uncorrected", "Classical Logic-Tree (Uncorrected)"),
         ("uniform_poisson_null", "Spatially Uniform Poisson Null"),
     ]:
         r = csep_gk[mkey]
+        n_flag = "" if r["N_test_pass"] else "$^{\\dagger}$"
         s_flag = "" if r["S_test_pass"] else "$^{\\dagger}$"
         t4.append(
             f"{mlbl} & {r['n_obs_events']} & {r['forecast_mean_events']:.1f} $[{r['forecast_ci95_events'][0]}, {r['forecast_ci95_events'][1]}]$ & "
-            f"({r['N_test_delta1']:.2f}, {r['N_test_delta2']:.2f}) & {r['L_test_gamma']:.3f} & "
+            f"({r['N_test_delta1']:.2f}, {r['N_test_delta2']:.2f}){n_flag} & {r['L_test_gamma']:.3f} & "
             f"{r['S_test_gamma']:.3f}{s_flag} & {r['joint_log_score']:.2f} & ${r['crps_spatial']:.4f} \\pm {r['crps_spatial_se']:.4f}$ \\\\"
         )
     t4.append("\\midrule")
-    t4.append("\\multicolumn{8}{l}{\\textit{Target B: Full Undeclustered Catalog Including 2015 Gorkha \\& 2025 Dingri Sequences}} \\\\")
+    t4.append("\\multicolumn{8}{l}{\\textit{Target B: Full Undeclustered Catalog (Catalog-Matched for ETAS; Non-Matched Stress Test for Stationary Models)}} \\\\")
     for mkey, mlbl in [
-        ("bayesian_etas", "Bayesian Spatiotemporal ETAS"),
-        ("bayesian_stationary_poisson", "Bayesian Stationary Poisson"),
-        ("classical_stationary_poisson", "Classical Stationary Poisson"),
+        ("bayesian_etas", "Bayesian Spatiotemporal ETAS (Matched)"),
+        ("bayesian_stationary_poisson", "Bayesian Stationary Poisson (Non-Matched)"),
+        ("classical_stationary_poisson", "Classical Logic-Tree Mean (TM, Non-Matched)"),
+        ("classical_point_stationary_poisson", "Classical Point-Mean (TM, Non-Matched)"),
     ]:
         r = csep_fl[mkey]
         n_flag = "" if r["N_test_pass"] else "$^{\\dagger}$"
@@ -1275,7 +1323,9 @@ def generate_latex_tables_and_macros(
         "\\textbf{$\\Delta$CRPS} & \\textbf{CRPS ($p_T$; $p_W$)} \\\\"
     )
     for ckey, clbl in [
-        ("bayes_vs_classical_declustered", "Bayes vs.\\ Classical (Target A)"),
+        ("bayes_vs_classical_declustered", "Bayes vs.\\ Class.\\ LT Mean (TM, Target A)"),
+        ("bayes_vs_classical_point_declustered", "Bayes vs.\\ Class.\\ Pt Mean (TM, Target A)"),
+        ("bayes_vs_classical_uncorrected_declustered", "Bayes vs.\\ Class.\\ LT Uncorr.\\ (Target A)"),
         ("bayes_vs_uniform_declustered", "Bayes vs.\\ Uniform Null (Target A)"),
         ("etas_vs_bayes_poisson_full", "ETAS vs.\\ Bayes Poisson (Target B)"),
     ]:
@@ -1289,14 +1339,52 @@ def generate_latex_tables_and_macros(
             f"{_ptab(c['crps_T_test_pvalue_raw'])}; {_ptab(c['crps_W_test_pvalue_raw'])} \\\\"
         )
     loo_note = (
-        r"\multicolumn{8}{l}{\footnotesize \textit{In-Sample Cross-Validation:} "
-        rf"Hierarchical GR $\mathrm{{ELPD}}_{{\mathrm{{LOO}}}} = {loo['hierarchical_truncated_gr']['elpd_loo']:.1f} \pm {loo['hierarchical_truncated_gr']['se_elpd_loo']:.1f}$ "
-        rf"vs.\ Unpooled Baseline ${loo['gamma_poisson_baseline']['elpd_loo']:.1f} \pm {loo['gamma_poisson_baseline']['se_elpd_loo']:.1f}$ "
-        rf"($\Delta\mathrm{{ELPD}}_{{\mathrm{{LOO}}}} = {loo['delta_elpd_loo_hier_minus_base']:+.1f} \pm {loo['se_delta_elpd_loo']:.1f}$). "
-        r"$^{\dagger}$Rejected at $\alpha=0.05$.} \\"
+        r"\multicolumn{8}{l}{\footnotesize \textit{Note:} TM = \citealt{TintiMulargia1985} magnitude-error rate correction; "
+        r"LT = 27-branch source logic-tree mixture; Pt = central point-estimate branch. "
+        r"$^{\dagger}$Rejected at $\alpha=0.05$. In-sample ELPD ablation ladder is detailed in Table~\ref{tab:elpd_ladder}.} \\"
     )
     t4.extend(["\\midrule", loo_note, "\\bottomrule", "\\end{tabular}%", "}", "\\end{table}"])
     (tab_dir / "table4_csep_loo_validation.tex").write_text("\n".join(t4) + "\n", encoding="utf-8")
+
+    # -------------------------------------------------------------------------
+    # TABLE ELPD LADDER: 5-Rung In-Sample PSIS-LOO-CV Decomposition
+    # -------------------------------------------------------------------------
+    tl = [
+        banner,
+        "\\begin{table}[htbp]",
+        "\\centering",
+        "\\caption{In-sample PSIS-LOO-CV ablation ladder across the 180 zone--epoch--magnitude exposure windows, isolating the individual predictive density contributions of hierarchical partial pooling, smooth Ogata--Katsura completeness $M_c(t)$, and random tectonic $M_{\\max,z}$.}",
+        "\\label{tab:elpd_ladder}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{lcccccc}",
+        "\\toprule",
+        "\\textbf{Model Rung} & \\textbf{Pooling} & \\textbf{$M_c(t)$ Model} & \\textbf{$M_{\\max,z}$} & \\textbf{$\\mathrm{ELPD}_{\\mathrm{LOO}} \\pm \\mathrm{SE}$} & \\textbf{$p_{\\mathrm{LOO}}$} & \\textbf{$\\Delta\\mathrm{ELPD}$ vs.\\ (0) $\\pm$ SE} \\\\",
+        "\\midrule",
+    ]
+    for rkey, rlbl, p_str, mc_str, mm_str in [
+        ("0_unpooled_step_mc", "(0) Unpooled + Step $M_c$ (Ref.)", "No", "Step", "Fixed"),
+        ("a_pooled_step_mc", "(a) Pooled + Step $M_c$", "Yes", "Step", "Fixed"),
+        ("b_unpooled_smooth_mc", "(b) Unpooled + Smooth $M_c$", "No", "Smooth", "Fixed"),
+        ("c_pooled_smooth_mc", "(c) Pooled + Smooth $M_c$", "Yes", "Smooth", "Fixed"),
+        ("d_full_pooled_smooth_mmax", "(d) Full Model (+ Random $M_{\\max}$)", "Yes", "Smooth", "Random"),
+    ]:
+        rv = lad[rkey]
+        d_str = "0.0 (Ref.)" if rkey == "0_unpooled_step_mc" else f"${rv['delta_elpd_vs_0']:+.1f} \\pm {rv['se_delta_vs_0']:.1f}$"
+        tl.append(
+            f"{rlbl} & {p_str} & {mc_str} & {mm_str} & "
+            f"${rv['elpd_loo']:.1f} \\pm {rv['se_elpd_loo']:.1f}$ & {rv['p_loo']:.1f} & {d_str} \\\\"
+        )
+    lad_foot = (
+        r"\multicolumn{7}{l}{\footnotesize \textit{Paired Component Effects:} "
+        rf"Smooth $M_c$ (unpooled, b$-$0): ${lad_d['smooth_mc_unpooled_b_minus_0']['delta_elpd']:+.1f} \pm {lad_d['smooth_mc_unpooled_b_minus_0']['se']:.1f}$; "
+        rf"Smooth $M_c$ (pooled, c$-$a): ${lad_d['smooth_mc_pooled_c_minus_a']['delta_elpd']:+.1f} \pm {lad_d['smooth_mc_pooled_c_minus_a']['se']:.1f}$; "
+        rf"Pooling (step $M_c$, a$-$0): ${lad_d['pooling_under_step_mc_a_minus_0']['delta_elpd']:+.1f} \pm {lad_d['pooling_under_step_mc_a_minus_0']['se']:.1f}$; "
+        rf"Pooling (smooth $M_c$, c$-$b): ${lad_d['pooling_under_smooth_mc_c_minus_b']['delta_elpd']:+.1f} \pm {lad_d['pooling_under_smooth_mc_c_minus_b']['se']:.1f}$; "
+        rf"Random $M_{{\max}}$ (d$-$c): ${lad_d['random_mmax_d_minus_c']['delta_elpd']:+.1f} \pm {lad_d['random_mmax_d_minus_c']['se']:.1f}$. "
+        r"All rungs converged ($\max\hat{R} < 1.01$, max Pareto $\hat{k} < 0.50$).} \\"
+    )
+    tl.extend(["\\midrule", lad_foot, "\\bottomrule", "\\end{tabular}%", "}", "\\end{table}"])
+    (tab_dir / "table_elpd_ladder.tex").write_text("\n".join(tl) + "\n", encoding="utf-8")
 
     # -------------------------------------------------------------------------
     # TABLE 5: Unified Single-Source Ablations & Methodological Sensitivity Synthesis

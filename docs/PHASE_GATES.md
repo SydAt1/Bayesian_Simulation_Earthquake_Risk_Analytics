@@ -154,3 +154,27 @@ This living engineering and scientific audit log records the gate verification s
 - **Manuscript:** Abstract, Key Points, Methods (testing protocol + decision rule), Results 5.4, Discussion, Conclusions rewritten. Removed "positive information gain" / "outperforms" claims for Bayes vs Classical; ETAS CRPS claim qualified; "strongly outperforms" (LOO) softened to "is preferred". Table 4 now shows CRPS mean +/- SE and a Panel C of paired comparisons.
 - **Checks:** `audit_numbers --strict-zero-literals`: 411 macros, 0 unmatched, 0 table mismatches, 0 literals, 0 em-dashes. `pytest`: 17/17.
 - **Open:** ETAS gain dominated by Gorkha/Dingri cells (Phase 7); ELPD decomposition (Phase 3).
+
+
+---
+
+## Revision Phase 3: Fair Baselines (Tinti-Mulargia Classical PSHA, Catalog-Matched CSEP, Logic-Tree Mean, ELPD Ladder)
+- **Status:** PASSED (Gate Verified - Awaiting Co-Author Go-Ahead for Phase 4)
+- **Literature Verification:** `Tinti & Mulargia (1985)`, *BSSA* 75(6), 1681-1697, DOI `10.1785/BSSA0750061681` confirmed: under Gaussian magnitude error $\sigma$, apparent GR rate is inflated by $\exp(+\frac{1}{2}\beta^2\sigma^2)$ ($\beta = b \ln 10$), so $\lambda_{\mathrm{true}} = \lambda_{\mathrm{app}} \exp(-\frac{1}{2}\beta^2\sigma^2)$.
+- **Tinti-Mulargia Classical PSHA (`classical_psha.py`, `phase3_runner.py`, Table 2):**
+  - Full 1900-2025 475-yr PGA in Kathmandu: classical 108-branch logic-tree mean dropped `-13.0%` from `0.790g` (uncorrected) to `0.687g` (TM-corrected; point-mean `0.652g`), compared to Bayesian Hierarchical `0.632g`. Similar reductions across Pokhara (`0.557g -> 0.496g`, Pt `0.478g`), Biratnagar (`0.260g -> 0.231g`, Pt `0.227g`), and Dhangadhi (`0.780g -> 0.706g`, Pt `0.683g`).
+  - Frozen-2014 475-yr PGA in Kathmandu: classical dropped from `0.683g` (uncorrected) to `0.571g` (TM logic-tree mean; Pt `0.532g`), vs Frozen-2014 Bayesian `0.548g`.
+- **Catalog-Matched CSEP & Logic-Tree Mean vs Point-Mean (`validation.py`, Table 4):**
+  - Evaluated declustered stationary models on their design catalog (Target A: 2015-2025 declustered GK mainshocks, $N=133$) and ETAS on its design catalog (Target B: full undeclustered catalog, $N=538$), with stationary Poisson models on Target B explicitly labeled as non-matched stress tests.
+  - Compared against both the 27-branch classical source logic-tree mean (practitioner standard) and central point-mean (both TM-corrected), plus an uncorrected logic-tree reference:
+    - `Bayes vs Classical LT Mean (TM)`: `+4.22` nats `[-3.43, +12.56]`, `+0.0458` bits/ev `[-0.0372, +0.1363]`, Rhoades IGPE `+0.0451` ($p_T = 0.0465, p_W = 0.0008$), $\Delta\mathrm{CRPS} = -0.0004$ `[-0.0168, +0.0159]` ($p_T = 0.966$). Bootstrap CI on total gain spans zero and CRPS is tied; **H2a remains unsupported**.
+    - `Bayes vs Classical Pt Mean (TM)`: `+5.53` nats `[-2.60, +14.15]`, `+0.0600` bits/ev ($p_T = 0.0107, p_W = 0.00014$), CRPS tied (`+0.0002`, $p_T = 0.978$). Logic-tree mean improves classical log-score by `+1.31` nats over point-mean.
+    - `Bayes vs Classical LT Mean (Uncorr.)`: `-0.22` nats `[-5.46, +4.93]` ($p_T = 0.881$), CRPS tied (`+0.0026`, $p_T = 0.661$).
+- **5-Rung ELPD Ablation Ladder (`occurrence_models.py`, `phase5_runner.py`, `table_elpd_ladder.tex`):**
+  - `(0) Unpooled + Step Mc`: `-371.3 +/- 58.3` (Ref.)
+  - `(a) Pooled + Step Mc`: `-365.8 +/- 55.9` (`+5.5 +/- 4.3` vs 0)
+  - `(b) Unpooled + Smooth Mc`: `-260.0 +/- 33.8` (`+111.2 +/- 44.2` vs 0)
+  - `(c) Pooled + Smooth Mc`: `-259.6 +/- 33.6` (`+111.7 +/- 44.1` vs 0; pooling under smooth $M_c$: `+0.4 +/- 2.5`; smooth $M_c$ under pooling: `+106.2 +/- 42.0`)
+  - `(d) Full Model (+ Random Mmax)`: `-262.8 +/- 33.8` (`+108.4 +/- 45.1` vs 0; random $M_{\max}$ effect `d-c`: `-3.2 +/- 5.2`).
+  - **Finding:** Essentially the entire `+108` to `+111` in-sample ELPD gain comes from replacing deterministic step $M_c$ with smooth Ogata-Katsura completeness, NOT from hierarchical pooling or random $M_{\max}$.
+- **Checks:** `audit_numbers --strict-zero-literals`: `459` macros (`504` verified numbers), `0` unmatched macros, `0` unmatched table numbers, `0` literals, `0` em-dashes.

@@ -14,7 +14,12 @@ from bayesian_psha.ablations_sensitivity import (
     run_uncertainty_ablations,
 )
 from bayesian_psha.classical_psha import discretize_zones, pack_zone_grids
-from bayesian_psha.occurrence_models import prepare_binned_catalog_tensors
+from bayesian_psha.occurrence_models import (
+    build_occurrence_ablation_model,
+    compute_pointwise_poisson_loglik_ablation,
+    prepare_binned_catalog_tensors,
+    sample_pymc_nutpie,
+)
 from bayesian_psha.validation import (
     compute_psis_loo_and_waic,
     evaluate_csep_prospective_forecasts,
@@ -71,19 +76,80 @@ def run_phase5(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
         seed=seed + 501,
     )
 
-    # 2. PSIS-LOO-CV & WAIC Model Comparison (Hierarchical GR vs Gamma-Poisson Baseline)
-    logger.info("Computing PSIS-LOO-CV and WAIC comparing Hierarchical GR vs Gamma-Poisson baseline...")
+    # 2. PSIS-LOO-CV & WAIC Model Comparison + 5-Rung ELPD Ablation Ladder
+    logger.info("Computing PSIS-LOO-CV, WAIC, and 5-rung ELPD ablation ladder...")
     loo_hier = compute_psis_loo_and_waic(p3["ll_hier"])
     loo_base = compute_psis_loo_and_waic(p3["ll_base"])
-    diff_i = loo_hier.pop("_pointwise_loo") - loo_base.pop("_pointwise_loo")
+    pw_hier = loo_hier.pop("_pointwise_loo")
+    pw_base = loo_base.pop("_pointwise_loo")
+    diff_i = pw_hier - pw_base
     delta_elpd_loo = float(np.sum(diff_i))
     se_delta_loo = float(np.sqrt(len(diff_i) * np.var(diff_i, ddof=1)))
+
+    chains = int(cfg["mcmc"]["chains"])
+    draws_lad = 400 if mode == "smoke" else 1000
+    tune_lad = 400 if mode == "smoke" else 1000
+    t_acc = float(cfg["mcmc"]["target_accept"])
+    ladder_specs = [
+        ("0_unpooled_step_mc", "Unpooled + Step Mc (Fixed Mmax)", False, False, False, 531),
+        ("a_pooled_step_mc", "(a) Pooled + Step Mc (Fixed Mmax)", True, False, False, 532),
+        ("b_unpooled_smooth_mc", "(b) Unpooled + Smooth Mc (Fixed Mmax)", False, True, False, 533),
+        ("c_pooled_smooth_mc", "(c) Pooled + Smooth Mc (Fixed Mmax)", True, True, False, 534),
+    ]
+    ladder_pw: dict[str, np.ndarray] = {}
+    ladder_out: dict[str, Any] = {}
+    for lkey, llabel, p_flag, s_flag, m_flag, s_off in ladder_specs:
+        m_lad = build_occurrence_ablation_model(data_full, pool_zones=p_flag, smooth_mc=s_flag, random_mmax=m_flag)
+        id_lad, dg_lad = sample_pymc_nutpie(
+            m_lad, chains=chains, draws=draws_lad, tune=tune_lad, target_accept=t_acc, seed=seed + s_off
+        )
+        ll_lad = compute_pointwise_poisson_loglik_ablation(id_lad, data_full, smooth_mc=s_flag, random_mmax=m_flag)
+        res_lad = compute_psis_loo_and_waic(ll_lad)
+        pw_lad = res_lad.pop("_pointwise_loo")
+        ladder_pw[lkey] = pw_lad
+        res_lad["label"] = llabel
+        res_lad["max_rhat"] = dg_lad["max_rhat"]
+        res_lad["n_divergences"] = dg_lad["n_divergences"]
+        ladder_out[lkey] = res_lad
+
+    # Rung (d): Full production model (Pooled + Smooth Mc + Random Mmax)
+    ladder_pw["d_full_pooled_smooth_mmax"] = pw_hier
+    ladder_out["d_full_pooled_smooth_mmax"] = {
+        **loo_hier,
+        "label": "(d) Full Model (Pooled + Smooth Mc + Random Mmax)",
+    }
+
+    # Compute exact paired delta-ELPD +/- SE relative to rung (0) and stepwise between key components
+    pw0 = ladder_pw["0_unpooled_step_mc"]
+    for lkey, ldict in ladder_out.items():
+        d_vs_0 = ladder_pw[lkey] - pw0
+        ldict["delta_elpd_vs_0"] = round(float(np.sum(d_vs_0)), 2)
+        ldict["se_delta_vs_0"] = round(float(np.sqrt(len(d_vs_0) * np.var(d_vs_0, ddof=1))), 2)
+
+    def _pair_delta(ka: str, kb: str) -> dict[str, float]:
+        dv = ladder_pw[ka] - ladder_pw[kb]
+        return {
+            "delta_elpd": round(float(np.sum(dv)), 2),
+            "se": round(float(np.sqrt(len(dv) * np.var(dv, ddof=1))), 2),
+        }
+
+    ladder_deltas = {
+        "pooling_under_step_mc_a_minus_0": _pair_delta("a_pooled_step_mc", "0_unpooled_step_mc"),
+        "smooth_mc_unpooled_b_minus_0": _pair_delta("b_unpooled_smooth_mc", "0_unpooled_step_mc"),
+        "smooth_mc_pooled_c_minus_a": _pair_delta("c_pooled_smooth_mc", "a_pooled_step_mc"),
+        "pooling_under_smooth_mc_c_minus_b": _pair_delta("c_pooled_smooth_mc", "b_unpooled_smooth_mc"),
+        "random_mmax_d_minus_c": _pair_delta("d_full_pooled_smooth_mmax", "c_pooled_smooth_mc"),
+        "full_minus_unpooled_step_d_minus_0": _pair_delta("d_full_pooled_smooth_mmax", "0_unpooled_step_mc"),
+    }
+
     loo_comparison = {
         "hierarchical_truncated_gr": loo_hier,
         "gamma_poisson_baseline": loo_base,
         "delta_elpd_loo_hier_minus_base": round(delta_elpd_loo, 2),
         "se_delta_elpd_loo": round(se_delta_loo, 2),
         "hierarchical_preferred": bool(delta_elpd_loo > 0.0),
+        "elpd_ablation_ladder": ladder_out,
+        "elpd_ablation_step_deltas": ladder_deltas,
     }
 
     # 3. Pseudo-Prospective CSEP Forecast Validation (2015-2025 Holdout, strictly frozen at 2014)

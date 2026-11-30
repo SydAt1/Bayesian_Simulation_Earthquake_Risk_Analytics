@@ -134,7 +134,7 @@
 \newcommand{\FrozenKtmPGAFourSevenFive}{0.599}
 \newcommand{\FrozenKtmPGAFourSevenFiveCI}{0.432\text{--}0.812}
 \newcommand{\FrozenDhgPGAFourSevenFive}{0.655}
-\newcommand{\ClassFrozenKtmPGAFourSevenFive}{0.683}
+\newcommand{\ClassFrozenKtmPGAFourSevenFive}{0.571}
 \newcommand{\FrozenVsFullKtmShiftPct}{+5.7\%}
 \newcommand{\GrMinMw}{4.5}
 \newcommand{\BaseGamAlpha}{1.5}
@@ -248,7 +248,12 @@
 \newcommand{\BirPGAFourSevenFive}{0.214}
 \newcommand{\DhgPGAFourSevenFive}{0.664}
 \newcommand{\DhgWFourSevenFive}{0.241}
-\newcommand{\ClassKtmPGAFourSevenFive}{0.790}
+\newcommand{\ClassKtmPGAFourSevenFive}{0.687}
+\newcommand{\ClassKtmPGAPointMean}{0.652}
+\newcommand{\ClassKtmPGAUncorr}{0.790}
+\newcommand{\ClassTmShiftKtmPct}{-13.0\%}
+\newcommand{\ClassFrozenKtmPGAPointMean}{0.532}
+\newcommand{\ClassFrozenKtmPGAUncorr}{0.683}
 \newcommand{\KtmUhsPeakPeriodS}{0.15}
 \newcommand{\KtmUhsPeakSaG}{1.53}
 \newcommand{\MapPgaMin}{0.100}
@@ -314,76 +319,119 @@
 \newcommand{\CsepBayesDeltaOne}{0.277}
 \newcommand{\CsepBayesDeltaTwo}{0.750}
 \newcommand{\CsepBayesGammaL}{0.109}
-\newcommand{\CsepBayesGammaS}{0.977}
+\newcommand{\CsepBayesGammaS}{0.969}
 \newcommand{\CsepBayesLogScoreGK}{-301.72}
-\newcommand{\CsepClassLogScoreGK}{-302.77}
-\newcommand{\CsepUnifLogScoreGK}{-336.26}
+\newcommand{\CsepClassLogScoreGK}{-305.94}
+\newcommand{\CsepUnifLogScoreGK}{-340.72}
 \newcommand{\CsepUnifGammaS}{0.000}
-\newcommand{\IGBayesVsClass}{+0.0114}
-\newcommand{\IGBayesVsUnif}{+0.3746}
+\newcommand{\IGBayesVsClass}{+0.0458}
+\newcommand{\IGBayesVsUnif}{+0.4230}
 \newcommand{\CsepBayesCrpsGK}{0.4510}
-\newcommand{\CsepClassCrpsGK}{0.4492}
-\newcommand{\CsepCrpsRelDiffPct}{0.4\%}
+\newcommand{\CsepClassCrpsGK}{0.4514}
+\newcommand{\CsepCrpsRelDiffPct}{0.1\%}
 \newcommand{\CSEPObsFull}{538}
 \newcommand{\CsepPoisDeltaOneFull}{0.000}
 \newcommand{\CsepEtasMeanFull}{313.0}
 \newcommand{\CsepEtasLoFull}{203}
 \newcommand{\CsepEtasHiFull}{494}
-\newcommand{\CsepEtasLogGainFull}{+295.9}
-\newcommand{\CsepEtasLogScoreFull}{-1203.2}
+\newcommand{\CsepEtasLogGainFull}{+295.8}
+\newcommand{\CsepEtasLogScoreFull}{-1203.3}
 \newcommand{\CsepPoisLogScoreFull}{-1499.1}
 \newcommand{\CsepEtasCrpsFull}{2.247}
 \newcommand{\CsepPoisCrpsFull}{2.311}
 \newcommand{\CsepBayesCrpsSeGK}{0.0490}
-\newcommand{\CsepClassCrpsSeGK}{0.0489}
-\newcommand{\CsepUnifCrpsGK}{0.5176}
-\newcommand{\CsepUnifCrpsSeGK}{0.0530}
+\newcommand{\CsepClassCrpsSeGK}{0.0534}
+\newcommand{\CsepClassMeanGK}{100.9}
+\newcommand{\CsepClassPtLogScoreGK}{-307.26}
+\newcommand{\CsepClassRawLogScoreGK}{-301.51}
+\newcommand{\CsepClassRawMeanGK}{127.6}
+\newcommand{\CsepUnifCrpsGK}{0.5102}
+\newcommand{\CsepUnifCrpsSeGK}{0.0580}
 \newcommand{\CsepEtasCrpsSeFull}{0.653}
 \newcommand{\CsepPoisCrpsSeFull}{0.675}
 \newcommand{\PvalFloor}{0.0001}
 \newcommand{\CsepAlpha}{0.05}
-\newcommand{\TotGainNatsBayesClass}{+1.05}
-\newcommand{\TotGainCIBayesClass}{[-3.93, +5.88]}
-\newcommand{\IGMixBayesClass}{+0.0114}
-\newcommand{\IGMixCIBayesClass}{[-0.0426, +0.0638]}
-\newcommand{\IGPEBayesClass}{+0.0048}
-\newcommand{\IGPECIBayesClass}{[-0.0379, +0.0460]}
-\newcommand{\IGPEMedBayesClass}{+0.0694}
-\newcommand{\TStatBayesClass}{0.22}
-\newcommand{\PTBayesClass}{= 0.8266}
-\newcommand{\PWBayesClass}{= 0.0201}
-\newcommand{\CrpsDiffBayesClass}{+0.0018}
-\newcommand{\CrpsDiffCIBayesClass}{[-0.0097, +0.0134]}
-\newcommand{\CrpsPTBayesClass}{= 0.7607}
-\newcommand{\CrpsPWBayesClass}{= 0.1240}
-\newcommand{\TotGainNatsBayesUnif}{+34.53}
-\newcommand{\TotGainCIBayesUnif}{[+20.48, +49.51]}
-\newcommand{\IGMixBayesUnif}{+0.3746}
-\newcommand{\IGMixCIBayesUnif}{[+0.2221, +0.5370]}
-\newcommand{\IGPEBayesUnif}{+0.3680}
-\newcommand{\IGPECIBayesUnif}{[+0.2656, +0.4651]}
-\newcommand{\IGPEMedBayesUnif}{+0.4200}
-\newcommand{\TStatBayesUnif}{7.24}
+\newcommand{\TotGainNatsBayesClass}{+4.22}
+\newcommand{\TotGainCIBayesClass}{[-3.43, +12.56]}
+\newcommand{\IGMixBayesClass}{+0.0458}
+\newcommand{\IGMixCIBayesClass}{[-0.0372, +0.1363]}
+\newcommand{\IGPEBayesClass}{+0.0451}
+\newcommand{\IGPECIBayesClass}{[+0.0009, +0.0872]}
+\newcommand{\IGPEMedBayesClass}{+0.0886}
+\newcommand{\TStatBayesClass}{2.01}
+\newcommand{\PTBayesClass}{= 0.0465}
+\newcommand{\PWBayesClass}{= 0.0008}
+\newcommand{\CrpsDiffBayesClass}{-0.0004}
+\newcommand{\CrpsDiffCIBayesClass}{[-0.0168, +0.0159]}
+\newcommand{\CrpsPTBayesClass}{= 0.9662}
+\newcommand{\CrpsPWBayesClass}{= 0.0473}
+\newcommand{\TotGainNatsBayesClassPt}{+5.53}
+\newcommand{\TotGainCIBayesClassPt}{[-2.60, +14.15]}
+\newcommand{\IGMixBayesClassPt}{+0.0600}
+\newcommand{\IGMixCIBayesClassPt}{[-0.0282, +0.1535]}
+\newcommand{\IGPEBayesClassPt}{+0.0534}
+\newcommand{\IGPECIBayesClassPt}{[+0.0116, +0.0928]}
+\newcommand{\IGPEMedBayesClassPt}{+0.0940}
+\newcommand{\TStatBayesClassPt}{2.59}
+\newcommand{\PTBayesClassPt}{= 0.0107}
+\newcommand{\PWBayesClassPt}{= 0.0001}
+\newcommand{\CrpsDiffBayesClassPt}{+0.0002}
+\newcommand{\CrpsDiffCIBayesClassPt}{[-0.0168, +0.0172]}
+\newcommand{\CrpsPTBayesClassPt}{= 0.9783}
+\newcommand{\CrpsPWBayesClassPt}{= 0.0431}
+\newcommand{\TotGainNatsBayesClassRaw}{-0.22}
+\newcommand{\TotGainCIBayesClassRaw}{[-5.46, +4.93]}
+\newcommand{\IGMixBayesClassRaw}{-0.0023}
+\newcommand{\IGMixCIBayesClassRaw}{[-0.0593, +0.0535]}
+\newcommand{\IGPEBayesClassRaw}{-0.0036}
+\newcommand{\IGPECIBayesClassRaw}{[-0.0508, +0.0410]}
+\newcommand{\IGPEMedBayesClassRaw}{+0.0725}
+\newcommand{\TStatBayesClassRaw}{-0.15}
+\newcommand{\PTBayesClassRaw}{= 0.8808}
+\newcommand{\PWBayesClassRaw}{= 0.0435}
+\newcommand{\CrpsDiffBayesClassRaw}{+0.0026}
+\newcommand{\CrpsDiffCIBayesClassRaw}{[-0.0090, +0.0141]}
+\newcommand{\CrpsPTBayesClassRaw}{= 0.6611}
+\newcommand{\CrpsPWBayesClassRaw}{= 0.6220}
+\newcommand{\TotGainNatsBayesUnif}{+39.00}
+\newcommand{\TotGainCIBayesUnif}{[+20.67, +58.96]}
+\newcommand{\IGMixBayesUnif}{+0.4230}
+\newcommand{\IGMixCIBayesUnif}{[+0.2242, +0.6395]}
+\newcommand{\IGPEBayesUnif}{+0.4164}
+\newcommand{\IGPECIBayesUnif}{[+0.3141, +0.5135]}
+\newcommand{\IGPEMedBayesUnif}{+0.4684}
+\newcommand{\TStatBayesUnif}{8.19}
 \newcommand{\PTBayesUnif}{< 0.0001}
 \newcommand{\PWBayesUnif}{< 0.0001}
-\newcommand{\CrpsDiffBayesUnif}{-0.0666}
-\newcommand{\CrpsDiffCIBayesUnif}{[-0.0973, -0.0356]}
-\newcommand{\CrpsPTBayesUnif}{< 0.0001}
+\newcommand{\CrpsDiffBayesUnif}{-0.0592}
+\newcommand{\CrpsDiffCIBayesUnif}{[-0.0959, -0.0229]}
+\newcommand{\CrpsPTBayesUnif}{= 0.0020}
 \newcommand{\CrpsPWBayesUnif}{< 0.0001}
-\newcommand{\TotGainNatsEtasPois}{+295.95}
-\newcommand{\TotGainCIEtasPois}{[+80.34, +579.03]}
-\newcommand{\IGMixEtasPois}{+0.7936}
-\newcommand{\IGMixCIEtasPois}{[+0.2155, +1.5527]}
-\newcommand{\IGPEEtasPois}{+0.7039}
-\newcommand{\IGPECIEtasPois}{[+0.6827, +0.7248]}
-\newcommand{\IGPEMedEtasPois}{+0.7053}
-\newcommand{\TStatEtasPois}{65.30}
+\newcommand{\TotGainNatsEtasPois}{+295.78}
+\newcommand{\TotGainCIEtasPois}{[+80.19, +578.86]}
+\newcommand{\IGMixEtasPois}{+0.7932}
+\newcommand{\IGMixCIEtasPois}{[+0.2150, +1.5523]}
+\newcommand{\IGPEEtasPois}{+0.7035}
+\newcommand{\IGPECIEtasPois}{[+0.6817, +0.7248]}
+\newcommand{\IGPEMedEtasPois}{+0.7054}
+\newcommand{\TStatEtasPois}{63.41}
 \newcommand{\PTEtasPois}{< 0.0001}
 \newcommand{\PWEtasPois}{< 0.0001}
 \newcommand{\CrpsDiffEtasPois}{-0.0639}
 \newcommand{\CrpsDiffCIEtasPois}{[-0.1479, +0.0148]}
 \newcommand{\CrpsPTEtasPois}{= 0.1199}
 \newcommand{\CrpsPWEtasPois}{= 0.0094}
+\newcommand{\ElpdRungZero}{-371.3}
+\newcommand{\ElpdRungA}{-365.8}
+\newcommand{\ElpdRungB}{-260.0}
+\newcommand{\ElpdRungC}{-259.6}
+\newcommand{\ElpdRungD}{-262.8}
+\newcommand{\DeltaElpdPoolStep}{+5.5 \pm 4.3}
+\newcommand{\DeltaElpdSmoothUnpool}{+111.2 \pm 44.2}
+\newcommand{\DeltaElpdSmoothPool}{+106.2 \pm 42.0}
+\newcommand{\DeltaElpdPoolSmooth}{+0.4 \pm 2.5}
+\newcommand{\DeltaElpdMmax}{-3.2 \pm 5.2}
+\newcommand{\DeltaElpdLadderTot}{+108.4 \pm 45.1}
 \newcommand{\AbKtmGmmWidthPct}{-55.7\%}
 \newcommand{\AbDhgGmmWidthPct}{-17.4\%}
 \newcommand{\AbKtmBWidthPct}{-4.9\%}

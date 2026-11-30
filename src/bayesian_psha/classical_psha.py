@@ -247,8 +247,15 @@ def fit_weichert_classical_parameters(
     max_year: int = 2025,
     m_min: float = 4.5,
     dm: float = 0.1,
+    apply_tinti_mulargia: bool = True,
 ) -> list[dict[str, float]]:
-    """Weichert (1980) uneven-completeness maximum-likelihood estimator per tectonic zone."""
+    """Weichert (1980) uneven-completeness maximum-likelihood estimator per tectonic zone.
+
+    When `apply_tinti_mulargia=True` (default), applies the Tinti & Mulargia (1985, BSSA 75:1681-1697)
+    Gaussian magnitude-uncertainty rate-inflation correction:
+        lambda_true = lambda_apparent * exp(-0.5 * beta^2 * mean(sigma_Mw^2)),
+    where beta = b * ln(10).
+    """
     m_bins = np.arange(m_min, 9.0, dm)
     m_centers = m_bins + 0.5 * dm
     # Effective complete exposure time Teff(m) across historical/instrumental epochs
@@ -310,13 +317,28 @@ def fit_weichert_classical_parameters(
                     b_hat = float(bg)
             b_sd = float(np.clip(b_hat / np.sqrt(max(n_tot, 4.0)), 0.06, 0.22))
 
-        # Weichert MLE rate lambda_z above m_min
+        # Weichert MLE rate lambda_z above m_min (apparent rate before magnitude-error correction)
         beta_hat = b_hat * np.log(10.0)
         valid_k = m_centers <= mmax_mid
         pmag = truncated_gr_bin_probs(m_centers, dm, m_min, mmax_mid, b_hat)
         eff_denom = float(np.sum(t_eff[valid_k] * pmag[valid_k]))
-        lam_hat = max(n_tot, 0.5) / max(eff_denom, 1.0)
-        lam_sd = lam_hat / np.sqrt(max(n_tot, 1.0))
+        lam_hat_raw = max(n_tot, 0.5) / max(eff_denom, 1.0)
+        lam_sd_raw = lam_hat_raw / np.sqrt(max(n_tot, 1.0))
+
+        # Tinti & Mulargia (1985) Gaussian magnitude-uncertainty rate correction:
+        # lambda_apparent = lambda_true * exp(+0.5 * beta^2 * sigma_Mw^2)
+        sub_m = sub[sub["mw_mean"] >= m_min]
+        if "mw_sigma" in sub_m.columns and len(sub_m) > 0:
+            mw_var_z = float(np.mean(sub_m["mw_sigma"].to_numpy(dtype=np.float64) ** 2))
+        else:
+            mw_var_z = 0.04
+        tm_factor = float(np.exp(0.5 * (beta_hat**2) * mw_var_z))
+        if apply_tinti_mulargia:
+            lam_hat = lam_hat_raw / tm_factor
+            lam_sd = lam_sd_raw / tm_factor
+        else:
+            lam_hat = lam_hat_raw
+            lam_sd = lam_sd_raw
 
         out_params.append(
             {
@@ -324,6 +346,11 @@ def fit_weichert_classical_parameters(
                 "n_complete_events": n_tot,
                 "lambda_mle": float(lam_hat),
                 "lambda_sd": float(lam_sd),
+                "lambda_mle_uncorrected": float(lam_hat_raw),
+                "lambda_sd_uncorrected": float(lam_sd_raw),
+                "mw_var": float(mw_var_z),
+                "tinti_mulargia_factor": float(tm_factor),
+                "tinti_mulargia_applied": bool(apply_tinti_mulargia),
                 "b_mle": float(b_hat),
                 "b_sd": float(b_sd),
                 "mmax_low": float(max(z.mmax_prior_min, z.mmax_prior_mean - 0.30)),
@@ -420,11 +447,40 @@ def run_classical_logic_tree_psha(
             cw = np.cumsum(w[idx])
             return float(np.interp(q, cw, vals[idx]))
 
-        # Mean-weights single run across all UHS periods for classical UHS curve
+        # Point-mean classical curve (central parameter branch + regime-weighted GMM mean)
         mean_lam = np.array([p["lambda_mle"] for p in weichert_params], dtype=np.float64)
         mean_b = np.array([p["b_mle"] for p in weichert_params], dtype=np.float64)
         mean_mmax = np.array([p["mmax_mid"] for p in weichert_params], dtype=np.float64)
-        mean_gw = np.vstack([default_regime_gmm_weights(z.regime) for z in zones])
+        mean_gw = np.vstack(
+            [
+                default_regime_gmm_weights_frozen2014(z.regime)
+                if frozen_2014
+                else default_regime_gmm_weights(z.regime)
+                for z in zones
+            ]
+        )
+        point_mean_rate = compute_site_annual_exceedance_rates(
+            sinfo["lat"],
+            sinfo["lon"],
+            sinfo["vs30"],
+            sinfo["z1p0"],
+            sinfo["z2p5"],
+            0,
+            ln_iml,
+            mean_lam,
+            mean_b,
+            mean_mmax,
+            mean_gw,
+            packed_grids["lats"],
+            packed_grids["lons"],
+            packed_grids["weights"],
+            packed_grids["offsets"],
+            packed_grids["counts"],
+            packed_grids["regimes"],
+            packed_grids["rakes"],
+            packed_grids["dips"],
+            packed_grids["depths"],
+        )
 
         uhs_475 = []
         uhs_2475 = []
@@ -464,6 +520,8 @@ def run_classical_logic_tree_psha(
             "mean_pexc_50yr": [float(1.0 - np.exp(-50.0 * x)) for x in mean_rate],
             "pga_475_mean_curve": round(interpolate_return_period_iml(iml_grid, mean_rate, 475.0), 4),
             "pga_2475_mean_curve": round(interpolate_return_period_iml(iml_grid, mean_rate, 2475.0), 4),
+            "pga_475_point_mean": round(interpolate_return_period_iml(iml_grid, point_mean_rate, 475.0), 4),
+            "pga_2475_point_mean": round(interpolate_return_period_iml(iml_grid, point_mean_rate, 2475.0), 4),
             "pga_475_ci90": [round(_wq(pga475_branches, b_weights, 0.05), 4), round(_wq(pga475_branches, b_weights, 0.95), 4)],
             "pga_2475_ci90": [round(_wq(pga2475_branches, b_weights, 0.05), 4), round(_wq(pga2475_branches, b_weights, 0.95), 4)],
             "uhs_periods_s": [float(p) for p in uhs_periods],

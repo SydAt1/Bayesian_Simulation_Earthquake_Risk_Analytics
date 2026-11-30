@@ -364,3 +364,160 @@ def compute_pointwise_poisson_loglik(idata: Any, data: dict[str, Any], is_hierar
         y_coarse = counts[:, :, :45].reshape(Z, len(durations_e), 9, 5).sum(axis=-1)[None, None, :, :, :]
         ll = y_coarse * np.log(mu_coarse) - mu_coarse - gammaln(y_coarse + 1.0)
         return ll.reshape(C, D, -1)
+
+
+def build_occurrence_ablation_model(
+    data: dict[str, Any],
+    pool_zones: bool = True,
+    smooth_mc: bool = True,
+    random_mmax: bool = True,
+    prior_b_mean: float = 1.00,
+    prior_b_sd: float = 0.12,
+) -> pm.Model:
+    """Unified (Z, E, M) occurrence model for the 5-rung ELPD ablation ladder:
+      (0) unpooled + step Mc + fixed Mmax
+      (a) pooled   + step Mc + fixed Mmax
+      (b) unpooled + smooth Mc + fixed Mmax
+      (c) pooled   + smooth Mc + fixed Mmax
+      (d) pooled   + smooth Mc + random Mmax (full production model)
+    Every rung is fitted and evaluated on the exact same (zone, epoch, mag_bin) count tensor.
+    """
+    counts_zem = data["counts_zem"]
+    m_centers = data["m_centers"]
+    dm = data["dm"]
+    m_min = data["m_min"]
+    durations_e = data["durations_e"]
+    prior_mc_mu = data["prior_mc_mu"]
+    prior_mc_sd = data["prior_mc_sd"]
+    areas = data["zone_areas_km2"]
+    mw_var = data["mw_var_by_zone"]
+
+    mmax_mu = data["mmax_prior_mean"]
+    mmax_sd = data["mmax_prior_sd"]
+    mmax_lo = data["mmax_prior_min"]
+    mmax_hi = np.minimum(9.10, data["mmax_prior_max"])
+
+    coords = {
+        "zone": data["zone_ids"],
+        "epoch": [ep[0] for ep in data["epochs"]],
+        "mag_bin": np.round(m_centers, 2),
+    }
+
+    with pm.Model(coords=coords) as model:
+        if pool_zones:
+            mu_b = pm.Normal("mu_b", mu=prior_b_mean, sigma=prior_b_sd)
+            tau_b = pm.HalfNormal("tau_b", sigma=0.15)
+            eta_b = pm.Normal("eta_b", mu=0.0, sigma=1.0, dims="zone")
+            b_raw = mu_b + tau_b * eta_b
+            b_z = pm.Deterministic(
+                "b_z",
+                0.55 + 1.15 * pm.math.sigmoid((b_raw - 1.00) / 0.28),
+                dims="zone",
+            )
+            mu_log_r = pm.Normal("mu_log_r", mu=-10.8, sigma=1.2)
+            tau_log_r = pm.HalfNormal("tau_log_r", sigma=0.80)
+            eta_r = pm.Normal("eta_r", mu=0.0, sigma=1.0, dims="zone")
+            log_r_z = mu_log_r + tau_log_r * eta_r
+            beta_z = b_z * np.log(10.0)
+            mw_bias_factor = pt.exp(0.5 * (beta_z**2) * mw_var)
+            lam_z = pm.Deterministic("lambda_z", areas * pt.exp(log_r_z) / mw_bias_factor, dims="zone")
+        else:
+            b_z = pm.TruncatedNormal("b_z", mu=prior_b_mean, sigma=0.22, lower=0.55, upper=1.70, dims="zone")
+            beta_z = b_z * np.log(10.0)
+            mw_bias_factor = pt.exp(0.5 * (beta_z**2) * mw_var)
+            lam_z = pm.Gamma("lambda_z", alpha=1.5, beta=0.5, dims="zone")
+
+        if smooth_mc:
+            eta_mc = pm.Normal("eta_mc", mu=0.0, sigma=1.0, dims="epoch")
+            mu_c_e = pm.Deterministic("mu_c_e", prior_mc_mu + prior_mc_sd * eta_mc, dims="epoch")
+            sigma_c = pm.HalfNormal("sigma_c", sigma=0.18) + 0.08
+            det_em = _pt_norm_cdf((m_centers[None, :] - mu_c_e[:, None]) / sigma_c)
+        else:
+            det_em_fixed = np.where(m_centers[None, :] >= (prior_mc_mu[:, None] + 0.25), 1.0, 0.05)
+            det_em = pt.as_tensor_variable(det_em_fixed)
+
+        if random_mmax:
+            eta_mmax = pm.Normal("eta_mmax", mu=0.0, sigma=1.0, dims="zone")
+            frac_init = np.clip((mmax_mu - mmax_lo) / np.maximum(mmax_hi - mmax_lo, 0.2), 0.1, 0.9)
+            logit_init = np.log(frac_init / (1.0 - frac_init))
+            scale_logit = mmax_sd / np.maximum(0.22 * (mmax_hi - mmax_lo), 0.08)
+            mmax_z = pm.Deterministic(
+                "mmax_z",
+                mmax_lo + (mmax_hi - mmax_lo) * pm.math.sigmoid(logit_init + scale_logit * eta_mmax),
+                dims="zone",
+            )
+        else:
+            mmax_z = pt.as_tensor_variable(mmax_mu)
+
+        m_lo = m_centers[None, :] - 0.5 * dm
+        w_trunc = pm.math.sigmoid((mmax_z[:, None] - m_centers[None, :]) / 0.025)
+        raw_bin = pt.exp(-beta_z[:, None] * (m_lo - m_min)) * (1.0 - pt.exp(-beta_z[:, None] * dm)) * w_trunc
+        pmag_zm = raw_bin / pt.sum(raw_bin, axis=1, keepdims=True)
+
+        lam_apparent_z = lam_z * mw_bias_factor
+        mu_zem = (
+            lam_apparent_z[:, None, None]
+            * durations_e[None, :, None]
+            * det_em[None, :, :]
+            * pmag_zm[:, None, :]
+            + 1e-10
+        )
+
+        obs_data = pm.Data("obs_counts_data", counts_zem, dims=("zone", "epoch", "mag_bin"))
+        pm.Poisson("obs_counts", mu=mu_zem, observed=obs_data, dims=("zone", "epoch", "mag_bin"))
+    return model
+
+
+def compute_pointwise_poisson_loglik_ablation(
+    idata: Any,
+    data: dict[str, Any],
+    smooth_mc: bool = True,
+    random_mmax: bool = True,
+) -> np.ndarray:
+    """Compute exact pointwise Poisson log-likelihood (chains, draws, 180) for any ELPD ablation rung."""
+    from scipy.special import gammaln
+    from scipy.stats import norm as sp_norm
+
+    post = idata.posterior
+    lam = post["lambda_z"].values  # (C, D, Z)
+    b = post["b_z"].values         # (C, D, Z)
+    C, D, Z = lam.shape
+    counts = data["counts_zem_raw"]
+    m_centers = data["m_centers"]
+    dm = data["dm"]
+    m_min = data["m_min"]
+    durations_e = data["durations_e"]
+    mw_var = data["mw_var_by_zone"][None, None, :]
+
+    beta = b * np.log(10.0)
+    lam_app = lam * np.exp(0.5 * (beta**2) * mw_var)
+
+    if random_mmax:
+        mmax = post["mmax_z"].values  # (C, D, Z)
+    else:
+        mmax = np.broadcast_to(data["mmax_prior_mean"][None, None, :], (C, D, Z))
+
+    m_lo = m_centers[None, None, None, :] - 0.5 * dm
+    w_trunc = 1.0 / (1.0 + np.exp(-(mmax[:, :, :, None] - m_centers[None, None, None, :]) / 0.025))
+    raw_bin = np.exp(-beta[:, :, :, None] * (m_lo - m_min)) * (1.0 - np.exp(-beta[:, :, :, None] * dm)) * w_trunc
+    pmag = raw_bin / np.sum(raw_bin, axis=-1, keepdims=True)  # (C, D, Z, M)
+
+    if smooth_mc:
+        mu_c = post["mu_c_e"].values  # (C, D, E)
+        sig_c = post["sigma_c"].values[:, :, None, None]  # (C, D, 1, 1)
+        det = sp_norm.cdf((m_centers[None, None, None, :] - mu_c[:, :, :, None]) / sig_c)  # (C, D, E, M)
+    else:
+        det_fixed = np.where(m_centers[None, :] >= (data["prior_mc_mu"][:, None] + 0.25), 1.0, 0.05)
+        det = np.broadcast_to(det_fixed[None, None, :, :], (C, D, len(durations_e), len(m_centers)))
+
+    mu_zem = (
+        lam_app[:, :, :, None, None]
+        * durations_e[None, None, None, :, None]
+        * det[:, :, None, :, :]
+        * pmag[:, :, :, None, :]
+        + 1e-10
+    )
+    mu_coarse = mu_zem[:, :, :, :, :45].reshape(C, D, Z, len(durations_e), 9, 5).sum(axis=-1)
+    y_coarse = counts[:, :, :45].reshape(Z, len(durations_e), 9, 5).sum(axis=-1)[None, None, :, :, :]
+    ll = y_coarse * np.log(mu_coarse) - mu_coarse - gammaln(y_coarse + 1.0)
+    return ll.reshape(C, D, -1)

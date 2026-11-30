@@ -274,6 +274,17 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
                 2,
             ),
             "csep_crps_rel_diff_pct": round(crps_rel_pct, 2),
+            "classical_tm_shift_ktm_pct": round(
+                100.0
+                * (
+                    unified["classical"]["sites_hazard"]["Kathmandu"]["pga_475_mean_curve"]
+                    - unified["classical"]["sites_hazard_uncorrected"]["Kathmandu"]["pga_475_mean_curve"]
+                )
+                / max(unified["classical"]["sites_hazard_uncorrected"]["Kathmandu"]["pga_475_mean_curve"], 1e-6),
+                2,
+            )
+            if "classical" in unified and "sites_hazard_uncorrected" in unified["classical"]
+            else 0.0,
             "sens_prior_mmax_max_abs_pct_ktm": round(prior_mmax_max_abs_pct, 2),
             "site_ci90_widths_475_g": {
                 sn: round(

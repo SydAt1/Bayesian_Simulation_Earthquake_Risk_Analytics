@@ -391,7 +391,9 @@
         0.9327,
         1.7763
       ],
-      "classical_frozen2014_pga475_g": 0.683
+      "classical_frozen2014_pga475_g": 0.5714,
+      "classical_frozen2014_pga475_point_mean_g": 0.5316,
+      "classical_frozen2014_pga475_uncorrected_g": 0.683
     },
     "Pokhara": {
       "pga_475_mean_curve_g": 0.4259,
@@ -404,7 +406,9 @@
         0.6793,
         1.0908
       ],
-      "classical_frozen2014_pga475_g": 0.4753
+      "classical_frozen2014_pga475_g": 0.4118,
+      "classical_frozen2014_pga475_point_mean_g": 0.3894,
+      "classical_frozen2014_pga475_uncorrected_g": 0.4753
     },
     "Biratnagar": {
       "pga_475_mean_curve_g": 0.2285,
@@ -417,7 +421,9 @@
         0.3578,
         0.5332
       ],
-      "classical_frozen2014_pga475_g": 0.2795
+      "classical_frozen2014_pga475_g": 0.2489,
+      "classical_frozen2014_pga475_point_mean_g": 0.2429,
+      "classical_frozen2014_pga475_uncorrected_g": 0.2795
     },
     "Dhangadhi": {
       "pga_475_mean_curve_g": 0.6549,
@@ -430,7 +436,9 @@
         1.0674,
         1.7066
       ],
-      "classical_frozen2014_pga475_g": 0.8314
+      "classical_frozen2014_pga475_g": 0.7508,
+      "classical_frozen2014_pga475_point_mean_g": 0.7111,
+      "classical_frozen2014_pga475_uncorrected_g": 0.8314
     }
   },
   "gamma_poisson_posterior_summary": {
@@ -573,6 +581,6 @@
     "sbc_passed": true,
     "figure_saved": "D:\\projects\\bayesian_earthquake_sim\\figures\\diagnostics\\sbc_rank_ecdf.pdf"
   },
-  "classical_kathmandu_pga475_g": 0.7898,
-  "classical_kathmandu_pga2475_g": 1.7295
+  "classical_kathmandu_pga475_g": 0.6871,
+  "classical_kathmandu_pga2475_g": 1.5633
 }

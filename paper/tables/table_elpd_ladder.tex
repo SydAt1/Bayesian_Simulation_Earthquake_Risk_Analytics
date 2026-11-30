@@ -1,0 +1,22 @@
+% AUTO-GENERATED from results.json by src/bayesian_psha/figures_tables.py -- DO NOT EDIT MANUALLY
+
+\begin{table}[htbp]
+\centering
+\caption{In-sample PSIS-LOO-CV ablation ladder across the 180 zone--epoch--magnitude exposure windows, isolating the individual predictive density contributions of hierarchical partial pooling, smooth Ogata--Katsura completeness $M_c(t)$, and random tectonic $M_{\max,z}$.}
+\label{tab:elpd_ladder}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model Rung} & \textbf{Pooling} & \textbf{$M_c(t)$ Model} & \textbf{$M_{\max,z}$} & \textbf{$\mathrm{ELPD}_{\mathrm{LOO}} \pm \mathrm{SE}$} & \textbf{$p_{\mathrm{LOO}}$} & \textbf{$\Delta\mathrm{ELPD}$ vs.\ (0) $\pm$ SE} \\
+\midrule
+(0) Unpooled + Step $M_c$ (Ref.) & No & Step & Fixed & $-371.3 \pm 58.3$ & 52.1 & 0.0 (Ref.) \\
+(a) Pooled + Step $M_c$ & Yes & Step & Fixed & $-365.8 \pm 55.9$ & 46.8 & $+5.5 \pm 4.3$ \\
+(b) Unpooled + Smooth $M_c$ & No & Smooth & Fixed & $-260.0 \pm 33.8$ & 52.0 & $+111.2 \pm 44.2$ \\
+(c) Pooled + Smooth $M_c$ & Yes & Smooth & Fixed & $-259.6 \pm 33.6$ & 50.3 & $+111.7 \pm 44.1$ \\
+(d) Full Model (+ Random $M_{\max}$) & Yes & Smooth & Random & $-262.8 \pm 33.8$ & 53.0 & $+108.4 \pm 45.1$ \\
+\midrule
+\multicolumn{7}{l}{\footnotesize \textit{Paired Component Effects:} Smooth $M_c$ (unpooled, b$-$0): $+111.2 \pm 44.2$; Smooth $M_c$ (pooled, c$-$a): $+106.2 \pm 42.0$; Pooling (step $M_c$, a$-$0): $+5.5 \pm 4.3$; Pooling (smooth $M_c$, c$-$b): $+0.4 \pm 2.5$; Random $M_{\max}$ (d$-$c): $-3.2 \pm 5.2$. All rungs converged ($\max\hat{R} < 1.01$, max Pareto $\hat{k} < 0.50$).} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

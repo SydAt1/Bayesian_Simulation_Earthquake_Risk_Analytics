@@ -126,18 +126,37 @@ def run_phase3(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
     df_gk_2014 = df_cat_2014[df_cat_2014["is_mainshock_gk"]].reset_index(drop=True)
     mw_gk_2014 = mw_draws_2014[df_cat_2014["is_mainshock_gk"].to_numpy()]
 
-    weichert_full = fit_weichert_classical_parameters(df_gk, zones, p2_summary["mc_comparison_gk"], max_year=2025)
+    weichert_full = fit_weichert_classical_parameters(
+        df_gk, zones, p2_summary["mc_comparison_gk"], max_year=2025, apply_tinti_mulargia=True
+    )
     classical_full = run_classical_logic_tree_psha(
         cfg["sites"], iml_grid, uhs_periods, zones, packed_grids, weichert_full, frozen_2014=False
+    )
+    weichert_full_uncorr = fit_weichert_classical_parameters(
+        df_gk, zones, p2_summary["mc_comparison_gk"], max_year=2025, apply_tinti_mulargia=False
+    )
+    classical_full_uncorr = run_classical_logic_tree_psha(
+        cfg["sites"], iml_grid, [0.0, 1.0], zones, packed_grids, weichert_full_uncorr, frozen_2014=False
     )
     weichert_train = fit_weichert_classical_parameters(
         df_gk_2014,
         zones_2014,
         p2_summary["frozen_2014"]["mc_comparison_gk"],
         max_year=int(cfg["catalog"]["train_end_year"]),
+        apply_tinti_mulargia=True,
     )
     classical_frozen2014 = run_classical_logic_tree_psha(
         cfg["sites"], iml_grid, [0.0, 1.0], zones_2014, packed_grids_2014, weichert_train, frozen_2014=True
+    )
+    weichert_train_uncorr = fit_weichert_classical_parameters(
+        df_gk_2014,
+        zones_2014,
+        p2_summary["frozen_2014"]["mc_comparison_gk"],
+        max_year=int(cfg["catalog"]["train_end_year"]),
+        apply_tinti_mulargia=False,
+    )
+    classical_frozen2014_uncorr = run_classical_logic_tree_psha(
+        cfg["sites"], iml_grid, [0.0, 1.0], zones_2014, packed_grids_2014, weichert_train_uncorr, frozen_2014=True
     )
 
     # 3. Mandatory Point-Estimate Numerical Equivalence Check (Classical vs MC Engine)
@@ -299,6 +318,8 @@ def run_phase3(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
             "pga_2475_mean_curve_g": round(interpolate_return_period_iml(iml_grid, np.mean(rates_f, axis=0), 2475.0), 4),
             "pga_2475_ci90_g": [round(float(np.percentile(d2475_f, 5)), 4), round(float(np.percentile(d2475_f, 95)), 4)],
             "classical_frozen2014_pga475_g": classical_frozen2014[sname]["pga_475_mean_curve"],
+            "classical_frozen2014_pga475_point_mean_g": classical_frozen2014[sname]["pga_475_point_mean"],
+            "classical_frozen2014_pga475_uncorrected_g": classical_frozen2014_uncorr[sname]["pga_475_mean_curve"],
         }
 
     np.savez_compressed(
@@ -338,10 +359,13 @@ def run_phase3(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
     (res_dir / "classical_baseline.json").write_text(
         json.dumps(
             {
+                "tinti_mulargia_applied": True,
                 "weichert_full": weichert_full,
                 "weichert_train_pre2015": weichert_train,
                 "sites_hazard": classical_full,
+                "sites_hazard_uncorrected": classical_full_uncorr,
                 "sites_hazard_frozen2014": classical_frozen2014,
+                "sites_hazard_frozen2014_uncorrected": classical_frozen2014_uncorr,
             },
             indent=2,
         ),

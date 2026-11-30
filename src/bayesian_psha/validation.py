@@ -487,12 +487,52 @@ def evaluate_csep_prospective_forecasts(
         bayes_mu_draws[s_i] = mu_vec
         bayes_sim_counts[s_i] = rng.poisson(mu_vec)
 
-    # 2. Classical Weichert Fixed Logic-Tree Forecast (pre-2015 parameters)
+    # 2. Classical Weichert Forecasts (pre-2015 parameters, Tinti-Mulargia corrected by default):
+    #    (a) 27-branch source logic-tree mixture (what practitioners use: 3 b x 3 lambda x 3 Mmax)
+    #    (b) Point-mean central branch only (b_mle, lambda_mle, mmax_mid)
+    #    (c) Uncorrected 27-branch source logic-tree mixture (without Tinti-Mulargia, for fair baseline audit)
+    def _build_classical_logic_tree_ensemble(
+        params_list: list[dict[str, float]],
+        lam_key: str,
+        sd_key: str,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        b_mults = [(-1.28, 0.20), (0.0, 0.60), (1.28, 0.20)]
+        l_mults = [(-1.28, 0.20), (0.0, 0.60), (1.28, 0.20)]
+        m_keys = [("mmax_low", 0.20), ("mmax_mid", 0.50), ("mmax_high", 0.30)]
+        lt_mus = []
+        lt_ws = []
+        for db, wb in b_mults:
+            for dl, wl in l_mults:
+                for mk, wm in m_keys:
+                    lv = np.array([max(0.02, p[lam_key] + dl * p[sd_key]) for p in params_list], dtype=np.float64)
+                    bv = np.array([np.clip(p["b_mle"] + db * p["b_sd"], 0.55, 1.65) for p in params_list], dtype=np.float64)
+                    mv = np.array([p[mk] for p in params_list], dtype=np.float64)
+                    lt_mus.append(_rate_sm_from_params(lv, bv, mv))
+                    lt_ws.append(wb * wl * wm)
+        lt_mus_arr = np.asarray(lt_mus, dtype=np.float64)
+        lt_ws_arr = np.asarray(lt_ws, dtype=np.float64)
+        lt_ws_arr /= np.sum(lt_ws_arr)
+        branch_idx = rng.choice(len(lt_ws_arr), size=n_sim, p=lt_ws_arr)
+        sim_cnts = rng.poisson(lt_mus_arr[branch_idx])
+        return lt_mus_arr, lt_ws_arr, sim_cnts
+
+    class_lt_mu, class_lt_w, class_lt_sim = _build_classical_logic_tree_ensemble(
+        weichert_train, "lambda_mle", "lambda_sd"
+    )
+    has_uncorr = all("lambda_mle_uncorrected" in p for p in weichert_train)
+    if has_uncorr:
+        class_raw_mu, class_raw_w, class_raw_sim = _build_classical_logic_tree_ensemble(
+            weichert_train, "lambda_mle_uncorrected", "lambda_sd_uncorrected"
+        )
+    else:
+        class_raw_mu, class_raw_w, class_raw_sim = class_lt_mu, class_lt_w, class_lt_sim
+
     c_lam = np.array([p["lambda_mle"] for p in weichert_train], dtype=np.float64)
     c_b = np.array([p["b_mle"] for p in weichert_train], dtype=np.float64)
     c_mmax = np.array([p["mmax_mid"] for p in weichert_train], dtype=np.float64)
-    class_mu_mean = _rate_sm_from_params(c_lam, c_b, c_mmax)
-    class_sim_counts = rng.poisson(class_mu_mean[None, :], size=(n_sim, len(class_mu_mean)))
+    class_pt_mu = _rate_sm_from_params(c_lam, c_b, c_mmax)
+    class_pt_sim = rng.poisson(class_pt_mu[None, :], size=(n_sim, len(class_pt_mu)))
+    class_mu_mean = np.sum(class_lt_w[:, None] * class_lt_mu, axis=0)
 
     # 3. Spatially Uniform Homogeneous Poisson Null (total pre-2015 complete rate spread uniformly in space)
     tot_lam_null = float(np.sum(c_lam))
@@ -559,6 +599,7 @@ def evaluate_csep_prospective_forecasts(
         mu_ensemble: np.ndarray,
         obs_sm_vec: np.ndarray,
         obs_s_vec: np.ndarray,
+        mu_weights: np.ndarray | None = None,
     ) -> dict[str, Any]:
         n_obs = int(np.sum(obs_sm_vec))
         sim_tot = np.sum(sim_sm, axis=1)
@@ -568,18 +609,23 @@ def evaluate_csep_prospective_forecasts(
         delta_2 = float(np.mean(sim_tot <= n_obs))
         n_pass = bool(delta_1 >= 0.025 and delta_2 >= 0.025)
 
-        # Exact mixture log-score across space-magnitude cells: log( (1/M) sum_m Poisson(y_b | mu_{m,b}) )
+        # Exact mixture log-score across space-magnitude cells: log( sum_m w_m Poisson(y_b | mu_{m,b}) )
         if mu_ensemble.ndim == 1:
             mu_2d = mu_ensemble[None, :]
         else:
             mu_2d = mu_ensemble
+        if mu_weights is None:
+            w_arr = np.full(mu_2d.shape[0], 1.0 / float(mu_2d.shape[0]), dtype=np.float64)
+        else:
+            w_arr = np.asarray(mu_weights, dtype=np.float64)
+            w_arr = w_arr / np.sum(w_arr)
         # Cellwise mixture log-probability
         ll_mat = obs_sm_vec[None, :] * np.log(mu_2d) - mu_2d - special.gammaln(obs_sm_vec[None, :] + 1.0)
-        cell_log_probs = special.logsumexp(ll_mat, axis=0) - np.log(mu_2d.shape[0])
+        cell_log_probs = special.logsumexp(ll_mat + np.log(np.maximum(w_arr, 1e-300))[:, None], axis=0)
         joint_log_score = float(np.sum(cell_log_probs))
 
-        # CSEP L-test quantile gamma_L = P(L_sim <= L_obs) under mean rate intensity
-        mean_mu = np.mean(mu_2d, axis=0)
+        # CSEP L-test quantile gamma_L = P(L_sim <= L_obs) under weighted mean rate intensity
+        mean_mu = np.sum(w_arr[:, None] * mu_2d, axis=0)
         l_obs = float(np.sum(obs_sm_vec * np.log(mean_mu) - mean_mu - special.gammaln(obs_sm_vec + 1.0)))
         l_sim = np.sum(sim_sm * np.log(mean_mu[None, :]) - mean_mu[None, :] - special.gammaln(sim_sm + 1.0), axis=1)
         gamma_l = float(np.mean(l_sim <= l_obs))
@@ -621,32 +667,61 @@ def evaluate_csep_prospective_forecasts(
             "_crps_spatial_cells": crps_sp_res["_cell_vals"],
         }
 
-    # Evaluate Target A: Declustered GK Mainshocks (2015-2025)
+    # Evaluate Target A (Catalog-Matched for Declustered Poisson Models): Declustered GK Mainshocks (2015-2025)
     res_bayes_gk = _score_forecast(bayes_sim_counts, bayes_mu_draws, obs_gk_sm, obs_gk_s)
-    res_class_gk = _score_forecast(class_sim_counts, class_mu_mean, obs_gk_sm, obs_gk_s)
+    res_class_lt_gk = _score_forecast(class_lt_sim, class_lt_mu, obs_gk_sm, obs_gk_s, mu_weights=class_lt_w)
+    res_class_pt_gk = _score_forecast(class_pt_sim, class_pt_mu, obs_gk_sm, obs_gk_s)
+    res_class_raw_gk = _score_forecast(class_raw_sim, class_raw_mu, obs_gk_sm, obs_gk_s, mu_weights=class_raw_w)
     res_unif_gk = _score_forecast(unif_sim_counts, unif_mu, obs_gk_sm, obs_gk_s)
 
-    # Evaluate Target B: Full Undeclustered Catalog (2015-2025, includes Gorkha & Dingri aftershocks!)
+    # Evaluate Target B: Full Undeclustered Catalog (Catalog-Matched for ETAS; Stress Test for Stationary Poisson)
     etas_chunk_mu = np.array(
         [np.maximum(np.mean(etas_sim_counts[k * 50 : (k + 1) * 50], axis=0), 0.10 * class_mu_mean) for k in range(max(1, n_sim // 50))]
     )
     res_etas_full = _score_forecast(etas_sim_counts, etas_chunk_mu, obs_full_sm, obs_full_s)
     res_bayes_pois_full = _score_forecast(bayes_sim_counts, bayes_mu_draws, obs_full_sm, obs_full_s)
-    res_class_full = _score_forecast(class_sim_counts, class_mu_mean, obs_full_sm, obs_full_s)
+    res_class_lt_full = _score_forecast(class_lt_sim, class_lt_mu, obs_full_sm, obs_full_s, mu_weights=class_lt_w)
+    res_class_pt_full = _score_forecast(class_pt_sim, class_pt_mu, obs_full_sm, obs_full_s)
 
     # Pairwise CSEP T-test, W-test, bootstrap IG CIs, total nats, and paired CRPS comparisons
-    comp_bayes_vs_class_gk = csep_paired_comparison(
+    comp_bayes_vs_class_lt_gk = csep_paired_comparison(
         res_bayes_gk["_cell_log_probs"],
-        res_class_gk["_cell_log_probs"],
+        res_class_lt_gk["_cell_log_probs"],
         res_bayes_gk["_mean_mu"],
-        res_class_gk["_mean_mu"],
+        res_class_lt_gk["_mean_mu"],
         ev_bins_gk,
         res_bayes_gk["_crps_spatial_cells"],
-        res_class_gk["_crps_spatial_cells"],
+        res_class_lt_gk["_crps_spatial_cells"],
         n_spatial,
         n_m,
         n_boot=5000,
         seed=seed + 801,
+    )
+    comp_bayes_vs_class_pt_gk = csep_paired_comparison(
+        res_bayes_gk["_cell_log_probs"],
+        res_class_pt_gk["_cell_log_probs"],
+        res_bayes_gk["_mean_mu"],
+        res_class_pt_gk["_mean_mu"],
+        ev_bins_gk,
+        res_bayes_gk["_crps_spatial_cells"],
+        res_class_pt_gk["_crps_spatial_cells"],
+        n_spatial,
+        n_m,
+        n_boot=5000,
+        seed=seed + 805,
+    )
+    comp_bayes_vs_class_raw_gk = csep_paired_comparison(
+        res_bayes_gk["_cell_log_probs"],
+        res_class_raw_gk["_cell_log_probs"],
+        res_bayes_gk["_mean_mu"],
+        res_class_raw_gk["_mean_mu"],
+        ev_bins_gk,
+        res_bayes_gk["_crps_spatial_cells"],
+        res_class_raw_gk["_crps_spatial_cells"],
+        n_spatial,
+        n_m,
+        n_boot=5000,
+        seed=seed + 806,
     )
     comp_bayes_vs_unif_gk = csep_paired_comparison(
         res_bayes_gk["_cell_log_probs"],
@@ -676,43 +751,54 @@ def evaluate_csep_prospective_forecasts(
     )
     comp_etas_vs_class_full = csep_paired_comparison(
         res_etas_full["_cell_log_probs"],
-        res_class_full["_cell_log_probs"],
+        res_class_lt_full["_cell_log_probs"],
         res_etas_full["_mean_mu"],
-        res_class_full["_mean_mu"],
+        res_class_lt_full["_mean_mu"],
         ev_bins_full,
         res_etas_full["_crps_spatial_cells"],
-        res_class_full["_crps_spatial_cells"],
+        res_class_lt_full["_crps_spatial_cells"],
         n_spatial,
         n_m,
         n_boot=5000,
         seed=seed + 804,
     )
 
-    for d in [res_bayes_gk, res_class_gk, res_unif_gk, res_etas_full, res_bayes_pois_full, res_class_full]:
+    for d in [
+        res_bayes_gk,
+        res_class_lt_gk,
+        res_class_pt_gk,
+        res_class_raw_gk,
+        res_unif_gk,
+        res_etas_full,
+        res_bayes_pois_full,
+        res_class_lt_full,
+        res_class_pt_full,
+    ]:
         d.pop("_cell_log_probs", None)
         d.pop("_mean_mu", None)
         d.pop("_crps_spatial_cells", None)
 
-    ig_bayes_vs_class_gk = comp_bayes_vs_class_gk["ig_mixture_bits_per_event"]
+    ig_bayes_vs_class_gk = comp_bayes_vs_class_lt_gk["ig_mixture_bits_per_event"]
     ig_bayes_vs_unif_gk = comp_bayes_vs_unif_gk["ig_mixture_bits_per_event"]
 
     h2_check = {
         "ig_bayes_vs_classical_bits_per_event": ig_bayes_vs_class_gk,
-        "ig_bayes_vs_classical_total_nats": comp_bayes_vs_class_gk["total_gain_nats"],
+        "ig_bayes_vs_classical_total_nats": comp_bayes_vs_class_lt_gk["total_gain_nats"],
+        "ig_bayes_vs_classical_point_bits_per_event": comp_bayes_vs_class_pt_gk["ig_mixture_bits_per_event"],
         "ig_bayes_vs_uniform_bits_per_event": ig_bayes_vs_unif_gk,
         "ig_bayes_vs_uniform_total_nats": comp_bayes_vs_unif_gk["total_gain_nats"],
-        "crps_bayes_lt_classical_declustered": bool(res_bayes_gk["crps_spatial"] < res_class_gk["crps_spatial"]),
-        "bayes_vs_classical_ig_significant_0p05": comp_bayes_vs_class_gk["ig_statistically_significant_0p05"],
-        "bayes_vs_classical_crps_significant_0p05": comp_bayes_vs_class_gk["crps_statistically_significant_0p05"],
+        "crps_bayes_lt_classical_declustered": bool(res_bayes_gk["crps_spatial"] < res_class_lt_gk["crps_spatial"]),
+        "bayes_vs_classical_ig_significant_0p05": comp_bayes_vs_class_lt_gk["ig_statistically_significant_0p05"],
+        "bayes_vs_classical_crps_significant_0p05": comp_bayes_vs_class_lt_gk["crps_statistically_significant_0p05"],
         "H2a_supported": bool(
-            comp_bayes_vs_class_gk["ig_statistically_significant_0p05"]
+            comp_bayes_vs_class_lt_gk["ig_statistically_significant_0p05"]
             and ig_bayes_vs_class_gk > 0.0
-            and res_bayes_gk["crps_spatial"] < res_class_gk["crps_spatial"]
-            and comp_bayes_vs_class_gk["crps_statistically_significant_0p05"]
+            and res_bayes_gk["crps_spatial"] < res_class_lt_gk["crps_spatial"]
+            and comp_bayes_vs_class_lt_gk["crps_statistically_significant_0p05"]
         ),
         "H2b_supported": bool(
             (res_bayes_gk["N_test_pass"] and res_bayes_gk["S_test_pass"])
-            or (res_bayes_gk["N_test_delta1"] >= res_class_gk["N_test_delta1"])
+            or (res_bayes_gk["N_test_delta1"] >= res_class_lt_gk["N_test_delta1"])
         ),
         "etas_beats_poisson_on_full_catalog": bool(
             res_etas_full["joint_log_score"] > res_bayes_pois_full["joint_log_score"]
@@ -726,16 +812,21 @@ def evaluate_csep_prospective_forecasts(
         "test_window": f"{test_start_year}-{test_end_year}",
         "declustered_mainshock_evaluation": {
             "bayesian_hierarchical": res_bayes_gk,
-            "classical_logic_tree": res_class_gk,
+            "classical_logic_tree": res_class_lt_gk,
+            "classical_point_mean": res_class_pt_gk,
+            "classical_logic_tree_uncorrected": res_class_raw_gk,
             "uniform_poisson_null": res_unif_gk,
         },
         "full_undeclustered_evaluation": {
             "bayesian_etas": res_etas_full,
             "bayesian_stationary_poisson": res_bayes_pois_full,
-            "classical_stationary_poisson": res_class_full,
+            "classical_stationary_poisson": res_class_lt_full,
+            "classical_point_stationary_poisson": res_class_pt_full,
         },
         "paired_csep_comparisons": {
-            "bayes_vs_classical_declustered": comp_bayes_vs_class_gk,
+            "bayes_vs_classical_declustered": comp_bayes_vs_class_lt_gk,
+            "bayes_vs_classical_point_declustered": comp_bayes_vs_class_pt_gk,
+            "bayes_vs_classical_uncorrected_declustered": comp_bayes_vs_class_raw_gk,
             "bayes_vs_uniform_declustered": comp_bayes_vs_unif_gk,
             "etas_vs_bayes_poisson_full": comp_etas_vs_pois_full,
             "etas_vs_classical_poisson_full": comp_etas_vs_class_full,
