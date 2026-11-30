@@ -178,3 +178,20 @@ This living engineering and scientific audit log records the gate verification s
   - `(d) Full Model (+ Random Mmax)`: `-262.8 +/- 33.8` (`+108.4 +/- 45.1` vs 0; random $M_{\max}$ effect `d-c`: `-3.2 +/- 5.2`).
   - **Finding:** Essentially the entire `+108` to `+111` in-sample ELPD gain comes from replacing deterministic step $M_c$ with smooth Ogata-Katsura completeness, NOT from hierarchical pooling or random $M_{\max}$.
 - **Checks:** `audit_numbers --strict-zero-literals`: `459` macros (`504` verified numbers), `0` unmatched macros, `0` unmatched table numbers, `0` literals, `0` em-dashes.
+
+
+---
+
+## Revision Phase 4: Sensitivity Analysis (Geometry Sweep, S1/ST Separation, H1b Noise Floor, Expanded 7-GMM & Dirichlet Sensitivity)
+- **Status:** PASSED (Gate Verified - Awaiting Co-Author Go-Ahead for Phase 5)
+- **Literature Verification:**
+  - `Chiou & Youngs (2014)` (`CY14`, NGA-West2 crustal), *Earthquake Spectra* 30(3), 1117-1153, DOI `10.1193/072813EQS219M` (verified via live `doi.org`).
+  - `Parker et al. (2022)` (`P22`, NGA-Subduction global interface/slab), *Earthquake Spectra* 38(1), 456-493, DOI `10.1177/87552930211034889` (verified via live `doi.org`).
+- **Sobol Geometry-Range Sweep & 500-Resample Bootstrap CIs (`sobol_analysis.py`, `table3_sobol_indices.tex`, `table_sobol_sensitivity.tex`):**
+  - Replaced invalid sum-of-$S_T$ variance-share phrasing with non-overlapping first-order variance shares $S_{1,\mathrm{GMM}} + S_{1,b} + S_{1,M_c} \in [0.045, 0.314]$ ($\le 0.70$, H1a refuted under baseline 4-GMM Dirichlet ensemble).
+  - Swept MHT geometry shift across $\delta\phi \in \{\pm 0.15^\circ, \pm 0.30^\circ, \pm 0.50^\circ\}$: `zone_geom` remains dominant at 475-yr PGA across all 4 sites even at $\pm 0.15^\circ$ (Kathmandu $S_T = 0.757 \pm 0.110$ at $0.15^\circ$, $0.759 \pm 0.059$ at $0.30^\circ$, $0.720 \pm 0.104$ at $0.50^\circ$).
+- **H1b Bootstrap Noise-Floor Re-Evaluation:**
+  - $\Delta S_{T,M_{\max}} = S_{T,M_{\max}}(\mathrm{Sa}(1.0\mathrm{s}), 2475) - S_{T,M_{\max}}(\mathrm{PGA}, 475)$ technically exceeds the 95% bootstrap noise floor at 3 of 4 sites (Kathmandu `+0.0013` vs `0.0002`, Pokhara `+0.0028` vs `0.0004`, Biratnagar `+0.0018` vs `0.0002`), yet is practically negligible (`<0.3%` of total variance), and at Dhangadhi (`+0.0608`) falls below the noise floor (`0.0628`). Re-framed candidly in text.
+- **Expanded 7-GMM Suite (`ASK14, BSSA14, CB14, CY14, AGA16, Z06, P22`) & Dirichlet Prior Sensitivity:**
+  - **Low GMM share does NOT survive:** At Kathmandu 475-yr PGA, GMM $S_T$ rises from `0.297 +/- 0.029` (4-GMM baseline, scale `1.0`) to `0.463 +/- 0.086` (7-GMM, scale `1.0`), `0.632 +/- 0.114` (7-GMM diffuse Dirichlet, scale `0.25`, overtaking `zone_geom = 0.577`), and `0.849 +/- 0.219` ($S_1 = 0.517$, 7-GMM discrete single-model logic-tree selection, overtaking `zone_geom = 0.406` at PGA and overtaking $b$-value `0.545 vs 0.380` at 2475-yr $\mathrm{Sa}(1.0\mathrm{s})$), whereas concentrated Dirichlet (scale `4.0`) suppresses GMM $S_T$ to `0.169 +/- 0.042`.
+- **Checks:** `audit_numbers --strict-zero-literals`: `486` macros (`546` verified numbers), `0` unmatched, `0` literals, `0` em-dashes. `pytest`: `17/17`.

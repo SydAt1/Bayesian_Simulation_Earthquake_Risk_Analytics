@@ -621,6 +621,8 @@ def generate_latex_tables_and_macros(
     ab_dhg = p5["uncertainty_ablations"]["Dhangadhi"]
     sens = p5["sensitivity_analyses"]
     sob = p4["sobol_decomposition"]["sites"]
+    sob_h1 = p4["sobol_decomposition"]["hypothesis_H1_check"]
+    sob_sw = p4["sobol_sensitivity_sweeps"]
     sob_r = drv["sobol_summary_ranges"]
 
     hist = mc["historical_events"]
@@ -932,10 +934,17 @@ def generate_latex_tables_and_macros(
         f"\\newcommand{{\\DhgBPTRelShift}}{{{100.0 * p4['clustering_vs_poisson']['Dhangadhi']['bpt_vs_poisson_rel_diff_475']:+.1f}\\%}}",
         f"\\newcommand{{\\KtmBPTRelShift}}{{{100.0 * p4['clustering_vs_poisson']['Kathmandu']['bpt_vs_poisson_rel_diff_475']:+.1f}\\%}}",
         f"\\newcommand{{\\ShortHorizonMinYr}}{{{gates['short_horizon_min_yr']}}}",
-        # Sobol variance attribution
+        # Sobol variance attribution & Phase 4 geometry/GMM sensitivity sweeps
         f"\\newcommand{{\\NSobolGroups}}{{{sob_r['n_factors']}}}",
         f"\\newcommand{{\\GeomShiftDeg}}{{{gates['geom_shift_deg']:.2f}}}",
         f"\\newcommand{{\\GeomShiftKm}}{{{gates['geom_shift_km']}}}",
+        f"\\newcommand{{\\GeomShiftMinDeg}}{{{gates['geom_shift_sweep_deg'][0]:.2f}}}",
+        f"\\newcommand{{\\GeomShiftMaxDeg}}{{{gates['geom_shift_sweep_deg'][2]:.2f}}}",
+        f"\\newcommand{{\\GeomShiftMinKm}}{{{gates['geom_shift_min_km']}}}",
+        f"\\newcommand{{\\NGMMsExpanded}}{{{gates['n_gmms_expanded']}}}",
+        f"\\newcommand{{\\DirScaleLow}}{{{gates['dirichlet_scales'][0]:.2f}}}",
+        f"\\newcommand{{\\DirScaleHigh}}{{{gates['dirichlet_scales'][2]:.1f}}}",
+        f"\\newcommand{{\\SobolBootN}}{{{gates['sobol_boot_resamples']}}}",
         f"\\newcommand{{\\SobolBaseN}}{{{cfg['simulation']['sobol_base_n']:,}}}",
         f"\\newcommand{{\\NSobolEvals}}{{{p4['sobol_decomposition']['n_evaluations']:,}}}",
         f"\\newcommand{{\\HOneThresh}}{{{gates['h1a_threshold']:.2f}}}",
@@ -944,21 +953,41 @@ def generate_latex_tables_and_macros(
         f"\\newcommand{{\\HOneSumMax}}{{{sob_r['h1a_sum_min_max'][1]:.3f}}}",
         f"\\newcommand{{\\SobolGeomMin}}{{{sob_r['geom_pga475_min_max'][0]:.3f}}}",
         f"\\newcommand{{\\SobolGeomMax}}{{{sob_r['geom_pga475_min_max'][1]:.3f}}}",
-        f"\\newcommand{{\\SobolGeomKtm}}{{{sob['Kathmandu']['PGA_475']['ST']['zone_geom']:.3f}}}",
-        f"\\newcommand{{\\SobolGeomPok}}{{{sob['Pokhara']['PGA_475']['ST']['zone_geom']:.3f}}}",
-        f"\\newcommand{{\\SobolGeomBir}}{{{sob['Biratnagar']['PGA_475']['ST']['zone_geom']:.3f}}}",
-        f"\\newcommand{{\\SobolGeomDhg}}{{{sob['Dhangadhi']['PGA_475']['ST']['zone_geom']:.3f}}}",
-        f"\\newcommand{{\\SobolGmmKtm}}{{{sob['Kathmandu']['PGA_475']['ST']['GMM_choice']:.3f}}}",
-        f"\\newcommand{{\\SobolGmmDhg}}{{{sob['Dhangadhi']['PGA_475']['ST']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomSOneMin}}{{{sob_r['geom_pga475_s1_min_max'][0]:.3f}}}",
+        f"\\newcommand{{\\SobolGeomSOneMax}}{{{sob_r['geom_pga475_s1_min_max'][1]:.3f}}}",
+        f"\\newcommand{{\\SobolGeomKtm}}{{{sob['Kathmandu']['PGA_475']['ST']['zone_geom']:.3f} \\pm {sob['Kathmandu']['PGA_475']['ST_conf']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomPok}}{{{sob['Pokhara']['PGA_475']['ST']['zone_geom']:.3f} \\pm {sob['Pokhara']['PGA_475']['ST_conf']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomBir}}{{{sob['Biratnagar']['PGA_475']['ST']['zone_geom']:.3f} \\pm {sob['Biratnagar']['PGA_475']['ST_conf']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomDhg}}{{{sob['Dhangadhi']['PGA_475']['ST']['zone_geom']:.3f} \\pm {sob['Dhangadhi']['PGA_475']['ST_conf']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmKtm}}{{{sob['Kathmandu']['PGA_475']['ST']['GMM_choice']:.3f} \\pm {sob['Kathmandu']['PGA_475']['ST_conf']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmKtmSOne}}{{{sob['Kathmandu']['PGA_475']['S1']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmDhg}}{{{sob['Dhangadhi']['PGA_475']['ST']['GMM_choice']:.3f} \\pm {sob['Dhangadhi']['PGA_475']['ST_conf']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomKtmFifteen}}{{{sob_sw['geometry_range_sweep']['shift_0p15deg']['sites']['Kathmandu']['PGA_475']['ST']['zone_geom']:.3f} \\pm {sob_sw['geometry_range_sweep']['shift_0p15deg']['sites']['Kathmandu']['PGA_475']['ST_conf']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomKtmFifty}}{{{sob_sw['geometry_range_sweep']['shift_0p50deg']['sites']['Kathmandu']['PGA_475']['ST']['zone_geom']:.3f} \\pm {sob_sw['geometry_range_sweep']['shift_0p50deg']['sites']['Kathmandu']['PGA_475']['ST_conf']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmSevenBaseKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_dirichlet_1p0']['sites']['Kathmandu']['PGA_475']['ST']['GMM_choice']:.3f} \\pm {sob_sw['gmm_and_dirichlet_sweep']['7gmm_dirichlet_1p0']['sites']['Kathmandu']['PGA_475']['ST_conf']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmSevenDiffKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_dirichlet_0p25']['sites']['Kathmandu']['PGA_475']['ST']['GMM_choice']:.3f} \\pm {sob_sw['gmm_and_dirichlet_sweep']['7gmm_dirichlet_0p25']['sites']['Kathmandu']['PGA_475']['ST_conf']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomSevenDiffKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_dirichlet_0p25']['sites']['Kathmandu']['PGA_475']['ST']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmSevenConcKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_dirichlet_4p0']['sites']['Kathmandu']['PGA_475']['ST']['GMM_choice']:.3f} \\pm {sob_sw['gmm_and_dirichlet_sweep']['7gmm_dirichlet_4p0']['sites']['Kathmandu']['PGA_475']['ST_conf']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmSevenDiscKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_discrete_branch']['sites']['Kathmandu']['PGA_475']['ST']['GMM_choice']:.3f} \\pm {sob_sw['gmm_and_dirichlet_sweep']['7gmm_discrete_branch']['sites']['Kathmandu']['PGA_475']['ST_conf']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmSevenDiscKtmSOne}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_discrete_branch']['sites']['Kathmandu']['PGA_475']['S1']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolGeomSevenDiscKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_discrete_branch']['sites']['Kathmandu']['PGA_475']['ST']['zone_geom']:.3f}}}",
+        f"\\newcommand{{\\SobolGmmSevenDiscSaKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_discrete_branch']['sites']['Kathmandu']['Sa1p0_2475']['ST']['GMM_choice']:.3f}}}",
+        f"\\newcommand{{\\SobolBSevenDiscSaKtm}}{{{sob_sw['gmm_and_dirichlet_sweep']['7gmm_discrete_branch']['sites']['Kathmandu']['Sa1p0_2475']['ST']['b_value']:.3f}}}",
         f"\\newcommand{{\\NSitesBDom}}{{{sob_r['n_sites_b_dominant_sa1_2475']}}}",
         f"\\newcommand{{\\SobolBDomMin}}{{{sob_r['b_sa1_2475_dominant_min_max'][0]:.3f}}}",
         f"\\newcommand{{\\SobolBDomMax}}{{{sob_r['b_sa1_2475_dominant_min_max'][1]:.3f}}}",
-        f"\\newcommand{{\\SobolBKtmSa}}{{{sob['Kathmandu']['Sa1p0_2475']['ST']['b_value']:.3f}}}",
-        f"\\newcommand{{\\SobolBPokSa}}{{{sob['Pokhara']['Sa1p0_2475']['ST']['b_value']:.3f}}}",
-        f"\\newcommand{{\\SobolBDhgSa}}{{{sob['Dhangadhi']['Sa1p0_2475']['ST']['b_value']:.3f}}}",
+        f"\\newcommand{{\\SobolBKtmSa}}{{{sob['Kathmandu']['Sa1p0_2475']['ST']['b_value']:.3f} \\pm {sob['Kathmandu']['Sa1p0_2475']['ST_conf']['b_value']:.3f}}}",
+        f"\\newcommand{{\\SobolBPokSa}}{{{sob['Pokhara']['Sa1p0_2475']['ST']['b_value']:.3f} \\pm {sob['Pokhara']['Sa1p0_2475']['ST_conf']['b_value']:.3f}}}",
+        f"\\newcommand{{\\SobolBDhgSa}}{{{sob['Dhangadhi']['Sa1p0_2475']['ST']['b_value']:.3f} \\pm {sob['Dhangadhi']['Sa1p0_2475']['ST_conf']['b_value']:.3f}}}",
         f"\\newcommand{{\\SobolMmaxPgaMax}}{{{sob_r['mmax_pga475_max']:.4f}}}",
         f"\\newcommand{{\\SobolMmaxSaMin}}{{{sob_r['mmax_sa1_2475_min_max'][0]:.4f}}}",
         f"\\newcommand{{\\SobolMmaxSaMax}}{{{sob_r['mmax_sa1_2475_min_max'][1]:.4f}}}",
+        f"\\newcommand{{\\HOneBDeltaKtm}}{{{sob_h1['H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475']['Kathmandu']:+.4f}}}",
+        f"\\newcommand{{\\HOneBNoiseKtm}}{{{sob_h1['H1b_Mmax_ST_noise_floor_95']['Kathmandu']:.4f}}}",
+        f"\\newcommand{{\\HOneBDeltaPok}}{{{sob_h1['H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475']['Pokhara']:+.4f}}}",
+        f"\\newcommand{{\\HOneBDeltaDhg}}{{{sob_h1['H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475']['Dhangadhi']:+.4f}}}",
+        f"\\newcommand{{\\HOneBNoiseDhg}}{{{sob_h1['H1b_Mmax_ST_noise_floor_95']['Dhangadhi']:.4f}}}",
+        f"\\newcommand{{\\HOneBNSitesPass}}{{{sob_h1['H1b_n_sites_exceeding_noise_floor']}}}",
         # Validation, PSIS-LOO, PPC, CSEP
         f"\\newcommand{{\\TrainStartYr}}{{{cat_c['start_year']}}}",
         f"\\newcommand{{\\TrainEndYr}}{{{cfg['catalog']['train_end_year']}}}",
@@ -1238,33 +1267,97 @@ def generate_latex_tables_and_macros(
     (tab_dir / "table2_site_hazard.tex").write_text("\n".join(t2) + "\n", encoding="utf-8")
 
     # -------------------------------------------------------------------------
-    # TABLE 3: Global Sobol Variance Decomposition Indices (ST and S1)
+    # TABLE 3: Global Sobol Variance Decomposition Indices (ST and S1 +/- 95% Boot CI)
     # -------------------------------------------------------------------------
     t3 = [
         banner,
         "\\begin{table}[htbp]",
         "\\centering",
-        f"\\caption{{Saltelli--Jansen total-order Sobol sensitivity indices $S_{{T,i}}$ (with first-order $S_{{1,i}}$ in parentheses for dominant terms) across epistemic uncertainty sources ($N = {p4['sobol_decomposition']['n_evaluations']:,}$ evaluations per site), demonstrating the regime shift from MHT boundary geometry + GMM dominance at short-period PGA to $b$-value dominance at $\\mathrm{{Sa}}(1.0\\,\\mathrm{{s}})$ (RQ1).}}",
+        f"\\caption{{Saltelli--Jansen first-order ($S_{{1,i}}$) and total-order ($S_{{T,i}}$) Sobol sensitivity indices with 95\\% bootstrap confidence half-widths ($N = {p4['sobol_decomposition']['n_evaluations']:,}$ evaluations per site, {gates['sobol_boot_resamples']} resamples; baseline 4-GMM Dirichlet ensemble at $\\delta\\phi \\in [-0.30^\\circ, +0.30^\\circ]$). First-order indices $S_{{1,i}}$ represent non-overlapping main-effect variance shares ($\\sum_i S_{{1,i}} \\leq 1$); total-order indices $S_{{T,i}}$ include interactions and are not summed as variance shares.}}",
         "\\label{tab:sobol}",
-        "\\small",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{llcccccc}",
         "\\toprule",
-        "\\textbf{Site} & \\textbf{Metric} & \\textbf{$M_c$} & \\textbf{$b$-value} & \\textbf{$\\lambda$ rate} & \\textbf{$M_{\\max}$} & \\textbf{Zone Geom.} & \\textbf{GMM Choice} \\\\",
+        "\\textbf{Site} & \\textbf{Metric (Index)} & \\textbf{$M_c$} & \\textbf{$b$-value} & \\textbf{$\\lambda$ rate} & \\textbf{$M_{\\max}$} & \\textbf{Zone Geom.} & \\textbf{GMM Choice} \\\\",
         "\\midrule",
     ]
     for sname in ["Kathmandu", "Pokhara", "Biratnagar", "Dhangadhi"]:
-        for mkey, mlbl in [("PGA_475", "475-yr PGA"), ("PGA_2475", "2475-yr PGA"), ("Sa1p0_475", "475-yr Sa(1.0s)"), ("Sa1p0_2475", "2475-yr Sa(1.0s)")]:
+        for mkey, mlbl in [("PGA_475", "475-yr PGA"), ("Sa1p0_2475", "2475-yr Sa(1.0s)")]:
             st = sob[sname][mkey]["ST"]
+            stc = sob[sname][mkey]["ST_conf"]
             s1 = sob[sname][mkey]["S1"]
+            s1c = sob[sname][mkey]["S1_conf"]
             t3.append(
-                f"{sname} & {mlbl} & {st['Mc']:.3f} & {st['b_value']:.3f} ({s1['b_value']:.2f}) & "
-                f"{st['lambda_rate']:.3f} & {st['Mmax']:.4f} & {st['zone_geom']:.3f} ({s1['zone_geom']:.2f}) & "
-                f"{st['GMM_choice']:.3f} ({s1['GMM_choice']:.2f}) \\\\"
+                f"{sname} & {mlbl} ($S_1$) & ${s1['Mc']:.3f}\\pm{s1c['Mc']:.3f}$ & ${s1['b_value']:.3f}\\pm{s1c['b_value']:.3f}$ & "
+                f"${s1['lambda_rate']:.3f}\\pm{s1c['lambda_rate']:.3f}$ & ${s1['Mmax']:.4f}\\pm{s1c['Mmax']:.4f}$ & "
+                f"${s1['zone_geom']:.3f}\\pm{s1c['zone_geom']:.3f}$ & ${s1['GMM_choice']:.3f}\\pm{s1c['GMM_choice']:.3f}$ \\\\"
+            )
+            t3.append(
+                f" & {mlbl} ($S_T$) & ${st['Mc']:.3f}\\pm{stc['Mc']:.3f}$ & ${st['b_value']:.3f}\\pm{stc['b_value']:.3f}$ & "
+                f"${st['lambda_rate']:.3f}\\pm{stc['lambda_rate']:.3f}$ & ${st['Mmax']:.4f}\\pm{stc['Mmax']:.4f}$ & "
+                f"${st['zone_geom']:.3f}\\pm{stc['zone_geom']:.3f}$ & ${st['GMM_choice']:.3f}\\pm{stc['GMM_choice']:.3f}$ \\\\"
             )
         if sname != "Dhangadhi":
             t3.append("\\midrule")
-    t3.extend(["\\bottomrule", "\\end{tabular}", "\\end{table}"])
+    t3.extend(["\\bottomrule", "\\end{tabular}%", "}", "\\end{table}"])
     (tab_dir / "table3_sobol_indices.tex").write_text("\n".join(t3) + "\n", encoding="utf-8")
+
+    # -------------------------------------------------------------------------
+    # TABLE SOBOL SENSITIVITY: Geometry Range Sweep & Expanded 7-GMM / Dirichlet Sensitivity
+    # -------------------------------------------------------------------------
+    ts = [
+        banner,
+        "\\begin{table}[htbp]",
+        "\\centering",
+        "\\caption{Sensitivity of global Sobol indices ($S_T \\pm 95\\%$ bootstrap CI, with $S_1$ in parentheses) to MHT geometry perturbation range ($\\delta\\phi \\in \\{\\pm 0.15^\\circ, \\pm 0.30^\\circ, \\pm 0.50^\\circ\\}$; Panel A) and to expanding the GMM suite from 4 to 7 Himalayan-appropriate models (adding CY14, Z06, and P22) under varying Dirichlet concentrations and discrete single-model selection (Panel B).}",
+        "\\label{tab:sobol_sens}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{lcccc}",
+        "\\toprule",
+        "\\multicolumn{5}{l}{\\textit{Panel A: Geometry Perturbation Range Sweep on 475-yr PGA (4-GMM Baseline Dirichlet, scale $= 1.0$)}} \\\\",
+        "\\textbf{Geometry Range ($\\delta\\phi$)} & \\textbf{Kathmandu Geom.\\ / GMM $S_T$} & \\textbf{Pokhara Geom.\\ / GMM $S_T$} & \\textbf{Biratnagar Geom.\\ / GMM $S_T$} & \\textbf{Dhangadhi Geom.\\ / GMM $S_T$} \\\\",
+        "\\midrule",
+    ]
+    for gkey, glbl in [
+        ("shift_0p15deg", "$\\pm 0.15^\\circ$ ($\\sim 17$ km)"),
+        ("shift_0p30deg", "$\\pm 0.30^\\circ$ ($\\sim 33$ km, Ref.)"),
+        ("shift_0p50deg", "$\\pm 0.50^\\circ$ ($\\sim 56$ km)"),
+    ]:
+        gr = sob_sw["geometry_range_sweep"][gkey]["sites"]
+        cols = []
+        for sn in ["Kathmandu", "Pokhara", "Biratnagar", "Dhangadhi"]:
+            m = gr[sn]["PGA_475"]
+            cols.append(
+                f"${m['ST']['zone_geom']:.3f}\\pm{m['ST_conf']['zone_geom']:.3f}$ / ${m['ST']['GMM_choice']:.3f}\\pm{m['ST_conf']['GMM_choice']:.3f}$"
+            )
+        ts.append(f"{glbl} & " + " & ".join(cols) + " \\\\")
+    ts.extend(
+        [
+            "\\midrule",
+            "\\multicolumn{5}{l}{\\textit{Panel B: Expanded 7-GMM Suite (ASK14, BSSA14, CB14, CY14, AGA16, Z06, P22) \\& Dirichlet Prior Sensitivity ($\\delta\\phi = \\pm 0.30^\\circ$)}} \\\\",
+            "\\textbf{GMM Suite \\& Weight Prior} & \\textbf{KTM 475-yr GMM $S_T$ ($S_1$)} & \\textbf{KTM 475-yr Geom.\\ $S_T$} & \\textbf{DHG 475-yr GMM / Geom.\\ $S_T$} & \\textbf{KTM 2475-yr Sa(1.0s) $b$ / GMM $S_T$} \\\\",
+            "\\midrule",
+        ]
+    )
+    for gkey, glbl in [
+        ("4gmm_dirichlet_1p0", "4-GMM Baseline (Dirichlet scale 1.0)"),
+        ("7gmm_dirichlet_1p0", "7-GMM Expanded (Dirichlet scale 1.0)"),
+        ("7gmm_dirichlet_0p25", "7-GMM Diffuse Dirichlet (scale 0.25)"),
+        ("7gmm_dirichlet_4p0", "7-GMM Concentrated Dirichlet (scale 4.0)"),
+        ("7gmm_discrete_branch", "7-GMM Discrete Single-Model Selection"),
+    ]:
+        gr = sob_sw["gmm_and_dirichlet_sweep"][gkey]["sites"]
+        kp = gr["Kathmandu"]["PGA_475"]
+        dp = gr["Dhangadhi"]["PGA_475"]
+        ks = gr["Kathmandu"]["Sa1p0_2475"]
+        ts.append(
+            f"{glbl} & ${kp['ST']['GMM_choice']:.3f}\\pm{kp['ST_conf']['GMM_choice']:.3f}$ (${kp['S1']['GMM_choice']:.3f}$) & "
+            f"${kp['ST']['zone_geom']:.3f}\\pm{kp['ST_conf']['zone_geom']:.3f}$ & "
+            f"${dp['ST']['GMM_choice']:.3f}$ / ${dp['ST']['zone_geom']:.3f}$ & "
+            f"${ks['ST']['b_value']:.3f}$ / ${ks['ST']['GMM_choice']:.3f}$ \\\\"
+        )
+    ts.extend(["\\bottomrule", "\\end{tabular}%", "}", "\\end{table}"])
+    (tab_dir / "table_sobol_sensitivity.tex").write_text("\n".join(ts) + "\n", encoding="utf-8")
 
     # -------------------------------------------------------------------------
     # TABLE 4: Prospective CSEP Validation (2015-2025) & PSIS-LOO-CV Comparison

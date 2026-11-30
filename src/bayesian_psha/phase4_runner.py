@@ -22,7 +22,7 @@ from bayesian_psha.simulation import (
     simulate_etas_posterior_catalogs_hazard,
     simulate_joint_posterior_poisson_catalogs,
 )
-from bayesian_psha.sobol_analysis import run_global_sobol_decomposition
+from bayesian_psha.sobol_analysis import run_global_sobol_decomposition, run_sobol_sensitivity_sweeps
 from bayesian_psha.zones import load_tectonic_zones
 
 
@@ -427,7 +427,7 @@ def run_phase4(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
         pga2475_ci90_width=m2475_ci90w.reshape(shape_2d),
     )
 
-    # 4. Global Sobol Variance Decomposition (SALib)
+    # 4. Global Sobol Variance Decomposition (SALib) + Phase 4 Geometry & GMM/Dirichlet Sweeps
     sobol_n = int(cfg["simulation"]["sobol_base_n"])
     logger.info("Running Saltelli-Jansen Sobol variance decomposition (N_base=%d)...", sobol_n)
     sobol_res = run_global_sobol_decomposition(
@@ -440,6 +440,18 @@ def run_phase4(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
         post_mu_c_all,
         base_n=sobol_n,
         seed=seed + 900,
+    )
+    sobol_sweeps = run_sobol_sensitivity_sweeps(
+        sites_cfg,
+        zones,
+        iml_grid,
+        post_lam_all,
+        post_b_all,
+        post_mmax_all,
+        post_mu_c_all,
+        base_n=min(sobol_n, 512),
+        seed=seed + 900,
+        baseline_res=sobol_res,
     )
 
     summary = {
@@ -464,6 +476,7 @@ def run_phase4(cfg: dict[str, Any], logger: Any) -> dict[str, Any]:
             "pga475_cov_min_max": [round(float(np.min(m475_cov)), 4), round(float(np.max(m475_cov)), 4)],
         },
         "sobol_decomposition": sobol_res,
+        "sobol_sensitivity_sweeps": sobol_sweeps,
     }
     (res_dir / "phase4_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     logger.info(

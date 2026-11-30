@@ -2,32 +2,33 @@
 
 \begin{table}[htbp]
 \centering
-\caption{Saltelli--Jansen total-order Sobol sensitivity indices $S_{T,i}$ (with first-order $S_{1,i}$ in parentheses for dominant terms) across epistemic uncertainty sources ($N = 28,672$ evaluations per site), demonstrating the regime shift from MHT boundary geometry + GMM dominance at short-period PGA to $b$-value dominance at $\mathrm{Sa}(1.0\,\mathrm{s})$ (RQ1).}
+\caption{Saltelli--Jansen first-order ($S_{1,i}$) and total-order ($S_{T,i}$) Sobol sensitivity indices with 95\% bootstrap confidence half-widths ($N = 28,672$ evaluations per site, 500 resamples; baseline 4-GMM Dirichlet ensemble at $\delta\phi \in [-0.30^\circ, +0.30^\circ]$). First-order indices $S_{1,i}$ represent non-overlapping main-effect variance shares ($\sum_i S_{1,i} \leq 1$); total-order indices $S_{T,i}$ include interactions and are not summed as variance shares.}
 \label{tab:sobol}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccccc}
 \toprule
-\textbf{Site} & \textbf{Metric} & \textbf{$M_c$} & \textbf{$b$-value} & \textbf{$\lambda$ rate} & \textbf{$M_{\max}$} & \textbf{Zone Geom.} & \textbf{GMM Choice} \\
+\textbf{Site} & \textbf{Metric (Index)} & \textbf{$M_c$} & \textbf{$b$-value} & \textbf{$\lambda$ rate} & \textbf{$M_{\max}$} & \textbf{Zone Geom.} & \textbf{GMM Choice} \\
 \midrule
-Kathmandu & 475-yr PGA & 0.013 & 0.017 (0.02) & 0.029 & 0.0000 & 0.759 (0.64) & 0.297 (0.16) \\
-Kathmandu & 2475-yr PGA & 0.006 & 0.042 (0.03) & 0.024 & 0.0000 & 0.823 (0.74) & 0.225 (0.12) \\
-Kathmandu & 475-yr Sa(1.0s) & 0.027 & 0.342 (0.35) & 0.100 & 0.0003 & 0.433 (0.37) & 0.166 (0.08) \\
-Kathmandu & 2475-yr Sa(1.0s) & 0.014 & 0.523 (0.53) & 0.079 & 0.0013 & 0.301 (0.26) & 0.126 (0.07) \\
+Kathmandu & 475-yr PGA ($S_1$) & $0.010\pm0.007$ & $0.020\pm0.008$ & $0.026\pm0.012$ & $0.0000\pm0.0002$ & $0.637\pm0.047$ & $0.158\pm0.036$ \\
+ & 475-yr PGA ($S_T$) & $0.013\pm0.001$ & $0.017\pm0.002$ & $0.029\pm0.003$ & $0.0000\pm0.0000$ & $0.759\pm0.059$ & $0.297\pm0.029$ \\
+Kathmandu & 2475-yr Sa(1.0s) ($S_1$) & $0.012\pm0.008$ & $0.530\pm0.051$ & $0.079\pm0.018$ & $0.0005\pm0.0020$ & $0.263\pm0.033$ & $0.070\pm0.024$ \\
+ & 2475-yr Sa(1.0s) ($S_T$) & $0.014\pm0.001$ & $0.523\pm0.034$ & $0.079\pm0.006$ & $0.0013\pm0.0002$ & $0.301\pm0.025$ & $0.126\pm0.013$ \\
 \midrule
-Pokhara & 475-yr PGA & 0.028 & 0.128 (0.12) & 0.080 & 0.0001 & 0.689 (0.62) & 0.166 (0.05) \\
-Pokhara & 2475-yr PGA & 0.013 & 0.208 (0.20) & 0.052 & 0.0004 & 0.641 (0.58) & 0.173 (0.06) \\
-Pokhara & 475-yr Sa(1.0s) & 0.028 & 0.659 (0.65) & 0.131 & 0.0008 & 0.117 (0.10) & 0.095 (0.07) \\
-Pokhara & 2475-yr Sa(1.0s) & 0.013 & 0.792 (0.78) & 0.090 & 0.0029 & 0.078 (0.06) & 0.053 (0.03) \\
+Pokhara & 475-yr PGA ($S_1$) & $0.024\pm0.009$ & $0.122\pm0.022$ & $0.075\pm0.017$ & $0.0003\pm0.0005$ & $0.621\pm0.043$ & $0.048\pm0.026$ \\
+ & 475-yr PGA ($S_T$) & $0.028\pm0.002$ & $0.128\pm0.011$ & $0.080\pm0.006$ & $0.0001\pm0.0000$ & $0.689\pm0.045$ & $0.166\pm0.016$ \\
+Pokhara & 2475-yr Sa(1.0s) ($S_1$) & $0.011\pm0.007$ & $0.782\pm0.064$ & $0.086\pm0.018$ & $0.0027\pm0.0033$ & $0.064\pm0.017$ & $0.030\pm0.015$ \\
+ & 2475-yr Sa(1.0s) ($S_T$) & $0.013\pm0.001$ & $0.792\pm0.047$ & $0.090\pm0.007$ & $0.0029\pm0.0004$ & $0.078\pm0.007$ & $0.053\pm0.004$ \\
 \midrule
-Biratnagar & 475-yr PGA & 0.006 & 0.017 (0.02) & 0.018 & 0.0000 & 0.927 (0.89) & 0.057 (0.02) \\
-Biratnagar & 2475-yr PGA & 0.004 & 0.030 (0.03) & 0.013 & 0.0001 & 0.918 (0.87) & 0.068 (0.03) \\
-Biratnagar & 475-yr Sa(1.0s) & 0.010 & 0.184 (0.17) & 0.048 & 0.0006 & 0.749 (0.73) & 0.024 (0.01) \\
-Biratnagar & 2475-yr Sa(1.0s) & 0.005 & 0.240 (0.22) & 0.036 & 0.0018 & 0.720 (0.69) & 0.021 (0.01) \\
+Biratnagar & 475-yr PGA ($S_1$) & $0.005\pm0.005$ & $0.016\pm0.009$ & $0.014\pm0.009$ & $0.0000\pm0.0003$ & $0.892\pm0.054$ & $0.025\pm0.016$ \\
+ & 475-yr PGA ($S_T$) & $0.006\pm0.001$ & $0.017\pm0.002$ & $0.018\pm0.002$ & $0.0000\pm0.0000$ & $0.927\pm0.054$ & $0.057\pm0.007$ \\
+Biratnagar & 2475-yr Sa(1.0s) ($S_1$) & $0.004\pm0.004$ & $0.225\pm0.036$ & $0.030\pm0.012$ & $0.0011\pm0.0025$ & $0.687\pm0.047$ & $0.007\pm0.010$ \\
+ & 2475-yr Sa(1.0s) ($S_T$) & $0.005\pm0.001$ & $0.240\pm0.019$ & $0.036\pm0.003$ & $0.0018\pm0.0002$ & $0.720\pm0.045$ & $0.021\pm0.003$ \\
 \midrule
-Dhangadhi & 475-yr PGA & 0.022 & 0.159 (0.17) & 0.052 & 0.0002 & 0.628 (0.56) & 0.226 (0.13) \\
-Dhangadhi & 2475-yr PGA & 0.011 & 0.245 (0.26) & 0.037 & 0.0011 & 0.538 (0.48) & 0.237 (0.15) \\
-Dhangadhi & 475-yr Sa(1.0s) & 0.024 & 0.751 (0.75) & 0.096 & 0.0010 & 0.101 (0.09) & 0.048 (0.03) \\
-Dhangadhi & 2475-yr Sa(1.0s) & 0.010 & 0.860 (0.84) & 0.080 & 0.0610 & 0.069 (0.05) & 0.071 (0.02) \\
+Dhangadhi & 475-yr PGA ($S_1$) & $0.019\pm0.009$ & $0.168\pm0.029$ & $0.052\pm0.015$ & $0.0000\pm0.0008$ & $0.556\pm0.042$ & $0.127\pm0.034$ \\
+ & 475-yr PGA ($S_T$) & $0.022\pm0.002$ & $0.159\pm0.013$ & $0.052\pm0.004$ & $0.0002\pm0.0000$ & $0.628\pm0.046$ & $0.226\pm0.019$ \\
+Dhangadhi & 2475-yr Sa(1.0s) ($S_1$) & $0.010\pm0.006$ & $0.836\pm0.070$ & $0.060\pm0.016$ & $0.0128\pm0.0120$ & $0.048\pm0.016$ & $0.023\pm0.013$ \\
+ & 2475-yr Sa(1.0s) ($S_T$) & $0.010\pm0.001$ & $0.860\pm0.044$ & $0.080\pm0.031$ & $0.0610\pm0.0628$ & $0.069\pm0.036$ & $0.071\pm0.055$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

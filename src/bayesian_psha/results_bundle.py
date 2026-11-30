@@ -148,6 +148,12 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
                     "h3a_shift_threshold": 0.10,
                     "geom_shift_deg": 0.30,
                     "geom_shift_km": 33,
+                    "geom_shift_sweep_deg": [0.15, 0.30, 0.50],
+                    "geom_shift_min_km": 17,
+                    "geom_shift_max_km": 56,
+                    "n_gmms_expanded": 7,
+                    "dirichlet_scales": [0.25, 1.0, 4.0],
+                    "sobol_boot_resamples": 500,
                     "prior_b_widen_factor": 3,
                     "mmax_sens_shift_mag": 0.35,
                     "ths_swarm_vmr": 1.8,
@@ -208,8 +214,9 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
 
         # Sobol ranges across sites
         sob_sites = p4["sobol_decomposition"]["sites"]
-        h1a_vals = list(p4["sobol_decomposition"]["hypothesis_H1_check"]["H1a_sum_GMM_b_Mc_PGA475"].values())
+        h1a_vals = list(p4["sobol_decomposition"]["hypothesis_H1_check"]["H1a_S1_sum_GMM_b_Mc_PGA475"].values())
         geom_pga_vals = [sob_sites[s]["PGA_475"]["ST"]["zone_geom"] for s in sob_sites]
+        geom_pga_s1_vals = [sob_sites[s]["PGA_475"]["S1"]["zone_geom"] for s in sob_sites]
         b_sa_all = [sob_sites[s]["Sa1p0_2475"]["ST"]["b_value"] for s in sob_sites]
         b_sa_dom = [
             sob_sites[s]["Sa1p0_2475"]["ST"]["b_value"]
@@ -262,6 +269,7 @@ def build_unified_results_json(root: Path, cfg: dict[str, Any], mode: str = "pro
                 "n_sites": len(sob_sites),
                 "h1a_sum_min_max": [round(min(h1a_vals), 4), round(max(h1a_vals), 4)],
                 "geom_pga475_min_max": [round(min(geom_pga_vals), 4), round(max(geom_pga_vals), 4)],
+                "geom_pga475_s1_min_max": [round(min(geom_pga_s1_vals), 4), round(max(geom_pga_s1_vals), 4)],
                 "b_sa1_2475_all_min_max": [round(min(b_sa_all), 4), round(max(b_sa_all), 4)],
                 "b_sa1_2475_dominant_min_max": [round(min(b_sa_dom), 4), round(max(b_sa_dom), 4)],
                 "n_sites_b_dominant_sa1_2475": len(b_sa_dom),

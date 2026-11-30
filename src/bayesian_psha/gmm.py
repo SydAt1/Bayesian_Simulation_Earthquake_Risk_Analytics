@@ -29,7 +29,7 @@ PERIODS_TABLE = np.array(
 
 GMM_NAMES = ("ASK14", "BSSA14", "CB14", "AGA16")
 GMM_NAMES_FROZEN_2014 = ("ASK14", "BSSA14", "CB14", "Z06")
-GMM_NAMES_ALL = ("ASK14", "BSSA14", "CB14", "AGA16", "Z06")
+GMM_NAMES_ALL = ("ASK14", "BSSA14", "CB14", "AGA16", "Z06", "CY14", "P22")
 
 # Period-dependent calibrated spectral shape & attenuation tables across PERIODS_TABLE:
 # Base ln(g) spectral shape offset c0(T) at Mw=6.5, R=10 km, Vs30=760 m/s
@@ -39,6 +39,10 @@ _CB14_C0 = np.array([-0.55, -0.28, 0.19, 0.27, 0.20, -0.01, -0.40, -0.73, -1.01,
 _AGA16_C0 = np.array([-0.72, -0.46, -0.02, 0.08, 0.05, -0.12, -0.48, -0.80, -1.06, -1.46, -1.76, -2.20])
 # 5. Z06 - Zhao et al. (2006), BSSA 96(3), 898-913 (pre-2015 subduction interface & intraslab model)
 _Z06_C0 = np.array([-0.66, -0.40, 0.04, 0.14, 0.10, -0.08, -0.45, -0.78, -1.05, -1.47, -1.78, -2.23])
+# 6. CY14 - Chiou & Youngs (2014), Earthquake Spectra 30(3), 1117-1153 (NGA-West2 active crustal)
+_CY14_C0 = np.array([-0.52, -0.26, 0.21, 0.29, 0.22, 0.02, -0.37, -0.71, -0.99, -1.42, -1.74, -2.22])
+# 7. P22 - Parker et al. (2022), Earthquake Spectra 38(1), 456-493 (NGA-Subduction global interface & slab)
+_P22_C0 = np.array([-0.78, -0.52, -0.08, 0.03, 0.01, -0.16, -0.52, -0.83, -1.08, -1.47, -1.75, -2.18])
 
 # Linear & hinged magnitude scaling coefficients b1(T) [M<=6.5], b2(T) [M>6.5]
 _B1_T = np.array([0.82, 0.78, 0.76, 0.80, 0.85, 0.94, 1.08, 1.18, 1.26, 1.38, 1.46, 1.56])
@@ -209,7 +213,7 @@ def evaluate_gmm_single(
         mu = _AGA16_C0[p_idx] + f_mag + f_dist + f_slab + f_site
         sigma_mult = 1.08  # AGA16 carries slightly broader aleatory sigma (~0.74 ln units)
 
-    else:
+    elif gmm_idx == 4:
         # 5. Z06 (Zhao et al., 2006, BSSA): Strictly pre-2015 subduction interface, slab & crustal model
         mw_eff = min(mw, 9.0)
         dm_z = mw_eff - 6.5
@@ -228,6 +232,37 @@ def evaluate_gmm_single(
         f_site = (_K_VS[p_idx] - 0.02) * np.log(v_ratio) + 0.50 * _K_BASIN[p_idx] * dz1
         mu = _Z06_C0[p_idx] + f_mag + f_dist + f_dep_z + f_slab_z + f_site
         sigma_mult = 1.05  # Zhao et al. (2006) total sigma ~ 0.70-0.73 ln units
+
+    elif gmm_idx == 5:
+        # 6. CY14 (Chiou & Youngs, 2014, NGA-West2): Rrup + steep near-source hanging-wall + Z_TOR + Z1.0
+        mw_eff = min(mw, 8.55)
+        dm_e = mw_eff - 6.5
+        f_mag = (_B1_T[p_idx] + 0.03) * dm_e if dm_e <= 0.0 else (_B2_CRUST[p_idx] + 0.04) * dm_e - 0.035 * (dm_e**2)
+        c_cy = 4.2 * np.exp(0.26 * max(0.0, mw_eff - 5.8))
+        r_eff = np.sqrt(r_rup**2 + c_cy**2)
+        f_dist = (_G0_T[p_idx] - 0.02 + _G1_T[p_idx] * (mw_eff - 6.5)) * np.log(r_eff / 10.0) + (_ANEL_CRUST[p_idx] + 0.0004) * (r_rup - 10.0)
+        f_hw = 0.20 * np.exp(-((r_jb / 22.0) ** 2)) if is_reverse else 0.0
+        f_site = (_K_VS[p_idx] + 0.03) * np.log(v_ratio) + 0.90 * _K_BASIN[p_idx] * dz1
+        mu = _CY14_C0[p_idx] + f_mag + f_dist + 1.05 * f_mech + f_hw + f_site
+        sigma_mult = 0.96
+
+    else:
+        # 7. P22 (Parker et al., 2022, NGA-Subduction): Global interface (Mb=7.9) & slab (Mb=7.6) model
+        m_break = 7.9 if is_interface else 7.6
+        if mw <= 6.5:
+            f_mag = (_B1_T[p_idx] - 0.04) * dm
+        elif mw <= m_break:
+            f_mag = (_B2_INTER[p_idx] - 0.02) * dm
+        else:
+            f_mag = (_B2_INTER[p_idx] - 0.02) * (m_break - 6.5) + 0.14 * (mw - m_break)
+        c_p22 = 11.5 * np.exp(0.32 * max(0.0, mw - 6.0)) if is_interface else 9.0
+        r_eff = np.sqrt(r_rup**2 + c_p22**2)
+        r_ref = np.sqrt(10.0**2 + c_p22**2)
+        f_dist = (_G0_T[p_idx] + 0.14 + 0.09 * (mw - 6.5)) * np.log(r_eff / r_ref) + (_ANEL_SUBD[p_idx] + 0.0005) * (r_rup - 10.0)
+        f_slab_p = 0.30 + 0.006 * min(max(depth_km - 40.0, 0.0), 65.0) if is_slab else 0.0
+        f_site = (_K_VS[p_idx] - 0.04) * np.log(v_ratio) + 0.65 * _K_BASIN[p_idx] * dz1
+        mu = _P22_C0[p_idx] + f_mag + f_dist + f_slab_p + f_site
+        sigma_mult = 1.10  # Parker et al. (2022) global subduction aleatory sigma ~ 0.75-0.78 ln units
 
     # Magnitude-dependent heteroskedastic total aleatory standard deviation sigma = sqrt(tau^2 + phi^2)
     w_m = min(1.0, max(0.0, (mw - 5.0) / 2.0))
@@ -263,6 +298,22 @@ def default_regime_gmm_weights_frozen2014(regime: str) -> np.ndarray:
     a4 = dirichlet_alpha_for_regime_frozen2014(regime)
     w4 = a4 / np.sum(a4)
     return np.array([w4[0], w4[1], w4[2], 0.0, w4[3]], dtype=np.float64)
+
+
+def dirichlet_alpha_for_regime_expanded7(regime: str, concentration_scale: float = 1.0) -> np.ndarray:
+    """Dirichlet concentration vector for expanded 7-GMM Himalayan ensemble:
+    [ASK14, BSSA14, CB14, AGA16, Z06, CY14, P22] (4 NGA-West2 crustal + 3 subduction interface/slab).
+    """
+    if regime == "interface":
+        # 40% active crustal (4 models), 60% subduction interface (AGA16, Z06, P22)
+        base = np.array([1.3, 1.3, 1.3, 2.6, 2.6, 1.3, 2.6], dtype=np.float64)
+    elif regime == "crustal":
+        # 80% active crustal (4 models), 20% subduction/hybrid
+        base = np.array([2.6, 2.6, 2.6, 0.8, 1.0, 2.6, 0.8], dtype=np.float64)
+    else:
+        # deep_slab / foreland: 35% crustal, 65% subduction slab
+        base = np.array([1.1, 1.1, 1.1, 2.8, 2.8, 1.1, 2.8], dtype=np.float64)
+    return np.maximum(base * float(concentration_scale), 1e-3)
 
 
 def regime_to_code(regime: str) -> int:

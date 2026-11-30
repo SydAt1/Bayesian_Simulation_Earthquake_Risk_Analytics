@@ -1,0 +1,28 @@
+% AUTO-GENERATED from results.json by src/bayesian_psha/figures_tables.py -- DO NOT EDIT MANUALLY
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of global Sobol indices ($S_T \pm 95\%$ bootstrap CI, with $S_1$ in parentheses) to MHT geometry perturbation range ($\delta\phi \in \{\pm 0.15^\circ, \pm 0.30^\circ, \pm 0.50^\circ\}$; Panel A) and to expanding the GMM suite from 4 to 7 Himalayan-appropriate models (adding CY14, Z06, and P22) under varying Dirichlet concentrations and discrete single-model selection (Panel B).}
+\label{tab:sobol_sens}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{l}{\textit{Panel A: Geometry Perturbation Range Sweep on 475-yr PGA (4-GMM Baseline Dirichlet, scale $= 1.0$)}} \\
+\textbf{Geometry Range ($\delta\phi$)} & \textbf{Kathmandu Geom.\ / GMM $S_T$} & \textbf{Pokhara Geom.\ / GMM $S_T$} & \textbf{Biratnagar Geom.\ / GMM $S_T$} & \textbf{Dhangadhi Geom.\ / GMM $S_T$} \\
+\midrule
+$\pm 0.15^\circ$ ($\sim 17$ km) & $0.757\pm0.110$ / $0.300\pm0.058$ & $0.617\pm0.096$ / $0.169\pm0.028$ & $0.859\pm0.085$ / $0.044\pm0.007$ & $0.603\pm0.092$ / $0.223\pm0.046$ \\
+$\pm 0.30^\circ$ ($\sim 33$ km, Ref.) & $0.759\pm0.059$ / $0.297\pm0.029$ & $0.689\pm0.045$ / $0.166\pm0.016$ & $0.927\pm0.054$ / $0.057\pm0.007$ & $0.628\pm0.046$ / $0.226\pm0.019$ \\
+$\pm 0.50^\circ$ ($\sim 56$ km) & $0.720\pm0.104$ / $0.321\pm0.062$ & $0.519\pm0.089$ / $0.212\pm0.033$ & $0.908\pm0.094$ / $0.064\pm0.018$ & $0.678\pm0.099$ / $0.176\pm0.042$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel B: Expanded 7-GMM Suite (ASK14, BSSA14, CB14, CY14, AGA16, Z06, P22) \& Dirichlet Prior Sensitivity ($\delta\phi = \pm 0.30^\circ$)}} \\
+\textbf{GMM Suite \& Weight Prior} & \textbf{KTM 475-yr GMM $S_T$ ($S_1$)} & \textbf{KTM 475-yr Geom.\ $S_T$} & \textbf{DHG 475-yr GMM / Geom.\ $S_T$} & \textbf{KTM 2475-yr Sa(1.0s) $b$ / GMM $S_T$} \\
+\midrule
+4-GMM Baseline (Dirichlet scale 1.0) & $0.297\pm0.029$ ($0.158$) & $0.759\pm0.059$ & $0.226$ / $0.628$ & $0.523$ / $0.126$ \\
+7-GMM Expanded (Dirichlet scale 1.0) & $0.463\pm0.086$ ($0.262$) & $0.732\pm0.149$ & $0.229$ / $0.494$ & $0.692$ / $0.104$ \\
+7-GMM Diffuse Dirichlet (scale 0.25) & $0.632\pm0.114$ ($0.266$) & $0.577\pm0.146$ & $0.447$ / $0.453$ & $0.585$ / $0.241$ \\
+7-GMM Concentrated Dirichlet (scale 4.0) & $0.169\pm0.042$ ($0.049$) & $0.785\pm0.114$ & $0.066$ / $0.502$ & $0.753$ / $0.028$ \\
+7-GMM Discrete Single-Model Selection & $0.849\pm0.219$ ($0.517$) & $0.406\pm0.160$ & $0.739$ / $0.354$ & $0.380$ / $0.545$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

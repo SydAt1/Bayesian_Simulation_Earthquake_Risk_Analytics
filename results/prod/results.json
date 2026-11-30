@@ -367,6 +367,20 @@
         "h3a_shift_threshold": 0.1,
         "geom_shift_deg": 0.3,
         "geom_shift_km": 33,
+        "geom_shift_sweep_deg": [
+          0.15,
+          0.3,
+          0.5
+        ],
+        "geom_shift_min_km": 17,
+        "geom_shift_max_km": 56,
+        "n_gmms_expanded": 7,
+        "dirichlet_scales": [
+          0.25,
+          1.0,
+          4.0
+        ],
+        "sobol_boot_resamples": 500,
         "prior_b_widen_factor": 3,
         "mmax_sens_shift_mag": 0.35,
         "ths_swarm_vmr": 1.8,
@@ -6017,6 +6031,10 @@
         "GMM_choice"
       ],
       "n_evaluations": 28672,
+      "geom_shift_deg": 0.3,
+      "gmm_mode": "baseline_4gmm",
+      "dirichlet_scale": 1.0,
+      "n_bootstrap_resamples": 500,
       "sites": {
         "Kathmandu": {
           "PGA_475": {
@@ -6029,12 +6047,12 @@
               "GMM_choice": 0.158
             },
             "S1_conf": {
-              "Mc": 0.007,
-              "b_value": 0.0089,
-              "lambda_rate": 0.0102,
+              "Mc": 0.0071,
+              "b_value": 0.0084,
+              "lambda_rate": 0.0116,
               "Mmax": 0.0002,
-              "zone_geom": 0.0394,
-              "GMM_choice": 0.0307
+              "zone_geom": 0.0468,
+              "GMM_choice": 0.0357
             },
             "ST": {
               "Mc": 0.0129,
@@ -6045,12 +6063,12 @@
               "GMM_choice": 0.2968
             },
             "ST_conf": {
-              "Mc": 0.0013,
+              "Mc": 0.0014,
               "b_value": 0.0015,
-              "lambda_rate": 0.003,
+              "lambda_rate": 0.0031,
               "Mmax": 0.0,
-              "zone_geom": 0.0599,
-              "GMM_choice": 0.0271
+              "zone_geom": 0.0588,
+              "GMM_choice": 0.0295
             },
             "output_mean_g": 0.6567,
             "output_sd_g": 0.2643
@@ -6065,12 +6083,12 @@
               "GMM_choice": 0.122
             },
             "S1_conf": {
-              "Mc": 0.0044,
-              "b_value": 0.012,
-              "lambda_rate": 0.0086,
-              "Mmax": 0.0004,
-              "zone_geom": 0.0397,
-              "GMM_choice": 0.0274
+              "Mc": 0.005,
+              "b_value": 0.0122,
+              "lambda_rate": 0.0093,
+              "Mmax": 0.0003,
+              "zone_geom": 0.0466,
+              "GMM_choice": 0.0302
             },
             "ST": {
               "Mc": 0.0062,
@@ -6082,11 +6100,11 @@
             },
             "ST_conf": {
               "Mc": 0.0006,
-              "b_value": 0.0194,
-              "lambda_rate": 0.0137,
+              "b_value": 0.0201,
+              "lambda_rate": 0.0146,
               "Mmax": 0.0,
-              "zone_geom": 0.0469,
-              "GMM_choice": 0.0236
+              "zone_geom": 0.0521,
+              "GMM_choice": 0.0253
             },
             "output_mean_g": 1.311,
             "output_sd_g": 0.5303
@@ -6101,12 +6119,12 @@
               "GMM_choice": 0.0778
             },
             "S1_conf": {
-              "Mc": 0.0111,
-              "b_value": 0.0411,
-              "lambda_rate": 0.0177,
-              "Mmax": 0.0011,
-              "zone_geom": 0.037,
-              "GMM_choice": 0.0253
+              "Mc": 0.0104,
+              "b_value": 0.0418,
+              "lambda_rate": 0.0208,
+              "Mmax": 0.001,
+              "zone_geom": 0.0382,
+              "GMM_choice": 0.0282
             },
             "ST": {
               "Mc": 0.027,
@@ -6117,12 +6135,12 @@
               "GMM_choice": 0.1662
             },
             "ST_conf": {
-              "Mc": 0.0024,
-              "b_value": 0.0256,
-              "lambda_rate": 0.0087,
+              "Mc": 0.0023,
+              "b_value": 0.026,
+              "lambda_rate": 0.0085,
               "Mmax": 0.0,
-              "zone_geom": 0.0388,
-              "GMM_choice": 0.0155
+              "zone_geom": 0.0368,
+              "GMM_choice": 0.0165
             },
             "output_mean_g": 0.4373,
             "output_sd_g": 0.0925
@@ -6137,12 +6155,12 @@
               "GMM_choice": 0.0697
             },
             "S1_conf": {
-              "Mc": 0.008,
-              "b_value": 0.0497,
-              "lambda_rate": 0.0165,
-              "Mmax": 0.0022,
-              "zone_geom": 0.0314,
-              "GMM_choice": 0.0218
+              "Mc": 0.0076,
+              "b_value": 0.0505,
+              "lambda_rate": 0.0182,
+              "Mmax": 0.002,
+              "zone_geom": 0.033,
+              "GMM_choice": 0.0238
             },
             "ST": {
               "Mc": 0.0143,
@@ -6154,11 +6172,11 @@
             },
             "ST_conf": {
               "Mc": 0.0012,
-              "b_value": 0.0334,
-              "lambda_rate": 0.0068,
+              "b_value": 0.0344,
+              "lambda_rate": 0.0065,
               "Mmax": 0.0002,
-              "zone_geom": 0.0254,
-              "GMM_choice": 0.0125
+              "zone_geom": 0.0252,
+              "GMM_choice": 0.0126
             },
             "output_mean_g": 0.9631,
             "output_sd_g": 0.2113
@@ -6175,12 +6193,12 @@
               "GMM_choice": 0.0481
             },
             "S1_conf": {
-              "Mc": 0.0092,
-              "b_value": 0.0226,
-              "lambda_rate": 0.0159,
-              "Mmax": 0.0004,
+              "Mc": 0.0094,
+              "b_value": 0.0225,
+              "lambda_rate": 0.0172,
+              "Mmax": 0.0005,
               "zone_geom": 0.0427,
-              "GMM_choice": 0.0239
+              "GMM_choice": 0.0259
             },
             "ST": {
               "Mc": 0.0278,
@@ -6192,11 +6210,11 @@
             },
             "ST_conf": {
               "Mc": 0.0024,
-              "b_value": 0.0101,
-              "lambda_rate": 0.0061,
+              "b_value": 0.0106,
+              "lambda_rate": 0.0062,
               "Mmax": 0.0,
-              "zone_geom": 0.0504,
-              "GMM_choice": 0.0179
+              "zone_geom": 0.0455,
+              "GMM_choice": 0.0162
             },
             "output_mean_g": 0.4136,
             "output_sd_g": 0.083
@@ -6211,12 +6229,12 @@
               "GMM_choice": 0.0586
             },
             "S1_conf": {
-              "Mc": 0.0064,
-              "b_value": 0.0294,
-              "lambda_rate": 0.0124,
-              "Mmax": 0.0011,
-              "zone_geom": 0.0413,
-              "GMM_choice": 0.0238
+              "Mc": 0.0065,
+              "b_value": 0.0291,
+              "lambda_rate": 0.0138,
+              "Mmax": 0.0012,
+              "zone_geom": 0.042,
+              "GMM_choice": 0.0261
             },
             "ST": {
               "Mc": 0.0132,
@@ -6228,11 +6246,11 @@
             },
             "ST_conf": {
               "Mc": 0.0011,
-              "b_value": 0.0159,
+              "b_value": 0.0171,
               "lambda_rate": 0.0041,
               "Mmax": 0.0001,
-              "zone_geom": 0.0453,
-              "GMM_choice": 0.0189
+              "zone_geom": 0.0418,
+              "GMM_choice": 0.0173
             },
             "output_mean_g": 0.8035,
             "output_sd_g": 0.1869
@@ -6247,12 +6265,12 @@
               "GMM_choice": 0.0694
             },
             "S1_conf": {
-              "Mc": 0.0097,
-              "b_value": 0.0565,
-              "lambda_rate": 0.0203,
+              "Mc": 0.01,
+              "b_value": 0.0578,
+              "lambda_rate": 0.0212,
               "Mmax": 0.0018,
-              "zone_geom": 0.0215,
-              "GMM_choice": 0.02
+              "zone_geom": 0.0211,
+              "GMM_choice": 0.019
             },
             "ST": {
               "Mc": 0.0283,
@@ -6263,12 +6281,12 @@
               "GMM_choice": 0.0947
             },
             "ST_conf": {
-              "Mc": 0.0021,
-              "b_value": 0.0417,
-              "lambda_rate": 0.0112,
+              "Mc": 0.0023,
+              "b_value": 0.0437,
+              "lambda_rate": 0.0101,
               "Mmax": 0.0001,
-              "zone_geom": 0.0098,
-              "GMM_choice": 0.0068
+              "zone_geom": 0.0095,
+              "GMM_choice": 0.0077
             },
             "output_mean_g": 0.2992,
             "output_sd_g": 0.0542
@@ -6283,12 +6301,12 @@
               "GMM_choice": 0.03
             },
             "S1_conf": {
-              "Mc": 0.0065,
-              "b_value": 0.0614,
-              "lambda_rate": 0.017,
-              "Mmax": 0.0032,
-              "zone_geom": 0.0175,
-              "GMM_choice": 0.0149
+              "Mc": 0.0067,
+              "b_value": 0.0638,
+              "lambda_rate": 0.0176,
+              "Mmax": 0.0033,
+              "zone_geom": 0.0173,
+              "GMM_choice": 0.0146
             },
             "ST": {
               "Mc": 0.0125,
@@ -6300,11 +6318,11 @@
             },
             "ST_conf": {
               "Mc": 0.001,
-              "b_value": 0.0443,
-              "lambda_rate": 0.0082,
+              "b_value": 0.0467,
+              "lambda_rate": 0.0072,
               "Mmax": 0.0004,
               "zone_geom": 0.0067,
-              "GMM_choice": 0.0041
+              "GMM_choice": 0.0044
             },
             "output_mean_g": 0.67,
             "output_sd_g": 0.144
@@ -6321,12 +6339,12 @@
               "GMM_choice": 0.0245
             },
             "S1_conf": {
-              "Mc": 0.0045,
-              "b_value": 0.0085,
+              "Mc": 0.0046,
+              "b_value": 0.0086,
               "lambda_rate": 0.0086,
               "Mmax": 0.0003,
-              "zone_geom": 0.0595,
-              "GMM_choice": 0.0165
+              "zone_geom": 0.0543,
+              "GMM_choice": 0.0161
             },
             "ST": {
               "Mc": 0.0061,
@@ -6337,12 +6355,12 @@
               "GMM_choice": 0.0572
             },
             "ST_conf": {
-              "Mc": 0.0006,
+              "Mc": 0.0007,
               "b_value": 0.0017,
-              "lambda_rate": 0.0019,
+              "lambda_rate": 0.002,
               "Mmax": 0.0,
-              "zone_geom": 0.0585,
-              "GMM_choice": 0.006
+              "zone_geom": 0.0538,
+              "GMM_choice": 0.0075
             },
             "output_mean_g": 0.3432,
             "output_sd_g": 0.1731
@@ -6357,12 +6375,12 @@
               "GMM_choice": 0.0289
             },
             "S1_conf": {
-              "Mc": 0.0034,
-              "b_value": 0.0114,
-              "lambda_rate": 0.0073,
-              "Mmax": 0.0006,
-              "zone_geom": 0.0583,
-              "GMM_choice": 0.0175
+              "Mc": 0.0035,
+              "b_value": 0.0118,
+              "lambda_rate": 0.0074,
+              "Mmax": 0.0005,
+              "zone_geom": 0.0547,
+              "GMM_choice": 0.017
             },
             "ST": {
               "Mc": 0.0035,
@@ -6375,10 +6393,10 @@
             "ST_conf": {
               "Mc": 0.0004,
               "b_value": 0.0031,
-              "lambda_rate": 0.0014,
+              "lambda_rate": 0.0015,
               "Mmax": 0.0,
-              "zone_geom": 0.0593,
-              "GMM_choice": 0.0069
+              "zone_geom": 0.0549,
+              "GMM_choice": 0.0085
             },
             "output_mean_g": 0.669,
             "output_sd_g": 0.3555
@@ -6394,11 +6412,11 @@
             },
             "S1_conf": {
               "Mc": 0.006,
-              "b_value": 0.0277,
-              "lambda_rate": 0.0138,
-              "Mmax": 0.0017,
-              "zone_geom": 0.0525,
-              "GMM_choice": 0.0104
+              "b_value": 0.0306,
+              "lambda_rate": 0.0137,
+              "Mmax": 0.0014,
+              "zone_geom": 0.0475,
+              "GMM_choice": 0.0101
             },
             "ST": {
               "Mc": 0.01,
@@ -6410,11 +6428,11 @@
             },
             "ST_conf": {
               "Mc": 0.0009,
-              "b_value": 0.014,
-              "lambda_rate": 0.0044,
+              "b_value": 0.0146,
+              "lambda_rate": 0.0043,
               "Mmax": 0.0001,
-              "zone_geom": 0.045,
-              "GMM_choice": 0.0019
+              "zone_geom": 0.0441,
+              "GMM_choice": 0.0022
             },
             "output_mean_g": 0.3335,
             "output_sd_g": 0.1074
@@ -6429,12 +6447,12 @@
               "GMM_choice": 0.0068
             },
             "S1_conf": {
-              "Mc": 0.0043,
-              "b_value": 0.032,
-              "lambda_rate": 0.012,
-              "Mmax": 0.0029,
-              "zone_geom": 0.0506,
-              "GMM_choice": 0.0099
+              "Mc": 0.0044,
+              "b_value": 0.0361,
+              "lambda_rate": 0.0119,
+              "Mmax": 0.0025,
+              "zone_geom": 0.047,
+              "GMM_choice": 0.0097
             },
             "ST": {
               "Mc": 0.0052,
@@ -6446,11 +6464,11 @@
             },
             "ST_conf": {
               "Mc": 0.0005,
-              "b_value": 0.0184,
-              "lambda_rate": 0.0035,
+              "b_value": 0.019,
+              "lambda_rate": 0.0034,
               "Mmax": 0.0002,
-              "zone_geom": 0.0454,
-              "GMM_choice": 0.0021
+              "zone_geom": 0.0451,
+              "GMM_choice": 0.0025
             },
             "output_mean_g": 0.7188,
             "output_sd_g": 0.2568
@@ -6467,12 +6485,12 @@
               "GMM_choice": 0.1273
             },
             "S1_conf": {
-              "Mc": 0.0099,
-              "b_value": 0.0285,
-              "lambda_rate": 0.013,
-              "Mmax": 0.0009,
-              "zone_geom": 0.0388,
-              "GMM_choice": 0.03
+              "Mc": 0.0095,
+              "b_value": 0.0292,
+              "lambda_rate": 0.0153,
+              "Mmax": 0.0008,
+              "zone_geom": 0.0424,
+              "GMM_choice": 0.0339
             },
             "ST": {
               "Mc": 0.0221,
@@ -6483,12 +6501,12 @@
               "GMM_choice": 0.2262
             },
             "ST_conf": {
-              "Mc": 0.002,
-              "b_value": 0.0135,
-              "lambda_rate": 0.0043,
+              "Mc": 0.0019,
+              "b_value": 0.013,
+              "lambda_rate": 0.0044,
               "Mmax": 0.0,
-              "zone_geom": 0.0471,
-              "GMM_choice": 0.0211
+              "zone_geom": 0.0458,
+              "GMM_choice": 0.0195
             },
             "output_mean_g": 0.6856,
             "output_sd_g": 0.1503
@@ -6503,12 +6521,12 @@
               "GMM_choice": 0.1543
             },
             "S1_conf": {
-              "Mc": 0.0069,
-              "b_value": 0.0351,
-              "lambda_rate": 0.0113,
-              "Mmax": 0.0021,
-              "zone_geom": 0.0363,
-              "GMM_choice": 0.03
+              "Mc": 0.0067,
+              "b_value": 0.035,
+              "lambda_rate": 0.0128,
+              "Mmax": 0.002,
+              "zone_geom": 0.0394,
+              "GMM_choice": 0.0327
             },
             "ST": {
               "Mc": 0.0111,
@@ -6520,11 +6538,11 @@
             },
             "ST_conf": {
               "Mc": 0.001,
-              "b_value": 0.019,
+              "b_value": 0.018,
               "lambda_rate": 0.0031,
               "Mmax": 0.0002,
-              "zone_geom": 0.0382,
-              "GMM_choice": 0.0217
+              "zone_geom": 0.0383,
+              "GMM_choice": 0.0202
             },
             "output_mean_g": 1.3697,
             "output_sd_g": 0.3226
@@ -6539,12 +6557,12 @@
               "GMM_choice": 0.0268
             },
             "S1_conf": {
-              "Mc": 0.0099,
-              "b_value": 0.065,
-              "lambda_rate": 0.0186,
-              "Mmax": 0.002,
-              "zone_geom": 0.0193,
-              "GMM_choice": 0.0142
+              "Mc": 0.0096,
+              "b_value": 0.0677,
+              "lambda_rate": 0.0198,
+              "Mmax": 0.0019,
+              "zone_geom": 0.019,
+              "GMM_choice": 0.0137
             },
             "ST": {
               "Mc": 0.0235,
@@ -6556,11 +6574,11 @@
             },
             "ST_conf": {
               "Mc": 0.0021,
-              "b_value": 0.0416,
-              "lambda_rate": 0.0092,
+              "b_value": 0.0424,
+              "lambda_rate": 0.0084,
               "Mmax": 0.0002,
-              "zone_geom": 0.0092,
-              "GMM_choice": 0.0043
+              "zone_geom": 0.0088,
+              "GMM_choice": 0.0045
             },
             "output_mean_g": 0.6427,
             "output_sd_g": 0.1246
@@ -6575,12 +6593,12 @@
               "GMM_choice": 0.023
             },
             "S1_conf": {
-              "Mc": 0.0066,
-              "b_value": 0.0695,
-              "lambda_rate": 0.0158,
-              "Mmax": 0.013,
-              "zone_geom": 0.0187,
-              "GMM_choice": 0.014
+              "Mc": 0.0061,
+              "b_value": 0.0696,
+              "lambda_rate": 0.0161,
+              "Mmax": 0.012,
+              "zone_geom": 0.0163,
+              "GMM_choice": 0.0126
             },
             "ST": {
               "Mc": 0.0098,
@@ -6591,12 +6609,12 @@
               "GMM_choice": 0.0713
             },
             "ST_conf": {
-              "Mc": 0.0009,
-              "b_value": 0.0444,
-              "lambda_rate": 0.0305,
-              "Mmax": 0.0689,
-              "zone_geom": 0.0387,
-              "GMM_choice": 0.0562
+              "Mc": 0.0008,
+              "b_value": 0.0438,
+              "lambda_rate": 0.0306,
+              "Mmax": 0.0628,
+              "zone_geom": 0.0361,
+              "GMM_choice": 0.0553
             },
             "output_mean_g": 1.497,
             "output_sd_g": 0.3305
@@ -6604,11 +6622,17 @@
         }
       },
       "hypothesis_H1_check": {
-        "H1a_sum_GMM_b_Mc_PGA475": {
-          "Kathmandu": 0.3263,
-          "Pokhara": 0.3219,
-          "Biratnagar": 0.0801,
-          "Dhangadhi": 0.4068
+        "H1a_S1_sum_GMM_b_Mc_PGA475": {
+          "Kathmandu": 0.1882,
+          "Pokhara": 0.1944,
+          "Biratnagar": 0.0448,
+          "Dhangadhi": 0.3141
+        },
+        "H1a_S1_sum_conf_95": {
+          "Kathmandu": 0.0374,
+          "Pokhara": 0.0356,
+          "Biratnagar": 0.0188,
+          "Dhangadhi": 0.0457
         },
         "H1a_supported": false,
         "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
@@ -6617,7 +6641,5119 @@
           "Biratnagar": 0.0018,
           "Dhangadhi": 0.0608
         },
+        "H1b_Mmax_ST_noise_floor_95": {
+          "Kathmandu": 0.0002,
+          "Pokhara": 0.0004,
+          "Biratnagar": 0.0002,
+          "Dhangadhi": 0.0628
+        },
+        "H1b_exceeds_noise_floor_by_site": {
+          "Kathmandu": true,
+          "Pokhara": true,
+          "Biratnagar": true,
+          "Dhangadhi": false
+        },
+        "H1b_n_sites_exceeding_noise_floor": 3,
         "H1b_supported": true
+      }
+    },
+    "sobol_sensitivity_sweeps": {
+      "geometry_range_sweep": {
+        "shift_0p15deg": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 4096,
+          "geom_shift_deg": 0.15,
+          "gmm_mode": "baseline_4gmm",
+          "dirichlet_scale": 1.0,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0118,
+                  "b_value": 0.0214,
+                  "lambda_rate": 0.0388,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.6385,
+                  "GMM_choice": 0.184
+                },
+                "S1_conf": {
+                  "Mc": 0.0131,
+                  "b_value": 0.019,
+                  "lambda_rate": 0.0228,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0845,
+                  "GMM_choice": 0.063
+                },
+                "ST": {
+                  "Mc": 0.0128,
+                  "b_value": 0.02,
+                  "lambda_rate": 0.0272,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7567,
+                  "GMM_choice": 0.3
+                },
+                "ST_conf": {
+                  "Mc": 0.0027,
+                  "b_value": 0.0032,
+                  "lambda_rate": 0.0053,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1097,
+                  "GMM_choice": 0.0578
+                },
+                "output_mean_g": 0.6222,
+                "output_sd_g": 0.2395
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.006,
+                  "b_value": 0.0319,
+                  "lambda_rate": 0.0247,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.7251,
+                  "GMM_choice": 0.166
+                },
+                "S1_conf": {
+                  "Mc": 0.0091,
+                  "b_value": 0.0227,
+                  "lambda_rate": 0.0165,
+                  "Mmax": 0.0009,
+                  "zone_geom": 0.083,
+                  "GMM_choice": 0.0512
+                },
+                "ST": {
+                  "Mc": 0.0059,
+                  "b_value": 0.0327,
+                  "lambda_rate": 0.0159,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.7889,
+                  "GMM_choice": 0.2207
+                },
+                "ST_conf": {
+                  "Mc": 0.0011,
+                  "b_value": 0.0055,
+                  "lambda_rate": 0.0027,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0958,
+                  "GMM_choice": 0.0421
+                },
+                "output_mean_g": 1.2454,
+                "output_sd_g": 0.4964
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0273,
+                  "b_value": 0.3804,
+                  "lambda_rate": 0.1136,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.3106,
+                  "GMM_choice": 0.0862
+                },
+                "S1_conf": {
+                  "Mc": 0.0188,
+                  "b_value": 0.0785,
+                  "lambda_rate": 0.0387,
+                  "Mmax": 0.0024,
+                  "zone_geom": 0.0627,
+                  "GMM_choice": 0.0479
+                },
+                "ST": {
+                  "Mc": 0.0264,
+                  "b_value": 0.3857,
+                  "lambda_rate": 0.0992,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.3992,
+                  "GMM_choice": 0.1609
+                },
+                "ST_conf": {
+                  "Mc": 0.0045,
+                  "b_value": 0.0563,
+                  "lambda_rate": 0.0146,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0652,
+                  "GMM_choice": 0.0334
+                },
+                "output_mean_g": 0.4306,
+                "output_sd_g": 0.0891
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0147,
+                  "b_value": 0.5555,
+                  "lambda_rate": 0.0872,
+                  "Mmax": 0.0029,
+                  "zone_geom": 0.2133,
+                  "GMM_choice": 0.0821
+                },
+                "S1_conf": {
+                  "Mc": 0.0137,
+                  "b_value": 0.0962,
+                  "lambda_rate": 0.0328,
+                  "Mmax": 0.0048,
+                  "zone_geom": 0.0529,
+                  "GMM_choice": 0.0412
+                },
+                "ST": {
+                  "Mc": 0.0135,
+                  "b_value": 0.5667,
+                  "lambda_rate": 0.0772,
+                  "Mmax": 0.0016,
+                  "zone_geom": 0.274,
+                  "GMM_choice": 0.1212
+                },
+                "ST_conf": {
+                  "Mc": 0.0022,
+                  "b_value": 0.0754,
+                  "lambda_rate": 0.0112,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0464,
+                  "GMM_choice": 0.0257
+                },
+                "output_mean_g": 0.9515,
+                "output_sd_g": 0.2106
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0383,
+                  "b_value": 0.1528,
+                  "lambda_rate": 0.0955,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.5392,
+                  "GMM_choice": 0.1036
+                },
+                "S1_conf": {
+                  "Mc": 0.0215,
+                  "b_value": 0.0457,
+                  "lambda_rate": 0.0346,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.0913,
+                  "GMM_choice": 0.0632
+                },
+                "ST": {
+                  "Mc": 0.0308,
+                  "b_value": 0.1438,
+                  "lambda_rate": 0.0882,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.6174,
+                  "GMM_choice": 0.1688
+                },
+                "ST_conf": {
+                  "Mc": 0.0051,
+                  "b_value": 0.0244,
+                  "lambda_rate": 0.0133,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0962,
+                  "GMM_choice": 0.0282
+                },
+                "output_mean_g": 0.4241,
+                "output_sd_g": 0.0792
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0196,
+                  "b_value": 0.238,
+                  "lambda_rate": 0.0621,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.4865,
+                  "GMM_choice": 0.1247
+                },
+                "S1_conf": {
+                  "Mc": 0.0148,
+                  "b_value": 0.0583,
+                  "lambda_rate": 0.0275,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0881,
+                  "GMM_choice": 0.0626
+                },
+                "ST": {
+                  "Mc": 0.0143,
+                  "b_value": 0.225,
+                  "lambda_rate": 0.0562,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.5652,
+                  "GMM_choice": 0.1787
+                },
+                "ST_conf": {
+                  "Mc": 0.0025,
+                  "b_value": 0.0362,
+                  "lambda_rate": 0.0086,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0886,
+                  "GMM_choice": 0.0296
+                },
+                "output_mean_g": 0.8254,
+                "output_sd_g": 0.1802
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0322,
+                  "b_value": 0.6739,
+                  "lambda_rate": 0.1276,
+                  "Mmax": 0.002,
+                  "zone_geom": 0.081,
+                  "GMM_choice": 0.0885
+                },
+                "S1_conf": {
+                  "Mc": 0.0218,
+                  "b_value": 0.1049,
+                  "lambda_rate": 0.0418,
+                  "Mmax": 0.0035,
+                  "zone_geom": 0.0345,
+                  "GMM_choice": 0.0348
+                },
+                "ST": {
+                  "Mc": 0.0288,
+                  "b_value": 0.6841,
+                  "lambda_rate": 0.132,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.0848,
+                  "GMM_choice": 0.0858
+                },
+                "ST_conf": {
+                  "Mc": 0.0048,
+                  "b_value": 0.0891,
+                  "lambda_rate": 0.0196,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0165,
+                  "GMM_choice": 0.0141
+                },
+                "output_mean_g": 0.3033,
+                "output_sd_g": 0.054
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0143,
+                  "b_value": 0.7987,
+                  "lambda_rate": 0.0855,
+                  "Mmax": 0.004,
+                  "zone_geom": 0.0511,
+                  "GMM_choice": 0.0544
+                },
+                "S1_conf": {
+                  "Mc": 0.0143,
+                  "b_value": 0.1175,
+                  "lambda_rate": 0.0344,
+                  "Mmax": 0.0064,
+                  "zone_geom": 0.0275,
+                  "GMM_choice": 0.0278
+                },
+                "ST": {
+                  "Mc": 0.0125,
+                  "b_value": 0.8046,
+                  "lambda_rate": 0.0888,
+                  "Mmax": 0.0035,
+                  "zone_geom": 0.0552,
+                  "GMM_choice": 0.047
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.095,
+                  "lambda_rate": 0.0133,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.0112,
+                  "GMM_choice": 0.0077
+                },
+                "output_mean_g": 0.6789,
+                "output_sd_g": 0.1445
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0144,
+                  "b_value": 0.0557,
+                  "lambda_rate": 0.0474,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.8678,
+                  "GMM_choice": 0.0318
+                },
+                "S1_conf": {
+                  "Mc": 0.0136,
+                  "b_value": 0.0314,
+                  "lambda_rate": 0.028,
+                  "Mmax": 0.0013,
+                  "zone_geom": 0.1026,
+                  "GMM_choice": 0.0265
+                },
+                "ST": {
+                  "Mc": 0.0143,
+                  "b_value": 0.0611,
+                  "lambda_rate": 0.0463,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.8594,
+                  "GMM_choice": 0.0445
+                },
+                "ST_conf": {
+                  "Mc": 0.0024,
+                  "b_value": 0.012,
+                  "lambda_rate": 0.007,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0851,
+                  "GMM_choice": 0.0066
+                },
+                "output_mean_g": 0.2869,
+                "output_sd_g": 0.0788
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0094,
+                  "b_value": 0.1026,
+                  "lambda_rate": 0.037,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.8163,
+                  "GMM_choice": 0.0391
+                },
+                "S1_conf": {
+                  "Mc": 0.0105,
+                  "b_value": 0.046,
+                  "lambda_rate": 0.0245,
+                  "Mmax": 0.0028,
+                  "zone_geom": 0.1058,
+                  "GMM_choice": 0.0287
+                },
+                "ST": {
+                  "Mc": 0.0085,
+                  "b_value": 0.1169,
+                  "lambda_rate": 0.037,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.8193,
+                  "GMM_choice": 0.0548
+                },
+                "ST_conf": {
+                  "Mc": 0.0015,
+                  "b_value": 0.0241,
+                  "lambda_rate": 0.0058,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.087,
+                  "GMM_choice": 0.0084
+                },
+                "output_mean_g": 0.5473,
+                "output_sd_g": 0.157
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0174,
+                  "b_value": 0.3888,
+                  "lambda_rate": 0.0885,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.444,
+                  "GMM_choice": 0.028
+                },
+                "S1_conf": {
+                  "Mc": 0.0153,
+                  "b_value": 0.0856,
+                  "lambda_rate": 0.0378,
+                  "Mmax": 0.0046,
+                  "zone_geom": 0.0797,
+                  "GMM_choice": 0.0269
+                },
+                "ST": {
+                  "Mc": 0.018,
+                  "b_value": 0.4298,
+                  "lambda_rate": 0.0945,
+                  "Mmax": 0.0017,
+                  "zone_geom": 0.4532,
+                  "GMM_choice": 0.0455
+                },
+                "ST_conf": {
+                  "Mc": 0.0033,
+                  "b_value": 0.0613,
+                  "lambda_rate": 0.0141,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0599,
+                  "GMM_choice": 0.0078
+                },
+                "output_mean_g": 0.3103,
+                "output_sd_g": 0.0693
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0085,
+                  "b_value": 0.4605,
+                  "lambda_rate": 0.061,
+                  "Mmax": 0.0035,
+                  "zone_geom": 0.4078,
+                  "GMM_choice": 0.0163
+                },
+                "S1_conf": {
+                  "Mc": 0.0104,
+                  "b_value": 0.1016,
+                  "lambda_rate": 0.031,
+                  "Mmax": 0.0078,
+                  "zone_geom": 0.0822,
+                  "GMM_choice": 0.0212
+                },
+                "ST": {
+                  "Mc": 0.0084,
+                  "b_value": 0.5146,
+                  "lambda_rate": 0.0668,
+                  "Mmax": 0.0048,
+                  "zone_geom": 0.4262,
+                  "GMM_choice": 0.0284
+                },
+                "ST_conf": {
+                  "Mc": 0.0017,
+                  "b_value": 0.0698,
+                  "lambda_rate": 0.0107,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.0589,
+                  "GMM_choice": 0.0054
+                },
+                "output_mean_g": 0.6662,
+                "output_sd_g": 0.173
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0215,
+                  "b_value": 0.1939,
+                  "lambda_rate": 0.0633,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.5219,
+                  "GMM_choice": 0.1458
+                },
+                "S1_conf": {
+                  "Mc": 0.018,
+                  "b_value": 0.0549,
+                  "lambda_rate": 0.0281,
+                  "Mmax": 0.0019,
+                  "zone_geom": 0.0891,
+                  "GMM_choice": 0.0569
+                },
+                "ST": {
+                  "Mc": 0.0216,
+                  "b_value": 0.1867,
+                  "lambda_rate": 0.053,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.6033,
+                  "GMM_choice": 0.2226
+                },
+                "ST_conf": {
+                  "Mc": 0.0038,
+                  "b_value": 0.0321,
+                  "lambda_rate": 0.0086,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.092,
+                  "GMM_choice": 0.0463
+                },
+                "output_mean_g": 0.6596,
+                "output_sd_g": 0.1376
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0111,
+                  "b_value": 0.3015,
+                  "lambda_rate": 0.046,
+                  "Mmax": 0.003,
+                  "zone_geom": 0.4372,
+                  "GMM_choice": 0.1795
+                },
+                "S1_conf": {
+                  "Mc": 0.0127,
+                  "b_value": 0.0706,
+                  "lambda_rate": 0.0237,
+                  "Mmax": 0.0045,
+                  "zone_geom": 0.0811,
+                  "GMM_choice": 0.0543
+                },
+                "ST": {
+                  "Mc": 0.0106,
+                  "b_value": 0.2911,
+                  "lambda_rate": 0.038,
+                  "Mmax": 0.0016,
+                  "zone_geom": 0.5016,
+                  "GMM_choice": 0.2297
+                },
+                "ST_conf": {
+                  "Mc": 0.0018,
+                  "b_value": 0.0469,
+                  "lambda_rate": 0.006,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.0752,
+                  "GMM_choice": 0.0449
+                },
+                "output_mean_g": 1.317,
+                "output_sd_g": 0.3
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.022,
+                  "b_value": 0.7632,
+                  "lambda_rate": 0.0951,
+                  "Mmax": 0.0029,
+                  "zone_geom": 0.0618,
+                  "GMM_choice": 0.0267
+                },
+                "S1_conf": {
+                  "Mc": 0.0184,
+                  "b_value": 0.1318,
+                  "lambda_rate": 0.0356,
+                  "Mmax": 0.0041,
+                  "zone_geom": 0.0356,
+                  "GMM_choice": 0.029
+                },
+                "ST": {
+                  "Mc": 0.0225,
+                  "b_value": 0.793,
+                  "lambda_rate": 0.0935,
+                  "Mmax": 0.0013,
+                  "zone_geom": 0.078,
+                  "GMM_choice": 0.049
+                },
+                "ST_conf": {
+                  "Mc": 0.0039,
+                  "b_value": 0.0922,
+                  "lambda_rate": 0.0141,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0155,
+                  "GMM_choice": 0.0083
+                },
+                "output_mean_g": 0.6389,
+                "output_sd_g": 0.1254
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.01,
+                  "b_value": 0.7353,
+                  "lambda_rate": 0.0619,
+                  "Mmax": 0.0153,
+                  "zone_geom": 0.0226,
+                  "GMM_choice": 0.0184
+                },
+                "S1_conf": {
+                  "Mc": 0.0115,
+                  "b_value": 0.175,
+                  "lambda_rate": 0.0294,
+                  "Mmax": 0.0165,
+                  "zone_geom": 0.0247,
+                  "GMM_choice": 0.0228
+                },
+                "ST": {
+                  "Mc": 0.0092,
+                  "b_value": 0.8696,
+                  "lambda_rate": 0.0622,
+                  "Mmax": 0.0853,
+                  "zone_geom": 0.0361,
+                  "GMM_choice": 0.0306
+                },
+                "ST_conf": {
+                  "Mc": 0.0016,
+                  "b_value": 0.0834,
+                  "lambda_rate": 0.0097,
+                  "Mmax": 0.1492,
+                  "zone_geom": 0.0074,
+                  "GMM_choice": 0.0053
+                },
+                "output_mean_g": 1.4913,
+                "output_sd_g": 0.3353
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.2172,
+              "Pokhara": 0.2947,
+              "Biratnagar": 0.1019,
+              "Dhangadhi": 0.3612
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.0671,
+              "Pokhara": 0.0809,
+              "Biratnagar": 0.0433,
+              "Dhangadhi": 0.0811
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0016,
+              "Pokhara": 0.0034,
+              "Biratnagar": 0.0047,
+              "Dhangadhi": 0.085
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0005,
+              "Pokhara": 0.001,
+              "Biratnagar": 0.0011,
+              "Dhangadhi": 0.1492
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": false
+            },
+            "H1b_n_sites_exceeding_noise_floor": 3,
+            "H1b_supported": true
+          }
+        },
+        "shift_0p30deg": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 28672,
+          "geom_shift_deg": 0.3,
+          "gmm_mode": "baseline_4gmm",
+          "dirichlet_scale": 1.0,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0098,
+                  "b_value": 0.0204,
+                  "lambda_rate": 0.0259,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.6375,
+                  "GMM_choice": 0.158
+                },
+                "S1_conf": {
+                  "Mc": 0.0071,
+                  "b_value": 0.0084,
+                  "lambda_rate": 0.0116,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0468,
+                  "GMM_choice": 0.0357
+                },
+                "ST": {
+                  "Mc": 0.0129,
+                  "b_value": 0.0166,
+                  "lambda_rate": 0.0291,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.759,
+                  "GMM_choice": 0.2968
+                },
+                "ST_conf": {
+                  "Mc": 0.0014,
+                  "b_value": 0.0015,
+                  "lambda_rate": 0.0031,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0588,
+                  "GMM_choice": 0.0295
+                },
+                "output_mean_g": 0.6567,
+                "output_sd_g": 0.2643
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0035,
+                  "b_value": 0.0316,
+                  "lambda_rate": 0.0165,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7363,
+                  "GMM_choice": 0.122
+                },
+                "S1_conf": {
+                  "Mc": 0.005,
+                  "b_value": 0.0122,
+                  "lambda_rate": 0.0093,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0466,
+                  "GMM_choice": 0.0302
+                },
+                "ST": {
+                  "Mc": 0.0062,
+                  "b_value": 0.0421,
+                  "lambda_rate": 0.0243,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.8229,
+                  "GMM_choice": 0.2246
+                },
+                "ST_conf": {
+                  "Mc": 0.0006,
+                  "b_value": 0.0201,
+                  "lambda_rate": 0.0146,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0521,
+                  "GMM_choice": 0.0253
+                },
+                "output_mean_g": 1.311,
+                "output_sd_g": 0.5303
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0239,
+                  "b_value": 0.35,
+                  "lambda_rate": 0.0998,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.3698,
+                  "GMM_choice": 0.0778
+                },
+                "S1_conf": {
+                  "Mc": 0.0104,
+                  "b_value": 0.0418,
+                  "lambda_rate": 0.0208,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.0382,
+                  "GMM_choice": 0.0282
+                },
+                "ST": {
+                  "Mc": 0.027,
+                  "b_value": 0.3419,
+                  "lambda_rate": 0.0996,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.4334,
+                  "GMM_choice": 0.1662
+                },
+                "ST_conf": {
+                  "Mc": 0.0023,
+                  "b_value": 0.026,
+                  "lambda_rate": 0.0085,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0368,
+                  "GMM_choice": 0.0165
+                },
+                "output_mean_g": 0.4373,
+                "output_sd_g": 0.0925
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0124,
+                  "b_value": 0.5301,
+                  "lambda_rate": 0.0789,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.2626,
+                  "GMM_choice": 0.0697
+                },
+                "S1_conf": {
+                  "Mc": 0.0076,
+                  "b_value": 0.0505,
+                  "lambda_rate": 0.0182,
+                  "Mmax": 0.002,
+                  "zone_geom": 0.033,
+                  "GMM_choice": 0.0238
+                },
+                "ST": {
+                  "Mc": 0.0143,
+                  "b_value": 0.5227,
+                  "lambda_rate": 0.0788,
+                  "Mmax": 0.0013,
+                  "zone_geom": 0.3013,
+                  "GMM_choice": 0.1258
+                },
+                "ST_conf": {
+                  "Mc": 0.0012,
+                  "b_value": 0.0344,
+                  "lambda_rate": 0.0065,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0252,
+                  "GMM_choice": 0.0126
+                },
+                "output_mean_g": 0.9631,
+                "output_sd_g": 0.2113
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0239,
+                  "b_value": 0.1224,
+                  "lambda_rate": 0.0753,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.6205,
+                  "GMM_choice": 0.0481
+                },
+                "S1_conf": {
+                  "Mc": 0.0094,
+                  "b_value": 0.0225,
+                  "lambda_rate": 0.0172,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0427,
+                  "GMM_choice": 0.0259
+                },
+                "ST": {
+                  "Mc": 0.0278,
+                  "b_value": 0.1279,
+                  "lambda_rate": 0.0801,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.6885,
+                  "GMM_choice": 0.1662
+                },
+                "ST_conf": {
+                  "Mc": 0.0024,
+                  "b_value": 0.0106,
+                  "lambda_rate": 0.0062,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0455,
+                  "GMM_choice": 0.0162
+                },
+                "output_mean_g": 0.4136,
+                "output_sd_g": 0.083
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.011,
+                  "b_value": 0.2015,
+                  "lambda_rate": 0.0494,
+                  "Mmax": 0.0009,
+                  "zone_geom": 0.5761,
+                  "GMM_choice": 0.0586
+                },
+                "S1_conf": {
+                  "Mc": 0.0065,
+                  "b_value": 0.0291,
+                  "lambda_rate": 0.0138,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.042,
+                  "GMM_choice": 0.0261
+                },
+                "ST": {
+                  "Mc": 0.0132,
+                  "b_value": 0.2081,
+                  "lambda_rate": 0.0525,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.6408,
+                  "GMM_choice": 0.1732
+                },
+                "ST_conf": {
+                  "Mc": 0.0011,
+                  "b_value": 0.0171,
+                  "lambda_rate": 0.0041,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0418,
+                  "GMM_choice": 0.0173
+                },
+                "output_mean_g": 0.8035,
+                "output_sd_g": 0.1869
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0259,
+                  "b_value": 0.6463,
+                  "lambda_rate": 0.126,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.1011,
+                  "GMM_choice": 0.0694
+                },
+                "S1_conf": {
+                  "Mc": 0.01,
+                  "b_value": 0.0578,
+                  "lambda_rate": 0.0212,
+                  "Mmax": 0.0018,
+                  "zone_geom": 0.0211,
+                  "GMM_choice": 0.019
+                },
+                "ST": {
+                  "Mc": 0.0283,
+                  "b_value": 0.6594,
+                  "lambda_rate": 0.1305,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.1171,
+                  "GMM_choice": 0.0947
+                },
+                "ST_conf": {
+                  "Mc": 0.0023,
+                  "b_value": 0.0437,
+                  "lambda_rate": 0.0101,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0095,
+                  "GMM_choice": 0.0077
+                },
+                "output_mean_g": 0.2992,
+                "output_sd_g": 0.0542
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.011,
+                  "b_value": 0.7819,
+                  "lambda_rate": 0.0858,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0643,
+                  "GMM_choice": 0.03
+                },
+                "S1_conf": {
+                  "Mc": 0.0067,
+                  "b_value": 0.0638,
+                  "lambda_rate": 0.0176,
+                  "Mmax": 0.0033,
+                  "zone_geom": 0.0173,
+                  "GMM_choice": 0.0146
+                },
+                "ST": {
+                  "Mc": 0.0125,
+                  "b_value": 0.7922,
+                  "lambda_rate": 0.0896,
+                  "Mmax": 0.0029,
+                  "zone_geom": 0.0776,
+                  "GMM_choice": 0.0528
+                },
+                "ST_conf": {
+                  "Mc": 0.001,
+                  "b_value": 0.0467,
+                  "lambda_rate": 0.0072,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0067,
+                  "GMM_choice": 0.0044
+                },
+                "output_mean_g": 0.67,
+                "output_sd_g": 0.144
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0046,
+                  "b_value": 0.0157,
+                  "lambda_rate": 0.014,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.8923,
+                  "GMM_choice": 0.0245
+                },
+                "S1_conf": {
+                  "Mc": 0.0046,
+                  "b_value": 0.0086,
+                  "lambda_rate": 0.0086,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0543,
+                  "GMM_choice": 0.0161
+                },
+                "ST": {
+                  "Mc": 0.0061,
+                  "b_value": 0.0168,
+                  "lambda_rate": 0.0181,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.9268,
+                  "GMM_choice": 0.0572
+                },
+                "ST_conf": {
+                  "Mc": 0.0007,
+                  "b_value": 0.0017,
+                  "lambda_rate": 0.002,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0538,
+                  "GMM_choice": 0.0075
+                },
+                "output_mean_g": 0.3432,
+                "output_sd_g": 0.1731
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0026,
+                  "b_value": 0.0268,
+                  "lambda_rate": 0.0099,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.8735,
+                  "GMM_choice": 0.0289
+                },
+                "S1_conf": {
+                  "Mc": 0.0035,
+                  "b_value": 0.0118,
+                  "lambda_rate": 0.0074,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0547,
+                  "GMM_choice": 0.017
+                },
+                "ST": {
+                  "Mc": 0.0035,
+                  "b_value": 0.0304,
+                  "lambda_rate": 0.0132,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.9181,
+                  "GMM_choice": 0.0676
+                },
+                "ST_conf": {
+                  "Mc": 0.0004,
+                  "b_value": 0.0031,
+                  "lambda_rate": 0.0015,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0549,
+                  "GMM_choice": 0.0085
+                },
+                "output_mean_g": 0.669,
+                "output_sd_g": 0.3555
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0086,
+                  "b_value": 0.175,
+                  "lambda_rate": 0.0415,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.727,
+                  "GMM_choice": 0.0104
+                },
+                "S1_conf": {
+                  "Mc": 0.006,
+                  "b_value": 0.0306,
+                  "lambda_rate": 0.0137,
+                  "Mmax": 0.0014,
+                  "zone_geom": 0.0475,
+                  "GMM_choice": 0.0101
+                },
+                "ST": {
+                  "Mc": 0.01,
+                  "b_value": 0.1839,
+                  "lambda_rate": 0.048,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.7493,
+                  "GMM_choice": 0.0235
+                },
+                "ST_conf": {
+                  "Mc": 0.0009,
+                  "b_value": 0.0146,
+                  "lambda_rate": 0.0043,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0441,
+                  "GMM_choice": 0.0022
+                },
+                "output_mean_g": 0.3335,
+                "output_sd_g": 0.1074
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0042,
+                  "b_value": 0.2246,
+                  "lambda_rate": 0.0299,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.6866,
+                  "GMM_choice": 0.0068
+                },
+                "S1_conf": {
+                  "Mc": 0.0044,
+                  "b_value": 0.0361,
+                  "lambda_rate": 0.0119,
+                  "Mmax": 0.0025,
+                  "zone_geom": 0.047,
+                  "GMM_choice": 0.0097
+                },
+                "ST": {
+                  "Mc": 0.0052,
+                  "b_value": 0.2402,
+                  "lambda_rate": 0.0362,
+                  "Mmax": 0.0018,
+                  "zone_geom": 0.7204,
+                  "GMM_choice": 0.0215
+                },
+                "ST_conf": {
+                  "Mc": 0.0005,
+                  "b_value": 0.019,
+                  "lambda_rate": 0.0034,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0451,
+                  "GMM_choice": 0.0025
+                },
+                "output_mean_g": 0.7188,
+                "output_sd_g": 0.2568
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0191,
+                  "b_value": 0.1677,
+                  "lambda_rate": 0.052,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.5556,
+                  "GMM_choice": 0.1273
+                },
+                "S1_conf": {
+                  "Mc": 0.0095,
+                  "b_value": 0.0292,
+                  "lambda_rate": 0.0153,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0424,
+                  "GMM_choice": 0.0339
+                },
+                "ST": {
+                  "Mc": 0.0221,
+                  "b_value": 0.1585,
+                  "lambda_rate": 0.0519,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.6285,
+                  "GMM_choice": 0.2262
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.013,
+                  "lambda_rate": 0.0044,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0458,
+                  "GMM_choice": 0.0195
+                },
+                "output_mean_g": 0.6856,
+                "output_sd_g": 0.1503
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0088,
+                  "b_value": 0.2573,
+                  "lambda_rate": 0.038,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.4767,
+                  "GMM_choice": 0.1543
+                },
+                "S1_conf": {
+                  "Mc": 0.0067,
+                  "b_value": 0.035,
+                  "lambda_rate": 0.0128,
+                  "Mmax": 0.002,
+                  "zone_geom": 0.0394,
+                  "GMM_choice": 0.0327
+                },
+                "ST": {
+                  "Mc": 0.0111,
+                  "b_value": 0.2452,
+                  "lambda_rate": 0.0369,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.5382,
+                  "GMM_choice": 0.2373
+                },
+                "ST_conf": {
+                  "Mc": 0.001,
+                  "b_value": 0.018,
+                  "lambda_rate": 0.0031,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0383,
+                  "GMM_choice": 0.0202
+                },
+                "output_mean_g": 1.3697,
+                "output_sd_g": 0.3226
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0216,
+                  "b_value": 0.7507,
+                  "lambda_rate": 0.0932,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.0908,
+                  "GMM_choice": 0.0268
+                },
+                "S1_conf": {
+                  "Mc": 0.0096,
+                  "b_value": 0.0677,
+                  "lambda_rate": 0.0198,
+                  "Mmax": 0.0019,
+                  "zone_geom": 0.019,
+                  "GMM_choice": 0.0137
+                },
+                "ST": {
+                  "Mc": 0.0235,
+                  "b_value": 0.751,
+                  "lambda_rate": 0.0957,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.1012,
+                  "GMM_choice": 0.0478
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.0424,
+                  "lambda_rate": 0.0084,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0088,
+                  "GMM_choice": 0.0045
+                },
+                "output_mean_g": 0.6427,
+                "output_sd_g": 0.1246
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0099,
+                  "b_value": 0.8357,
+                  "lambda_rate": 0.0598,
+                  "Mmax": 0.0128,
+                  "zone_geom": 0.0479,
+                  "GMM_choice": 0.023
+                },
+                "S1_conf": {
+                  "Mc": 0.0061,
+                  "b_value": 0.0696,
+                  "lambda_rate": 0.0161,
+                  "Mmax": 0.012,
+                  "zone_geom": 0.0163,
+                  "GMM_choice": 0.0126
+                },
+                "ST": {
+                  "Mc": 0.0098,
+                  "b_value": 0.8599,
+                  "lambda_rate": 0.0803,
+                  "Mmax": 0.061,
+                  "zone_geom": 0.0694,
+                  "GMM_choice": 0.0713
+                },
+                "ST_conf": {
+                  "Mc": 0.0008,
+                  "b_value": 0.0438,
+                  "lambda_rate": 0.0306,
+                  "Mmax": 0.0628,
+                  "zone_geom": 0.0361,
+                  "GMM_choice": 0.0553
+                },
+                "output_mean_g": 1.497,
+                "output_sd_g": 0.3305
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.1882,
+              "Pokhara": 0.1944,
+              "Biratnagar": 0.0448,
+              "Dhangadhi": 0.3141
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.0374,
+              "Pokhara": 0.0356,
+              "Biratnagar": 0.0188,
+              "Dhangadhi": 0.0457
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0013,
+              "Pokhara": 0.0028,
+              "Biratnagar": 0.0018,
+              "Dhangadhi": 0.0608
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0002,
+              "Pokhara": 0.0004,
+              "Biratnagar": 0.0002,
+              "Dhangadhi": 0.0628
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": false
+            },
+            "H1b_n_sites_exceeding_noise_floor": 3,
+            "H1b_supported": true
+          }
+        },
+        "shift_0p50deg": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 4096,
+          "geom_shift_deg": 0.5,
+          "gmm_mode": "baseline_4gmm",
+          "dirichlet_scale": 1.0,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0111,
+                  "b_value": 0.0298,
+                  "lambda_rate": 0.0354,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.6175,
+                  "GMM_choice": 0.1821
+                },
+                "S1_conf": {
+                  "Mc": 0.0132,
+                  "b_value": 0.0187,
+                  "lambda_rate": 0.0223,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0867,
+                  "GMM_choice": 0.0797
+                },
+                "ST": {
+                  "Mc": 0.0131,
+                  "b_value": 0.0249,
+                  "lambda_rate": 0.0337,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7201,
+                  "GMM_choice": 0.3205
+                },
+                "ST_conf": {
+                  "Mc": 0.0027,
+                  "b_value": 0.0042,
+                  "lambda_rate": 0.0067,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1041,
+                  "GMM_choice": 0.0618
+                },
+                "output_mean_g": 0.5763,
+                "output_sd_g": 0.2083
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.005,
+                  "b_value": 0.0482,
+                  "lambda_rate": 0.0212,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.6868,
+                  "GMM_choice": 0.1561
+                },
+                "S1_conf": {
+                  "Mc": 0.0095,
+                  "b_value": 0.0244,
+                  "lambda_rate": 0.0174,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0868,
+                  "GMM_choice": 0.0658
+                },
+                "ST": {
+                  "Mc": 0.0063,
+                  "b_value": 0.0405,
+                  "lambda_rate": 0.0197,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.7624,
+                  "GMM_choice": 0.2461
+                },
+                "ST_conf": {
+                  "Mc": 0.0012,
+                  "b_value": 0.0068,
+                  "lambda_rate": 0.0034,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0951,
+                  "GMM_choice": 0.0469
+                },
+                "output_mean_g": 1.1505,
+                "output_sd_g": 0.4398
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0233,
+                  "b_value": 0.3768,
+                  "lambda_rate": 0.099,
+                  "Mmax": 0.0017,
+                  "zone_geom": 0.3597,
+                  "GMM_choice": 0.0691
+                },
+                "S1_conf": {
+                  "Mc": 0.0196,
+                  "b_value": 0.075,
+                  "lambda_rate": 0.0397,
+                  "Mmax": 0.0024,
+                  "zone_geom": 0.075,
+                  "GMM_choice": 0.0503
+                },
+                "ST": {
+                  "Mc": 0.0248,
+                  "b_value": 0.3768,
+                  "lambda_rate": 0.1006,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.4068,
+                  "GMM_choice": 0.14
+                },
+                "ST_conf": {
+                  "Mc": 0.0041,
+                  "b_value": 0.056,
+                  "lambda_rate": 0.0151,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0619,
+                  "GMM_choice": 0.0264
+                },
+                "output_mean_g": 0.4097,
+                "output_sd_g": 0.0861
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0123,
+                  "b_value": 0.5349,
+                  "lambda_rate": 0.0744,
+                  "Mmax": 0.0033,
+                  "zone_geom": 0.2652,
+                  "GMM_choice": 0.0653
+                },
+                "S1_conf": {
+                  "Mc": 0.0141,
+                  "b_value": 0.0921,
+                  "lambda_rate": 0.034,
+                  "Mmax": 0.0046,
+                  "zone_geom": 0.0663,
+                  "GMM_choice": 0.0428
+                },
+                "ST": {
+                  "Mc": 0.0127,
+                  "b_value": 0.5378,
+                  "lambda_rate": 0.0754,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.2993,
+                  "GMM_choice": 0.1103
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.0728,
+                  "lambda_rate": 0.0111,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0461,
+                  "GMM_choice": 0.0219
+                },
+                "output_mean_g": 0.9083,
+                "output_sd_g": 0.2068
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0458,
+                  "b_value": 0.1597,
+                  "lambda_rate": 0.1088,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.455,
+                  "GMM_choice": 0.1545
+                },
+                "S1_conf": {
+                  "Mc": 0.0236,
+                  "b_value": 0.0475,
+                  "lambda_rate": 0.0356,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.0845,
+                  "GMM_choice": 0.0696
+                },
+                "ST": {
+                  "Mc": 0.0367,
+                  "b_value": 0.1499,
+                  "lambda_rate": 0.1008,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.5189,
+                  "GMM_choice": 0.2118
+                },
+                "ST_conf": {
+                  "Mc": 0.0061,
+                  "b_value": 0.0245,
+                  "lambda_rate": 0.0149,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0888,
+                  "GMM_choice": 0.0332
+                },
+                "output_mean_g": 0.435,
+                "output_sd_g": 0.0757
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0233,
+                  "b_value": 0.2454,
+                  "lambda_rate": 0.0698,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.4072,
+                  "GMM_choice": 0.1833
+                },
+                "S1_conf": {
+                  "Mc": 0.0161,
+                  "b_value": 0.0595,
+                  "lambda_rate": 0.028,
+                  "Mmax": 0.0026,
+                  "zone_geom": 0.0809,
+                  "GMM_choice": 0.0692
+                },
+                "ST": {
+                  "Mc": 0.0169,
+                  "b_value": 0.2327,
+                  "lambda_rate": 0.0629,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.4733,
+                  "GMM_choice": 0.2265
+                },
+                "ST_conf": {
+                  "Mc": 0.0029,
+                  "b_value": 0.0364,
+                  "lambda_rate": 0.0095,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0811,
+                  "GMM_choice": 0.0344
+                },
+                "output_mean_g": 0.8496,
+                "output_sd_g": 0.1732
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0368,
+                  "b_value": 0.6891,
+                  "lambda_rate": 0.1381,
+                  "Mmax": 0.0022,
+                  "zone_geom": 0.0442,
+                  "GMM_choice": 0.0917
+                },
+                "S1_conf": {
+                  "Mc": 0.0231,
+                  "b_value": 0.1022,
+                  "lambda_rate": 0.0429,
+                  "Mmax": 0.0036,
+                  "zone_geom": 0.0246,
+                  "GMM_choice": 0.0356
+                },
+                "ST": {
+                  "Mc": 0.0324,
+                  "b_value": 0.6972,
+                  "lambda_rate": 0.1421,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.0504,
+                  "GMM_choice": 0.0879
+                },
+                "ST_conf": {
+                  "Mc": 0.0054,
+                  "b_value": 0.0909,
+                  "lambda_rate": 0.021,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0105,
+                  "GMM_choice": 0.0145
+                },
+                "output_mean_g": 0.3012,
+                "output_sd_g": 0.0514
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0163,
+                  "b_value": 0.806,
+                  "lambda_rate": 0.0911,
+                  "Mmax": 0.0039,
+                  "zone_geom": 0.0272,
+                  "GMM_choice": 0.0608
+                },
+                "S1_conf": {
+                  "Mc": 0.0151,
+                  "b_value": 0.1132,
+                  "lambda_rate": 0.035,
+                  "Mmax": 0.0064,
+                  "zone_geom": 0.0206,
+                  "GMM_choice": 0.0294
+                },
+                "ST": {
+                  "Mc": 0.0139,
+                  "b_value": 0.8097,
+                  "lambda_rate": 0.0935,
+                  "Mmax": 0.0034,
+                  "zone_geom": 0.0343,
+                  "GMM_choice": 0.0512
+                },
+                "ST_conf": {
+                  "Mc": 0.0024,
+                  "b_value": 0.0964,
+                  "lambda_rate": 0.014,
+                  "Mmax": 0.0009,
+                  "zone_geom": 0.0072,
+                  "GMM_choice": 0.0085
+                },
+                "output_mean_g": 0.6738,
+                "output_sd_g": 0.1383
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.004,
+                  "b_value": 0.0191,
+                  "lambda_rate": 0.0122,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.8604,
+                  "GMM_choice": 0.0073
+                },
+                "S1_conf": {
+                  "Mc": 0.0084,
+                  "b_value": 0.0193,
+                  "lambda_rate": 0.0172,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.0963,
+                  "GMM_choice": 0.0307
+                },
+                "ST": {
+                  "Mc": 0.0056,
+                  "b_value": 0.0185,
+                  "lambda_rate": 0.0184,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.908,
+                  "GMM_choice": 0.064
+                },
+                "ST_conf": {
+                  "Mc": 0.0013,
+                  "b_value": 0.0048,
+                  "lambda_rate": 0.0035,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0937,
+                  "GMM_choice": 0.0182
+                },
+                "output_mean_g": 0.3532,
+                "output_sd_g": 0.1867
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0024,
+                  "b_value": 0.0328,
+                  "lambda_rate": 0.0088,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.8387,
+                  "GMM_choice": 0.0108
+                },
+                "S1_conf": {
+                  "Mc": 0.0064,
+                  "b_value": 0.0278,
+                  "lambda_rate": 0.0148,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.0981,
+                  "GMM_choice": 0.0322
+                },
+                "ST": {
+                  "Mc": 0.0033,
+                  "b_value": 0.0346,
+                  "lambda_rate": 0.0137,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.8908,
+                  "GMM_choice": 0.0747
+                },
+                "ST_conf": {
+                  "Mc": 0.0008,
+                  "b_value": 0.0092,
+                  "lambda_rate": 0.0026,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0948,
+                  "GMM_choice": 0.0205
+                },
+                "output_mean_g": 0.6897,
+                "output_sd_g": 0.38
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.006,
+                  "b_value": 0.1413,
+                  "lambda_rate": 0.0308,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.766,
+                  "GMM_choice": 0.0
+                },
+                "S1_conf": {
+                  "Mc": 0.0102,
+                  "b_value": 0.0555,
+                  "lambda_rate": 0.0245,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0874,
+                  "GMM_choice": 0.0172
+                },
+                "ST": {
+                  "Mc": 0.0078,
+                  "b_value": 0.164,
+                  "lambda_rate": 0.0405,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.805,
+                  "GMM_choice": 0.0199
+                },
+                "ST_conf": {
+                  "Mc": 0.0015,
+                  "b_value": 0.0357,
+                  "lambda_rate": 0.0065,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0855,
+                  "GMM_choice": 0.0035
+                },
+                "output_mean_g": 0.3429,
+                "output_sd_g": 0.1272
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0031,
+                  "b_value": 0.1803,
+                  "lambda_rate": 0.0219,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.7249,
+                  "GMM_choice": 0.0
+                },
+                "S1_conf": {
+                  "Mc": 0.0073,
+                  "b_value": 0.0675,
+                  "lambda_rate": 0.021,
+                  "Mmax": 0.0047,
+                  "zone_geom": 0.0914,
+                  "GMM_choice": 0.0162
+                },
+                "ST": {
+                  "Mc": 0.004,
+                  "b_value": 0.2197,
+                  "lambda_rate": 0.0308,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.7799,
+                  "GMM_choice": 0.0189
+                },
+                "ST_conf": {
+                  "Mc": 0.0008,
+                  "b_value": 0.0477,
+                  "lambda_rate": 0.0052,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0883,
+                  "GMM_choice": 0.0043
+                },
+                "output_mean_g": 0.7425,
+                "output_sd_g": 0.3071
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0162,
+                  "b_value": 0.1542,
+                  "lambda_rate": 0.0489,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.6065,
+                  "GMM_choice": 0.0917
+                },
+                "S1_conf": {
+                  "Mc": 0.0166,
+                  "b_value": 0.0479,
+                  "lambda_rate": 0.0261,
+                  "Mmax": 0.0016,
+                  "zone_geom": 0.1057,
+                  "GMM_choice": 0.0513
+                },
+                "ST": {
+                  "Mc": 0.0173,
+                  "b_value": 0.1519,
+                  "lambda_rate": 0.0438,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.6778,
+                  "GMM_choice": 0.1756
+                },
+                "ST_conf": {
+                  "Mc": 0.0031,
+                  "b_value": 0.0277,
+                  "lambda_rate": 0.0075,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0991,
+                  "GMM_choice": 0.0419
+                },
+                "output_mean_g": 0.6201,
+                "output_sd_g": 0.1442
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0086,
+                  "b_value": 0.2568,
+                  "lambda_rate": 0.0375,
+                  "Mmax": 0.0022,
+                  "zone_geom": 0.518,
+                  "GMM_choice": 0.1206
+                },
+                "S1_conf": {
+                  "Mc": 0.012,
+                  "b_value": 0.0643,
+                  "lambda_rate": 0.0224,
+                  "Mmax": 0.0041,
+                  "zone_geom": 0.0971,
+                  "GMM_choice": 0.0497
+                },
+                "ST": {
+                  "Mc": 0.0087,
+                  "b_value": 0.2513,
+                  "lambda_rate": 0.0328,
+                  "Mmax": 0.0014,
+                  "zone_geom": 0.5824,
+                  "GMM_choice": 0.1812
+                },
+                "ST_conf": {
+                  "Mc": 0.0015,
+                  "b_value": 0.043,
+                  "lambda_rate": 0.0054,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0834,
+                  "GMM_choice": 0.0409
+                },
+                "output_mean_g": 1.2383,
+                "output_sd_g": 0.3095
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0178,
+                  "b_value": 0.6221,
+                  "lambda_rate": 0.0784,
+                  "Mmax": 0.0019,
+                  "zone_geom": 0.2233,
+                  "GMM_choice": 0.0259
+                },
+                "S1_conf": {
+                  "Mc": 0.0169,
+                  "b_value": 0.117,
+                  "lambda_rate": 0.0343,
+                  "Mmax": 0.0038,
+                  "zone_geom": 0.0697,
+                  "GMM_choice": 0.0276
+                },
+                "ST": {
+                  "Mc": 0.0186,
+                  "b_value": 0.6499,
+                  "lambda_rate": 0.0779,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.2423,
+                  "GMM_choice": 0.0427
+                },
+                "ST_conf": {
+                  "Mc": 0.0032,
+                  "b_value": 0.0793,
+                  "lambda_rate": 0.0116,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0378,
+                  "GMM_choice": 0.007
+                },
+                "output_mean_g": 0.6085,
+                "output_sd_g": 0.1313
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0091,
+                  "b_value": 0.6511,
+                  "lambda_rate": 0.0555,
+                  "Mmax": 0.0099,
+                  "zone_geom": 0.1428,
+                  "GMM_choice": 0.0169
+                },
+                "S1_conf": {
+                  "Mc": 0.011,
+                  "b_value": 0.1547,
+                  "lambda_rate": 0.0282,
+                  "Mmax": 0.0113,
+                  "zone_geom": 0.0599,
+                  "GMM_choice": 0.0222
+                },
+                "ST": {
+                  "Mc": 0.0081,
+                  "b_value": 0.7734,
+                  "lambda_rate": 0.0549,
+                  "Mmax": 0.0804,
+                  "zone_geom": 0.2231,
+                  "GMM_choice": 0.0266
+                },
+                "ST_conf": {
+                  "Mc": 0.0013,
+                  "b_value": 0.0897,
+                  "lambda_rate": 0.0084,
+                  "Mmax": 0.1409,
+                  "zone_geom": 0.104,
+                  "GMM_choice": 0.0046
+                },
+                "output_mean_g": 1.4244,
+                "output_sd_g": 0.3439
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.223,
+              "Pokhara": 0.36,
+              "Biratnagar": 0.0304,
+              "Dhangadhi": 0.2621
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.0829,
+              "Pokhara": 0.0875,
+              "Biratnagar": 0.0372,
+              "Dhangadhi": 0.0721
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0015,
+              "Pokhara": 0.0033,
+              "Biratnagar": 0.0015,
+              "Dhangadhi": 0.0802
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0004,
+              "Pokhara": 0.0009,
+              "Biratnagar": 0.0004,
+              "Dhangadhi": 0.1409
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": false
+            },
+            "H1b_n_sites_exceeding_noise_floor": 3,
+            "H1b_supported": true
+          }
+        }
+      },
+      "gmm_and_dirichlet_sweep": {
+        "4gmm_dirichlet_1p0": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 28672,
+          "geom_shift_deg": 0.3,
+          "gmm_mode": "baseline_4gmm",
+          "dirichlet_scale": 1.0,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0098,
+                  "b_value": 0.0204,
+                  "lambda_rate": 0.0259,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.6375,
+                  "GMM_choice": 0.158
+                },
+                "S1_conf": {
+                  "Mc": 0.0071,
+                  "b_value": 0.0084,
+                  "lambda_rate": 0.0116,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0468,
+                  "GMM_choice": 0.0357
+                },
+                "ST": {
+                  "Mc": 0.0129,
+                  "b_value": 0.0166,
+                  "lambda_rate": 0.0291,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.759,
+                  "GMM_choice": 0.2968
+                },
+                "ST_conf": {
+                  "Mc": 0.0014,
+                  "b_value": 0.0015,
+                  "lambda_rate": 0.0031,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0588,
+                  "GMM_choice": 0.0295
+                },
+                "output_mean_g": 0.6567,
+                "output_sd_g": 0.2643
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0035,
+                  "b_value": 0.0316,
+                  "lambda_rate": 0.0165,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7363,
+                  "GMM_choice": 0.122
+                },
+                "S1_conf": {
+                  "Mc": 0.005,
+                  "b_value": 0.0122,
+                  "lambda_rate": 0.0093,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0466,
+                  "GMM_choice": 0.0302
+                },
+                "ST": {
+                  "Mc": 0.0062,
+                  "b_value": 0.0421,
+                  "lambda_rate": 0.0243,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.8229,
+                  "GMM_choice": 0.2246
+                },
+                "ST_conf": {
+                  "Mc": 0.0006,
+                  "b_value": 0.0201,
+                  "lambda_rate": 0.0146,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0521,
+                  "GMM_choice": 0.0253
+                },
+                "output_mean_g": 1.311,
+                "output_sd_g": 0.5303
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0239,
+                  "b_value": 0.35,
+                  "lambda_rate": 0.0998,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.3698,
+                  "GMM_choice": 0.0778
+                },
+                "S1_conf": {
+                  "Mc": 0.0104,
+                  "b_value": 0.0418,
+                  "lambda_rate": 0.0208,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.0382,
+                  "GMM_choice": 0.0282
+                },
+                "ST": {
+                  "Mc": 0.027,
+                  "b_value": 0.3419,
+                  "lambda_rate": 0.0996,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.4334,
+                  "GMM_choice": 0.1662
+                },
+                "ST_conf": {
+                  "Mc": 0.0023,
+                  "b_value": 0.026,
+                  "lambda_rate": 0.0085,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0368,
+                  "GMM_choice": 0.0165
+                },
+                "output_mean_g": 0.4373,
+                "output_sd_g": 0.0925
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0124,
+                  "b_value": 0.5301,
+                  "lambda_rate": 0.0789,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.2626,
+                  "GMM_choice": 0.0697
+                },
+                "S1_conf": {
+                  "Mc": 0.0076,
+                  "b_value": 0.0505,
+                  "lambda_rate": 0.0182,
+                  "Mmax": 0.002,
+                  "zone_geom": 0.033,
+                  "GMM_choice": 0.0238
+                },
+                "ST": {
+                  "Mc": 0.0143,
+                  "b_value": 0.5227,
+                  "lambda_rate": 0.0788,
+                  "Mmax": 0.0013,
+                  "zone_geom": 0.3013,
+                  "GMM_choice": 0.1258
+                },
+                "ST_conf": {
+                  "Mc": 0.0012,
+                  "b_value": 0.0344,
+                  "lambda_rate": 0.0065,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0252,
+                  "GMM_choice": 0.0126
+                },
+                "output_mean_g": 0.9631,
+                "output_sd_g": 0.2113
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0239,
+                  "b_value": 0.1224,
+                  "lambda_rate": 0.0753,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.6205,
+                  "GMM_choice": 0.0481
+                },
+                "S1_conf": {
+                  "Mc": 0.0094,
+                  "b_value": 0.0225,
+                  "lambda_rate": 0.0172,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0427,
+                  "GMM_choice": 0.0259
+                },
+                "ST": {
+                  "Mc": 0.0278,
+                  "b_value": 0.1279,
+                  "lambda_rate": 0.0801,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.6885,
+                  "GMM_choice": 0.1662
+                },
+                "ST_conf": {
+                  "Mc": 0.0024,
+                  "b_value": 0.0106,
+                  "lambda_rate": 0.0062,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0455,
+                  "GMM_choice": 0.0162
+                },
+                "output_mean_g": 0.4136,
+                "output_sd_g": 0.083
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.011,
+                  "b_value": 0.2015,
+                  "lambda_rate": 0.0494,
+                  "Mmax": 0.0009,
+                  "zone_geom": 0.5761,
+                  "GMM_choice": 0.0586
+                },
+                "S1_conf": {
+                  "Mc": 0.0065,
+                  "b_value": 0.0291,
+                  "lambda_rate": 0.0138,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.042,
+                  "GMM_choice": 0.0261
+                },
+                "ST": {
+                  "Mc": 0.0132,
+                  "b_value": 0.2081,
+                  "lambda_rate": 0.0525,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.6408,
+                  "GMM_choice": 0.1732
+                },
+                "ST_conf": {
+                  "Mc": 0.0011,
+                  "b_value": 0.0171,
+                  "lambda_rate": 0.0041,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0418,
+                  "GMM_choice": 0.0173
+                },
+                "output_mean_g": 0.8035,
+                "output_sd_g": 0.1869
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0259,
+                  "b_value": 0.6463,
+                  "lambda_rate": 0.126,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.1011,
+                  "GMM_choice": 0.0694
+                },
+                "S1_conf": {
+                  "Mc": 0.01,
+                  "b_value": 0.0578,
+                  "lambda_rate": 0.0212,
+                  "Mmax": 0.0018,
+                  "zone_geom": 0.0211,
+                  "GMM_choice": 0.019
+                },
+                "ST": {
+                  "Mc": 0.0283,
+                  "b_value": 0.6594,
+                  "lambda_rate": 0.1305,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.1171,
+                  "GMM_choice": 0.0947
+                },
+                "ST_conf": {
+                  "Mc": 0.0023,
+                  "b_value": 0.0437,
+                  "lambda_rate": 0.0101,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0095,
+                  "GMM_choice": 0.0077
+                },
+                "output_mean_g": 0.2992,
+                "output_sd_g": 0.0542
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.011,
+                  "b_value": 0.7819,
+                  "lambda_rate": 0.0858,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0643,
+                  "GMM_choice": 0.03
+                },
+                "S1_conf": {
+                  "Mc": 0.0067,
+                  "b_value": 0.0638,
+                  "lambda_rate": 0.0176,
+                  "Mmax": 0.0033,
+                  "zone_geom": 0.0173,
+                  "GMM_choice": 0.0146
+                },
+                "ST": {
+                  "Mc": 0.0125,
+                  "b_value": 0.7922,
+                  "lambda_rate": 0.0896,
+                  "Mmax": 0.0029,
+                  "zone_geom": 0.0776,
+                  "GMM_choice": 0.0528
+                },
+                "ST_conf": {
+                  "Mc": 0.001,
+                  "b_value": 0.0467,
+                  "lambda_rate": 0.0072,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0067,
+                  "GMM_choice": 0.0044
+                },
+                "output_mean_g": 0.67,
+                "output_sd_g": 0.144
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0046,
+                  "b_value": 0.0157,
+                  "lambda_rate": 0.014,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.8923,
+                  "GMM_choice": 0.0245
+                },
+                "S1_conf": {
+                  "Mc": 0.0046,
+                  "b_value": 0.0086,
+                  "lambda_rate": 0.0086,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0543,
+                  "GMM_choice": 0.0161
+                },
+                "ST": {
+                  "Mc": 0.0061,
+                  "b_value": 0.0168,
+                  "lambda_rate": 0.0181,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.9268,
+                  "GMM_choice": 0.0572
+                },
+                "ST_conf": {
+                  "Mc": 0.0007,
+                  "b_value": 0.0017,
+                  "lambda_rate": 0.002,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0538,
+                  "GMM_choice": 0.0075
+                },
+                "output_mean_g": 0.3432,
+                "output_sd_g": 0.1731
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0026,
+                  "b_value": 0.0268,
+                  "lambda_rate": 0.0099,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.8735,
+                  "GMM_choice": 0.0289
+                },
+                "S1_conf": {
+                  "Mc": 0.0035,
+                  "b_value": 0.0118,
+                  "lambda_rate": 0.0074,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0547,
+                  "GMM_choice": 0.017
+                },
+                "ST": {
+                  "Mc": 0.0035,
+                  "b_value": 0.0304,
+                  "lambda_rate": 0.0132,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.9181,
+                  "GMM_choice": 0.0676
+                },
+                "ST_conf": {
+                  "Mc": 0.0004,
+                  "b_value": 0.0031,
+                  "lambda_rate": 0.0015,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0549,
+                  "GMM_choice": 0.0085
+                },
+                "output_mean_g": 0.669,
+                "output_sd_g": 0.3555
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0086,
+                  "b_value": 0.175,
+                  "lambda_rate": 0.0415,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.727,
+                  "GMM_choice": 0.0104
+                },
+                "S1_conf": {
+                  "Mc": 0.006,
+                  "b_value": 0.0306,
+                  "lambda_rate": 0.0137,
+                  "Mmax": 0.0014,
+                  "zone_geom": 0.0475,
+                  "GMM_choice": 0.0101
+                },
+                "ST": {
+                  "Mc": 0.01,
+                  "b_value": 0.1839,
+                  "lambda_rate": 0.048,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.7493,
+                  "GMM_choice": 0.0235
+                },
+                "ST_conf": {
+                  "Mc": 0.0009,
+                  "b_value": 0.0146,
+                  "lambda_rate": 0.0043,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0441,
+                  "GMM_choice": 0.0022
+                },
+                "output_mean_g": 0.3335,
+                "output_sd_g": 0.1074
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0042,
+                  "b_value": 0.2246,
+                  "lambda_rate": 0.0299,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.6866,
+                  "GMM_choice": 0.0068
+                },
+                "S1_conf": {
+                  "Mc": 0.0044,
+                  "b_value": 0.0361,
+                  "lambda_rate": 0.0119,
+                  "Mmax": 0.0025,
+                  "zone_geom": 0.047,
+                  "GMM_choice": 0.0097
+                },
+                "ST": {
+                  "Mc": 0.0052,
+                  "b_value": 0.2402,
+                  "lambda_rate": 0.0362,
+                  "Mmax": 0.0018,
+                  "zone_geom": 0.7204,
+                  "GMM_choice": 0.0215
+                },
+                "ST_conf": {
+                  "Mc": 0.0005,
+                  "b_value": 0.019,
+                  "lambda_rate": 0.0034,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0451,
+                  "GMM_choice": 0.0025
+                },
+                "output_mean_g": 0.7188,
+                "output_sd_g": 0.2568
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0191,
+                  "b_value": 0.1677,
+                  "lambda_rate": 0.052,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.5556,
+                  "GMM_choice": 0.1273
+                },
+                "S1_conf": {
+                  "Mc": 0.0095,
+                  "b_value": 0.0292,
+                  "lambda_rate": 0.0153,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0424,
+                  "GMM_choice": 0.0339
+                },
+                "ST": {
+                  "Mc": 0.0221,
+                  "b_value": 0.1585,
+                  "lambda_rate": 0.0519,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.6285,
+                  "GMM_choice": 0.2262
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.013,
+                  "lambda_rate": 0.0044,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0458,
+                  "GMM_choice": 0.0195
+                },
+                "output_mean_g": 0.6856,
+                "output_sd_g": 0.1503
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0088,
+                  "b_value": 0.2573,
+                  "lambda_rate": 0.038,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.4767,
+                  "GMM_choice": 0.1543
+                },
+                "S1_conf": {
+                  "Mc": 0.0067,
+                  "b_value": 0.035,
+                  "lambda_rate": 0.0128,
+                  "Mmax": 0.002,
+                  "zone_geom": 0.0394,
+                  "GMM_choice": 0.0327
+                },
+                "ST": {
+                  "Mc": 0.0111,
+                  "b_value": 0.2452,
+                  "lambda_rate": 0.0369,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.5382,
+                  "GMM_choice": 0.2373
+                },
+                "ST_conf": {
+                  "Mc": 0.001,
+                  "b_value": 0.018,
+                  "lambda_rate": 0.0031,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0383,
+                  "GMM_choice": 0.0202
+                },
+                "output_mean_g": 1.3697,
+                "output_sd_g": 0.3226
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0216,
+                  "b_value": 0.7507,
+                  "lambda_rate": 0.0932,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.0908,
+                  "GMM_choice": 0.0268
+                },
+                "S1_conf": {
+                  "Mc": 0.0096,
+                  "b_value": 0.0677,
+                  "lambda_rate": 0.0198,
+                  "Mmax": 0.0019,
+                  "zone_geom": 0.019,
+                  "GMM_choice": 0.0137
+                },
+                "ST": {
+                  "Mc": 0.0235,
+                  "b_value": 0.751,
+                  "lambda_rate": 0.0957,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.1012,
+                  "GMM_choice": 0.0478
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.0424,
+                  "lambda_rate": 0.0084,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0088,
+                  "GMM_choice": 0.0045
+                },
+                "output_mean_g": 0.6427,
+                "output_sd_g": 0.1246
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0099,
+                  "b_value": 0.8357,
+                  "lambda_rate": 0.0598,
+                  "Mmax": 0.0128,
+                  "zone_geom": 0.0479,
+                  "GMM_choice": 0.023
+                },
+                "S1_conf": {
+                  "Mc": 0.0061,
+                  "b_value": 0.0696,
+                  "lambda_rate": 0.0161,
+                  "Mmax": 0.012,
+                  "zone_geom": 0.0163,
+                  "GMM_choice": 0.0126
+                },
+                "ST": {
+                  "Mc": 0.0098,
+                  "b_value": 0.8599,
+                  "lambda_rate": 0.0803,
+                  "Mmax": 0.061,
+                  "zone_geom": 0.0694,
+                  "GMM_choice": 0.0713
+                },
+                "ST_conf": {
+                  "Mc": 0.0008,
+                  "b_value": 0.0438,
+                  "lambda_rate": 0.0306,
+                  "Mmax": 0.0628,
+                  "zone_geom": 0.0361,
+                  "GMM_choice": 0.0553
+                },
+                "output_mean_g": 1.497,
+                "output_sd_g": 0.3305
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.1882,
+              "Pokhara": 0.1944,
+              "Biratnagar": 0.0448,
+              "Dhangadhi": 0.3141
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.0374,
+              "Pokhara": 0.0356,
+              "Biratnagar": 0.0188,
+              "Dhangadhi": 0.0457
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0013,
+              "Pokhara": 0.0028,
+              "Biratnagar": 0.0018,
+              "Dhangadhi": 0.0608
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0002,
+              "Pokhara": 0.0004,
+              "Biratnagar": 0.0002,
+              "Dhangadhi": 0.0628
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": false
+            },
+            "H1b_n_sites_exceeding_noise_floor": 3,
+            "H1b_supported": true
+          },
+          "label": "4-GMM Baseline (Dirichlet, scale=1.0)"
+        },
+        "7gmm_dirichlet_1p0": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 4096,
+          "geom_shift_deg": 0.3,
+          "gmm_mode": "expanded_7gmm_dirichlet",
+          "dirichlet_scale": 1.0,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0191,
+                  "b_value": 0.0448,
+                  "lambda_rate": 0.0451,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.5362,
+                  "GMM_choice": 0.2619
+                },
+                "S1_conf": {
+                  "Mc": 0.0159,
+                  "b_value": 0.0293,
+                  "lambda_rate": 0.036,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.1158,
+                  "GMM_choice": 0.1122
+                },
+                "ST": {
+                  "Mc": 0.0181,
+                  "b_value": 0.0367,
+                  "lambda_rate": 0.0455,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7316,
+                  "GMM_choice": 0.4631
+                },
+                "ST_conf": {
+                  "Mc": 0.0048,
+                  "b_value": 0.0073,
+                  "lambda_rate": 0.0114,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1491,
+                  "GMM_choice": 0.0855
+                },
+                "output_mean_g": 0.5621,
+                "output_sd_g": 0.1744
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0097,
+                  "b_value": 0.0634,
+                  "lambda_rate": 0.0256,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.6194,
+                  "GMM_choice": 0.2138
+                },
+                "S1_conf": {
+                  "Mc": 0.0107,
+                  "b_value": 0.03,
+                  "lambda_rate": 0.0234,
+                  "Mmax": 0.0014,
+                  "zone_geom": 0.1098,
+                  "GMM_choice": 0.0809
+                },
+                "ST": {
+                  "Mc": 0.008,
+                  "b_value": 0.0477,
+                  "lambda_rate": 0.0239,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.7586,
+                  "GMM_choice": 0.3892
+                },
+                "ST_conf": {
+                  "Mc": 0.0018,
+                  "b_value": 0.0084,
+                  "lambda_rate": 0.0048,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1214,
+                  "GMM_choice": 0.0675
+                },
+                "output_mean_g": 1.1239,
+                "output_sd_g": 0.387
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0369,
+                  "b_value": 0.5407,
+                  "lambda_rate": 0.1194,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1774,
+                  "GMM_choice": 0.0841
+                },
+                "S1_conf": {
+                  "Mc": 0.0232,
+                  "b_value": 0.1009,
+                  "lambda_rate": 0.0486,
+                  "Mmax": 0.0039,
+                  "zone_geom": 0.0676,
+                  "GMM_choice": 0.0552
+                },
+                "ST": {
+                  "Mc": 0.0299,
+                  "b_value": 0.5396,
+                  "lambda_rate": 0.1283,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.2438,
+                  "GMM_choice": 0.1503
+                },
+                "ST_conf": {
+                  "Mc": 0.0051,
+                  "b_value": 0.0707,
+                  "lambda_rate": 0.0188,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0492,
+                  "GMM_choice": 0.0257
+                },
+                "output_mean_g": 0.431,
+                "output_sd_g": 0.079
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0182,
+                  "b_value": 0.6985,
+                  "lambda_rate": 0.0822,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.1002,
+                  "GMM_choice": 0.0609
+                },
+                "S1_conf": {
+                  "Mc": 0.0155,
+                  "b_value": 0.1112,
+                  "lambda_rate": 0.0381,
+                  "Mmax": 0.006,
+                  "zone_geom": 0.0529,
+                  "GMM_choice": 0.0446
+                },
+                "ST": {
+                  "Mc": 0.0138,
+                  "b_value": 0.6924,
+                  "lambda_rate": 0.0897,
+                  "Mmax": 0.0023,
+                  "zone_geom": 0.1459,
+                  "GMM_choice": 0.1039
+                },
+                "ST_conf": {
+                  "Mc": 0.0023,
+                  "b_value": 0.081,
+                  "lambda_rate": 0.0129,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.0296,
+                  "GMM_choice": 0.018
+                },
+                "output_mean_g": 0.9445,
+                "output_sd_g": 0.1955
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0358,
+                  "b_value": 0.2094,
+                  "lambda_rate": 0.1005,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.4338,
+                  "GMM_choice": 0.1105
+                },
+                "S1_conf": {
+                  "Mc": 0.0246,
+                  "b_value": 0.0542,
+                  "lambda_rate": 0.0366,
+                  "Mmax": 0.0013,
+                  "zone_geom": 0.0753,
+                  "GMM_choice": 0.0659
+                },
+                "ST": {
+                  "Mc": 0.0358,
+                  "b_value": 0.1999,
+                  "lambda_rate": 0.1069,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.527,
+                  "GMM_choice": 0.1708
+                },
+                "ST_conf": {
+                  "Mc": 0.0064,
+                  "b_value": 0.0326,
+                  "lambda_rate": 0.0162,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.087,
+                  "GMM_choice": 0.0331
+                },
+                "output_mean_g": 0.4031,
+                "output_sd_g": 0.0667
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0165,
+                  "b_value": 0.3197,
+                  "lambda_rate": 0.0646,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.3617,
+                  "GMM_choice": 0.1267
+                },
+                "S1_conf": {
+                  "Mc": 0.0162,
+                  "b_value": 0.0694,
+                  "lambda_rate": 0.0288,
+                  "Mmax": 0.0033,
+                  "zone_geom": 0.0702,
+                  "GMM_choice": 0.0659
+                },
+                "ST": {
+                  "Mc": 0.0161,
+                  "b_value": 0.3107,
+                  "lambda_rate": 0.068,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.4629,
+                  "GMM_choice": 0.183
+                },
+                "ST_conf": {
+                  "Mc": 0.003,
+                  "b_value": 0.05,
+                  "lambda_rate": 0.0105,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0805,
+                  "GMM_choice": 0.038
+                },
+                "output_mean_g": 0.7728,
+                "output_sd_g": 0.151
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0275,
+                  "b_value": 0.7176,
+                  "lambda_rate": 0.1191,
+                  "Mmax": 0.0022,
+                  "zone_geom": 0.048,
+                  "GMM_choice": 0.0768
+                },
+                "S1_conf": {
+                  "Mc": 0.0208,
+                  "b_value": 0.1107,
+                  "lambda_rate": 0.0411,
+                  "Mmax": 0.0045,
+                  "zone_geom": 0.0301,
+                  "GMM_choice": 0.0342
+                },
+                "ST": {
+                  "Mc": 0.0265,
+                  "b_value": 0.7311,
+                  "lambda_rate": 0.1286,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.0534,
+                  "GMM_choice": 0.0789
+                },
+                "ST_conf": {
+                  "Mc": 0.0044,
+                  "b_value": 0.0912,
+                  "lambda_rate": 0.0187,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0094,
+                  "GMM_choice": 0.0128
+                },
+                "output_mean_g": 0.3151,
+                "output_sd_g": 0.0563
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0118,
+                  "b_value": 0.8338,
+                  "lambda_rate": 0.079,
+                  "Mmax": 0.0045,
+                  "zone_geom": 0.0266,
+                  "GMM_choice": 0.0434
+                },
+                "S1_conf": {
+                  "Mc": 0.0132,
+                  "b_value": 0.1219,
+                  "lambda_rate": 0.0336,
+                  "Mmax": 0.0071,
+                  "zone_geom": 0.0234,
+                  "GMM_choice": 0.0248
+                },
+                "ST": {
+                  "Mc": 0.0112,
+                  "b_value": 0.845,
+                  "lambda_rate": 0.086,
+                  "Mmax": 0.0042,
+                  "zone_geom": 0.0311,
+                  "GMM_choice": 0.0409
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.0963,
+                  "lambda_rate": 0.0127,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.0059,
+                  "GMM_choice": 0.0066
+                },
+                "output_mean_g": 0.7003,
+                "output_sd_g": 0.1504
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0061,
+                  "b_value": 0.0182,
+                  "lambda_rate": 0.0187,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.9309,
+                  "GMM_choice": 0.0097
+                },
+                "S1_conf": {
+                  "Mc": 0.0094,
+                  "b_value": 0.0219,
+                  "lambda_rate": 0.0212,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.1105,
+                  "GMM_choice": 0.0354
+                },
+                "ST": {
+                  "Mc": 0.0068,
+                  "b_value": 0.0269,
+                  "lambda_rate": 0.0217,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.9861,
+                  "GMM_choice": 0.0602
+                },
+                "ST_conf": {
+                  "Mc": 0.0016,
+                  "b_value": 0.0059,
+                  "lambda_rate": 0.0037,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1128,
+                  "GMM_choice": 0.0156
+                },
+                "output_mean_g": 0.327,
+                "output_sd_g": 0.1442
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.004,
+                  "b_value": 0.033,
+                  "lambda_rate": 0.0129,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.9031,
+                  "GMM_choice": 0.0105
+                },
+                "S1_conf": {
+                  "Mc": 0.0071,
+                  "b_value": 0.0294,
+                  "lambda_rate": 0.0183,
+                  "Mmax": 0.002,
+                  "zone_geom": 0.1134,
+                  "GMM_choice": 0.0392
+                },
+                "ST": {
+                  "Mc": 0.0039,
+                  "b_value": 0.0471,
+                  "lambda_rate": 0.0161,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.9797,
+                  "GMM_choice": 0.0827
+                },
+                "ST_conf": {
+                  "Mc": 0.0009,
+                  "b_value": 0.0104,
+                  "lambda_rate": 0.0028,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.1193,
+                  "GMM_choice": 0.0205
+                },
+                "output_mean_g": 0.6227,
+                "output_sd_g": 0.2922
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0107,
+                  "b_value": 0.2315,
+                  "lambda_rate": 0.0537,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.6657,
+                  "GMM_choice": 0.0065
+                },
+                "S1_conf": {
+                  "Mc": 0.0125,
+                  "b_value": 0.066,
+                  "lambda_rate": 0.0312,
+                  "Mmax": 0.004,
+                  "zone_geom": 0.0936,
+                  "GMM_choice": 0.0199
+                },
+                "ST": {
+                  "Mc": 0.0112,
+                  "b_value": 0.2597,
+                  "lambda_rate": 0.059,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.6942,
+                  "GMM_choice": 0.026
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.043,
+                  "lambda_rate": 0.009,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0825,
+                  "GMM_choice": 0.0034
+                },
+                "output_mean_g": 0.3491,
+                "output_sd_g": 0.1009
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0058,
+                  "b_value": 0.2944,
+                  "lambda_rate": 0.0385,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.6092,
+                  "GMM_choice": 0.0004
+                },
+                "S1_conf": {
+                  "Mc": 0.0088,
+                  "b_value": 0.078,
+                  "lambda_rate": 0.0268,
+                  "Mmax": 0.0072,
+                  "zone_geom": 0.0949,
+                  "GMM_choice": 0.0192
+                },
+                "ST": {
+                  "Mc": 0.0057,
+                  "b_value": 0.3361,
+                  "lambda_rate": 0.0446,
+                  "Mmax": 0.0038,
+                  "zone_geom": 0.6516,
+                  "GMM_choice": 0.0223
+                },
+                "ST_conf": {
+                  "Mc": 0.0012,
+                  "b_value": 0.0535,
+                  "lambda_rate": 0.0071,
+                  "Mmax": 0.0009,
+                  "zone_geom": 0.082,
+                  "GMM_choice": 0.0031
+                },
+                "output_mean_g": 0.7469,
+                "output_sd_g": 0.24
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0326,
+                  "b_value": 0.2867,
+                  "lambda_rate": 0.0696,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.4202,
+                  "GMM_choice": 0.137
+                },
+                "S1_conf": {
+                  "Mc": 0.0217,
+                  "b_value": 0.0748,
+                  "lambda_rate": 0.04,
+                  "Mmax": 0.0029,
+                  "zone_geom": 0.083,
+                  "GMM_choice": 0.071
+                },
+                "ST": {
+                  "Mc": 0.0281,
+                  "b_value": 0.2657,
+                  "lambda_rate": 0.0758,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.494,
+                  "GMM_choice": 0.2293
+                },
+                "ST_conf": {
+                  "Mc": 0.0046,
+                  "b_value": 0.0433,
+                  "lambda_rate": 0.0134,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0803,
+                  "GMM_choice": 0.0403
+                },
+                "output_mean_g": 0.6495,
+                "output_sd_g": 0.1144
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0163,
+                  "b_value": 0.4109,
+                  "lambda_rate": 0.0458,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.3124,
+                  "GMM_choice": 0.1641
+                },
+                "S1_conf": {
+                  "Mc": 0.0145,
+                  "b_value": 0.0888,
+                  "lambda_rate": 0.0312,
+                  "Mmax": 0.0064,
+                  "zone_geom": 0.0756,
+                  "GMM_choice": 0.072
+                },
+                "ST": {
+                  "Mc": 0.0128,
+                  "b_value": 0.3776,
+                  "lambda_rate": 0.0502,
+                  "Mmax": 0.0022,
+                  "zone_geom": 0.384,
+                  "GMM_choice": 0.254
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.0566,
+                  "lambda_rate": 0.0085,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.064,
+                  "GMM_choice": 0.0431
+                },
+                "output_mean_g": 1.2762,
+                "output_sd_g": 0.2532
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0241,
+                  "b_value": 0.7974,
+                  "lambda_rate": 0.0867,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.0397,
+                  "GMM_choice": 0.0356
+                },
+                "S1_conf": {
+                  "Mc": 0.0189,
+                  "b_value": 0.1352,
+                  "lambda_rate": 0.0375,
+                  "Mmax": 0.0043,
+                  "zone_geom": 0.0326,
+                  "GMM_choice": 0.0269
+                },
+                "ST": {
+                  "Mc": 0.0215,
+                  "b_value": 0.8067,
+                  "lambda_rate": 0.0939,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.0509,
+                  "GMM_choice": 0.0455
+                },
+                "ST_conf": {
+                  "Mc": 0.0038,
+                  "b_value": 0.087,
+                  "lambda_rate": 0.0144,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0082,
+                  "GMM_choice": 0.0072
+                },
+                "output_mean_g": 0.6503,
+                "output_sd_g": 0.1261
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0113,
+                  "b_value": 0.7923,
+                  "lambda_rate": 0.0566,
+                  "Mmax": 0.0041,
+                  "zone_geom": 0.0225,
+                  "GMM_choice": 0.018
+                },
+                "S1_conf": {
+                  "Mc": 0.0117,
+                  "b_value": 0.1743,
+                  "lambda_rate": 0.0305,
+                  "Mmax": 0.0093,
+                  "zone_geom": 0.0232,
+                  "GMM_choice": 0.0218
+                },
+                "ST": {
+                  "Mc": 0.0087,
+                  "b_value": 0.8894,
+                  "lambda_rate": 0.062,
+                  "Mmax": 0.0075,
+                  "zone_geom": 0.026,
+                  "GMM_choice": 0.025
+                },
+                "ST_conf": {
+                  "Mc": 0.0015,
+                  "b_value": 0.0921,
+                  "lambda_rate": 0.0095,
+                  "Mmax": 0.0022,
+                  "zone_geom": 0.0042,
+                  "GMM_choice": 0.0041
+                },
+                "output_mean_g": 1.4992,
+                "output_sd_g": 0.3323
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.3258,
+              "Pokhara": 0.3557,
+              "Biratnagar": 0.034,
+              "Dhangadhi": 0.4563
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.117,
+              "Pokhara": 0.0888,
+              "Biratnagar": 0.0427,
+              "Dhangadhi": 0.1054
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0023,
+              "Pokhara": 0.0041,
+              "Biratnagar": 0.0037,
+              "Dhangadhi": 0.0071
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0006,
+              "Pokhara": 0.0012,
+              "Biratnagar": 0.0009,
+              "Dhangadhi": 0.0022
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": true
+            },
+            "H1b_n_sites_exceeding_noise_floor": 4,
+            "H1b_supported": true
+          },
+          "label": "7-GMM Expanded (Dirichlet, scale=1.0)"
+        },
+        "7gmm_dirichlet_0p25": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 4096,
+          "geom_shift_deg": 0.3,
+          "gmm_mode": "expanded_7gmm_dirichlet",
+          "dirichlet_scale": 0.25,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0016,
+                  "b_value": 0.0161,
+                  "lambda_rate": 0.0186,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.3044,
+                  "GMM_choice": 0.2657
+                },
+                "S1_conf": {
+                  "Mc": 0.0105,
+                  "b_value": 0.0163,
+                  "lambda_rate": 0.0175,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.1031,
+                  "GMM_choice": 0.0874
+                },
+                "ST": {
+                  "Mc": 0.0106,
+                  "b_value": 0.022,
+                  "lambda_rate": 0.0257,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.5771,
+                  "GMM_choice": 0.6321
+                },
+                "ST_conf": {
+                  "Mc": 0.0028,
+                  "b_value": 0.0043,
+                  "lambda_rate": 0.0068,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1459,
+                  "GMM_choice": 0.1144
+                },
+                "output_mean_g": 0.5681,
+                "output_sd_g": 0.2356
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0,
+                  "b_value": 0.0307,
+                  "lambda_rate": 0.0147,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.3288,
+                  "GMM_choice": 0.2808
+                },
+                "S1_conf": {
+                  "Mc": 0.008,
+                  "b_value": 0.0244,
+                  "lambda_rate": 0.0138,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.1001,
+                  "GMM_choice": 0.0771
+                },
+                "ST": {
+                  "Mc": 0.0055,
+                  "b_value": 0.1072,
+                  "lambda_rate": 0.016,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.6173,
+                  "GMM_choice": 0.6014
+                },
+                "ST_conf": {
+                  "Mc": 0.0013,
+                  "b_value": 0.0944,
+                  "lambda_rate": 0.0036,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1405,
+                  "GMM_choice": 0.1
+                },
+                "output_mean_g": 1.0949,
+                "output_sd_g": 0.4608
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0167,
+                  "b_value": 0.3934,
+                  "lambda_rate": 0.0832,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.1553,
+                  "GMM_choice": 0.1625
+                },
+                "S1_conf": {
+                  "Mc": 0.0202,
+                  "b_value": 0.0848,
+                  "lambda_rate": 0.037,
+                  "Mmax": 0.003,
+                  "zone_geom": 0.0728,
+                  "GMM_choice": 0.0722
+                },
+                "ST": {
+                  "Mc": 0.0238,
+                  "b_value": 0.4106,
+                  "lambda_rate": 0.0986,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.2835,
+                  "GMM_choice": 0.3361
+                },
+                "ST_conf": {
+                  "Mc": 0.0042,
+                  "b_value": 0.0599,
+                  "lambda_rate": 0.0163,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0818,
+                  "GMM_choice": 0.0574
+                },
+                "output_mean_g": 0.4328,
+                "output_sd_g": 0.0926
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0075,
+                  "b_value": 0.5712,
+                  "lambda_rate": 0.0664,
+                  "Mmax": 0.0029,
+                  "zone_geom": 0.0935,
+                  "GMM_choice": 0.1332
+                },
+                "S1_conf": {
+                  "Mc": 0.0146,
+                  "b_value": 0.0999,
+                  "lambda_rate": 0.0316,
+                  "Mmax": 0.0051,
+                  "zone_geom": 0.0572,
+                  "GMM_choice": 0.0587
+                },
+                "ST": {
+                  "Mc": 0.0121,
+                  "b_value": 0.5854,
+                  "lambda_rate": 0.076,
+                  "Mmax": 0.0019,
+                  "zone_geom": 0.1731,
+                  "GMM_choice": 0.2408
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.0742,
+                  "lambda_rate": 0.0118,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.051,
+                  "GMM_choice": 0.0437
+                },
+                "output_mean_g": 0.9455,
+                "output_sd_g": 0.2158
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0292,
+                  "b_value": 0.1599,
+                  "lambda_rate": 0.0923,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.338,
+                  "GMM_choice": 0.1099
+                },
+                "S1_conf": {
+                  "Mc": 0.0229,
+                  "b_value": 0.0509,
+                  "lambda_rate": 0.0299,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.0822,
+                  "GMM_choice": 0.0821
+                },
+                "ST": {
+                  "Mc": 0.032,
+                  "b_value": 0.1624,
+                  "lambda_rate": 0.0862,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.5672,
+                  "GMM_choice": 0.359
+                },
+                "ST_conf": {
+                  "Mc": 0.0058,
+                  "b_value": 0.0299,
+                  "lambda_rate": 0.0137,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1243,
+                  "GMM_choice": 0.0601
+                },
+                "output_mean_g": 0.4019,
+                "output_sd_g": 0.0766
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.013,
+                  "b_value": 0.2559,
+                  "lambda_rate": 0.063,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.2697,
+                  "GMM_choice": 0.087
+                },
+                "S1_conf": {
+                  "Mc": 0.0153,
+                  "b_value": 0.0686,
+                  "lambda_rate": 0.0232,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0806,
+                  "GMM_choice": 0.0788
+                },
+                "ST": {
+                  "Mc": 0.0149,
+                  "b_value": 0.2694,
+                  "lambda_rate": 0.0569,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.4938,
+                  "GMM_choice": 0.3682
+                },
+                "ST_conf": {
+                  "Mc": 0.0029,
+                  "b_value": 0.0509,
+                  "lambda_rate": 0.0097,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.1133,
+                  "GMM_choice": 0.0702
+                },
+                "output_mean_g": 0.7674,
+                "output_sd_g": 0.1699
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.025,
+                  "b_value": 0.6114,
+                  "lambda_rate": 0.1054,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0362,
+                  "GMM_choice": 0.1811
+                },
+                "S1_conf": {
+                  "Mc": 0.0198,
+                  "b_value": 0.1015,
+                  "lambda_rate": 0.0383,
+                  "Mmax": 0.0043,
+                  "zone_geom": 0.031,
+                  "GMM_choice": 0.0574
+                },
+                "ST": {
+                  "Mc": 0.0236,
+                  "b_value": 0.6223,
+                  "lambda_rate": 0.1096,
+                  "Mmax": 0.0014,
+                  "zone_geom": 0.0644,
+                  "GMM_choice": 0.2249
+                },
+                "ST_conf": {
+                  "Mc": 0.004,
+                  "b_value": 0.0847,
+                  "lambda_rate": 0.0159,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0176,
+                  "GMM_choice": 0.0348
+                },
+                "output_mean_g": 0.314,
+                "output_sd_g": 0.0609
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0111,
+                  "b_value": 0.7647,
+                  "lambda_rate": 0.0766,
+                  "Mmax": 0.0051,
+                  "zone_geom": 0.0183,
+                  "GMM_choice": 0.0799
+                },
+                "S1_conf": {
+                  "Mc": 0.0133,
+                  "b_value": 0.1171,
+                  "lambda_rate": 0.0322,
+                  "Mmax": 0.0069,
+                  "zone_geom": 0.0258,
+                  "GMM_choice": 0.042
+                },
+                "ST": {
+                  "Mc": 0.0109,
+                  "b_value": 0.7829,
+                  "lambda_rate": 0.0796,
+                  "Mmax": 0.0039,
+                  "zone_geom": 0.045,
+                  "GMM_choice": 0.1242
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.0949,
+                  "lambda_rate": 0.0117,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.0136,
+                  "GMM_choice": 0.0198
+                },
+                "output_mean_g": 0.6982,
+                "output_sd_g": 0.1567
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0064,
+                  "b_value": 0.0229,
+                  "lambda_rate": 0.0149,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.8244,
+                  "GMM_choice": 0.0659
+                },
+                "S1_conf": {
+                  "Mc": 0.0085,
+                  "b_value": 0.0188,
+                  "lambda_rate": 0.0168,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.1095,
+                  "GMM_choice": 0.0477
+                },
+                "ST": {
+                  "Mc": 0.0063,
+                  "b_value": 0.0275,
+                  "lambda_rate": 0.0202,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.9895,
+                  "GMM_choice": 0.1264
+                },
+                "ST_conf": {
+                  "Mc": 0.0014,
+                  "b_value": 0.0078,
+                  "lambda_rate": 0.0037,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1294,
+                  "GMM_choice": 0.0312
+                },
+                "output_mean_g": 0.3278,
+                "output_sd_g": 0.1529
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0043,
+                  "b_value": 0.0389,
+                  "lambda_rate": 0.0101,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7709,
+                  "GMM_choice": 0.0756
+                },
+                "S1_conf": {
+                  "Mc": 0.0063,
+                  "b_value": 0.0249,
+                  "lambda_rate": 0.0138,
+                  "Mmax": 0.0016,
+                  "zone_geom": 0.1132,
+                  "GMM_choice": 0.0519
+                },
+                "ST": {
+                  "Mc": 0.0036,
+                  "b_value": 0.0485,
+                  "lambda_rate": 0.0147,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.9854,
+                  "GMM_choice": 0.1647
+                },
+                "ST_conf": {
+                  "Mc": 0.0009,
+                  "b_value": 0.0127,
+                  "lambda_rate": 0.0028,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1394,
+                  "GMM_choice": 0.036
+                },
+                "output_mean_g": 0.6216,
+                "output_sd_g": 0.3103
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0095,
+                  "b_value": 0.2247,
+                  "lambda_rate": 0.0482,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.6435,
+                  "GMM_choice": 0.0718
+                },
+                "S1_conf": {
+                  "Mc": 0.012,
+                  "b_value": 0.0628,
+                  "lambda_rate": 0.029,
+                  "Mmax": 0.0039,
+                  "zone_geom": 0.0945,
+                  "GMM_choice": 0.034
+                },
+                "ST": {
+                  "Mc": 0.0106,
+                  "b_value": 0.2454,
+                  "lambda_rate": 0.0552,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.6917,
+                  "GMM_choice": 0.0811
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.0401,
+                  "lambda_rate": 0.0086,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0838,
+                  "GMM_choice": 0.0122
+                },
+                "output_mean_g": 0.3484,
+                "output_sd_g": 0.1042
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0054,
+                  "b_value": 0.2882,
+                  "lambda_rate": 0.0347,
+                  "Mmax": 0.0017,
+                  "zone_geom": 0.5959,
+                  "GMM_choice": 0.0558
+                },
+                "S1_conf": {
+                  "Mc": 0.0085,
+                  "b_value": 0.0752,
+                  "lambda_rate": 0.0249,
+                  "Mmax": 0.0071,
+                  "zone_geom": 0.0967,
+                  "GMM_choice": 0.0299
+                },
+                "ST": {
+                  "Mc": 0.0055,
+                  "b_value": 0.3228,
+                  "lambda_rate": 0.0422,
+                  "Mmax": 0.0036,
+                  "zone_geom": 0.6672,
+                  "GMM_choice": 0.066
+                },
+                "ST_conf": {
+                  "Mc": 0.0012,
+                  "b_value": 0.0492,
+                  "lambda_rate": 0.0071,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0853,
+                  "GMM_choice": 0.0104
+                },
+                "output_mean_g": 0.7455,
+                "output_sd_g": 0.2462
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.01,
+                  "b_value": 0.1752,
+                  "lambda_rate": 0.0381,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.2997,
+                  "GMM_choice": 0.202
+                },
+                "S1_conf": {
+                  "Mc": 0.0178,
+                  "b_value": 0.0578,
+                  "lambda_rate": 0.0268,
+                  "Mmax": 0.0019,
+                  "zone_geom": 0.1084,
+                  "GMM_choice": 0.0834
+                },
+                "ST": {
+                  "Mc": 0.0199,
+                  "b_value": 0.1866,
+                  "lambda_rate": 0.0514,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.453,
+                  "GMM_choice": 0.4473
+                },
+                "ST_conf": {
+                  "Mc": 0.004,
+                  "b_value": 0.0354,
+                  "lambda_rate": 0.0101,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.1247,
+                  "GMM_choice": 0.0846
+                },
+                "output_mean_g": 0.6529,
+                "output_sd_g": 0.1466
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0019,
+                  "b_value": 0.2663,
+                  "lambda_rate": 0.0339,
+                  "Mmax": 0.0017,
+                  "zone_geom": 0.2143,
+                  "GMM_choice": 0.2519
+                },
+                "S1_conf": {
+                  "Mc": 0.0125,
+                  "b_value": 0.0708,
+                  "lambda_rate": 0.0236,
+                  "Mmax": 0.0041,
+                  "zone_geom": 0.0902,
+                  "GMM_choice": 0.0848
+                },
+                "ST": {
+                  "Mc": 0.0095,
+                  "b_value": 0.2741,
+                  "lambda_rate": 0.1247,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.3428,
+                  "GMM_choice": 0.4602
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.0466,
+                  "lambda_rate": 0.1582,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0907,
+                  "GMM_choice": 0.0805
+                },
+                "output_mean_g": 1.2761,
+                "output_sd_g": 0.3116
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0178,
+                  "b_value": 0.723,
+                  "lambda_rate": 0.0721,
+                  "Mmax": 0.0025,
+                  "zone_geom": 0.0445,
+                  "GMM_choice": 0.1132
+                },
+                "S1_conf": {
+                  "Mc": 0.0185,
+                  "b_value": 0.1256,
+                  "lambda_rate": 0.0354,
+                  "Mmax": 0.0046,
+                  "zone_geom": 0.0357,
+                  "GMM_choice": 0.0437
+                },
+                "ST": {
+                  "Mc": 0.0201,
+                  "b_value": 0.7379,
+                  "lambda_rate": 0.0858,
+                  "Mmax": 0.0014,
+                  "zone_geom": 0.0669,
+                  "GMM_choice": 0.1373
+                },
+                "ST_conf": {
+                  "Mc": 0.0035,
+                  "b_value": 0.0839,
+                  "lambda_rate": 0.0132,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0179,
+                  "GMM_choice": 0.0234
+                },
+                "output_mean_g": 0.651,
+                "output_sd_g": 0.1329
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0076,
+                  "b_value": 0.7218,
+                  "lambda_rate": 0.0239,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0292,
+                  "GMM_choice": 0.042
+                },
+                "S1_conf": {
+                  "Mc": 0.0119,
+                  "b_value": 0.1706,
+                  "lambda_rate": 0.0526,
+                  "Mmax": 0.0439,
+                  "zone_geom": 0.0261,
+                  "GMM_choice": 0.0544
+                },
+                "ST": {
+                  "Mc": 0.0086,
+                  "b_value": 0.8542,
+                  "lambda_rate": 0.125,
+                  "Mmax": 0.0723,
+                  "zone_geom": 0.037,
+                  "GMM_choice": 0.135
+                },
+                "ST_conf": {
+                  "Mc": 0.0014,
+                  "b_value": 0.09,
+                  "lambda_rate": 0.1204,
+                  "Mmax": 0.1218,
+                  "zone_geom": 0.0095,
+                  "GMM_choice": 0.1069
+                },
+                "output_mean_g": 1.4989,
+                "output_sd_g": 0.3416
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.2834,
+              "Pokhara": 0.299,
+              "Biratnagar": 0.0952,
+              "Dhangadhi": 0.3872
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.0895,
+              "Pokhara": 0.0993,
+              "Biratnagar": 0.052,
+              "Dhangadhi": 0.103
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0019,
+              "Pokhara": 0.0038,
+              "Biratnagar": 0.0036,
+              "Dhangadhi": 0.072
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0005,
+              "Pokhara": 0.0011,
+              "Biratnagar": 0.0008,
+              "Dhangadhi": 0.1218
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": false
+            },
+            "H1b_n_sites_exceeding_noise_floor": 3,
+            "H1b_supported": true
+          },
+          "label": "7-GMM Diffuse Dirichlet (scale=0.25)"
+        },
+        "7gmm_dirichlet_4p0": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 4096,
+          "geom_shift_deg": 0.3,
+          "gmm_mode": "expanded_7gmm_dirichlet",
+          "dirichlet_scale": 4.0,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0251,
+                  "b_value": 0.0424,
+                  "lambda_rate": 0.0671,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.6465,
+                  "GMM_choice": 0.0485
+                },
+                "S1_conf": {
+                  "Mc": 0.0185,
+                  "b_value": 0.0271,
+                  "lambda_rate": 0.0322,
+                  "Mmax": 0.0006,
+                  "zone_geom": 0.0968,
+                  "GMM_choice": 0.0524
+                },
+                "ST": {
+                  "Mc": 0.0263,
+                  "b_value": 0.0525,
+                  "lambda_rate": 0.0622,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7852,
+                  "GMM_choice": 0.1688
+                },
+                "ST_conf": {
+                  "Mc": 0.0054,
+                  "b_value": 0.0093,
+                  "lambda_rate": 0.0113,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1138,
+                  "GMM_choice": 0.0415
+                },
+                "output_mean_g": 0.5646,
+                "output_sd_g": 0.1508
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.01,
+                  "b_value": 0.0501,
+                  "lambda_rate": 0.0327,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7473,
+                  "GMM_choice": 0.0428
+                },
+                "S1_conf": {
+                  "Mc": 0.0117,
+                  "b_value": 0.0284,
+                  "lambda_rate": 0.0222,
+                  "Mmax": 0.0013,
+                  "zone_geom": 0.096,
+                  "GMM_choice": 0.0431
+                },
+                "ST": {
+                  "Mc": 0.0101,
+                  "b_value": 0.0557,
+                  "lambda_rate": 0.029,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.8479,
+                  "GMM_choice": 0.1215
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.0092,
+                  "lambda_rate": 0.0049,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1026,
+                  "GMM_choice": 0.0291
+                },
+                "output_mean_g": 1.147,
+                "output_sd_g": 0.3619
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0349,
+                  "b_value": 0.5741,
+                  "lambda_rate": 0.1377,
+                  "Mmax": 0.0017,
+                  "zone_geom": 0.1773,
+                  "GMM_choice": 0.0246
+                },
+                "S1_conf": {
+                  "Mc": 0.0237,
+                  "b_value": 0.1037,
+                  "lambda_rate": 0.0463,
+                  "Mmax": 0.0037,
+                  "zone_geom": 0.0592,
+                  "GMM_choice": 0.0227
+                },
+                "ST": {
+                  "Mc": 0.0335,
+                  "b_value": 0.6055,
+                  "lambda_rate": 0.1408,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.202,
+                  "GMM_choice": 0.0396
+                },
+                "ST_conf": {
+                  "Mc": 0.0055,
+                  "b_value": 0.0754,
+                  "lambda_rate": 0.0203,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0332,
+                  "GMM_choice": 0.0101
+                },
+                "output_mean_g": 0.4316,
+                "output_sd_g": 0.0755
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0159,
+                  "b_value": 0.7244,
+                  "lambda_rate": 0.0928,
+                  "Mmax": 0.003,
+                  "zone_geom": 0.1015,
+                  "GMM_choice": 0.0223
+                },
+                "S1_conf": {
+                  "Mc": 0.0159,
+                  "b_value": 0.1174,
+                  "lambda_rate": 0.0379,
+                  "Mmax": 0.0059,
+                  "zone_geom": 0.047,
+                  "GMM_choice": 0.0188
+                },
+                "ST": {
+                  "Mc": 0.0152,
+                  "b_value": 0.7527,
+                  "lambda_rate": 0.0967,
+                  "Mmax": 0.0026,
+                  "zone_geom": 0.1228,
+                  "GMM_choice": 0.0275
+                },
+                "ST_conf": {
+                  "Mc": 0.0026,
+                  "b_value": 0.0861,
+                  "lambda_rate": 0.0141,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.0212,
+                  "GMM_choice": 0.0073
+                },
+                "output_mean_g": 0.9465,
+                "output_sd_g": 0.189
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0465,
+                  "b_value": 0.246,
+                  "lambda_rate": 0.1162,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.5426,
+                  "GMM_choice": 0.0027
+                },
+                "S1_conf": {
+                  "Mc": 0.026,
+                  "b_value": 0.0599,
+                  "lambda_rate": 0.0413,
+                  "Mmax": 0.0017,
+                  "zone_geom": 0.0777,
+                  "GMM_choice": 0.0249
+                },
+                "ST": {
+                  "Mc": 0.0436,
+                  "b_value": 0.2462,
+                  "lambda_rate": 0.1304,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.5452,
+                  "GMM_choice": 0.0448
+                },
+                "ST_conf": {
+                  "Mc": 0.0072,
+                  "b_value": 0.0377,
+                  "lambda_rate": 0.0179,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0686,
+                  "GMM_choice": 0.009
+                },
+                "output_mean_g": 0.4014,
+                "output_sd_g": 0.0604
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0217,
+                  "b_value": 0.379,
+                  "lambda_rate": 0.0734,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.4732,
+                  "GMM_choice": 0.0023
+                },
+                "S1_conf": {
+                  "Mc": 0.0171,
+                  "b_value": 0.0763,
+                  "lambda_rate": 0.0325,
+                  "Mmax": 0.0041,
+                  "zone_geom": 0.0729,
+                  "GMM_choice": 0.0257
+                },
+                "ST": {
+                  "Mc": 0.0198,
+                  "b_value": 0.3823,
+                  "lambda_rate": 0.0834,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.4743,
+                  "GMM_choice": 0.0504
+                },
+                "ST_conf": {
+                  "Mc": 0.0034,
+                  "b_value": 0.0579,
+                  "lambda_rate": 0.0119,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0627,
+                  "GMM_choice": 0.0121
+                },
+                "output_mean_g": 0.7695,
+                "output_sd_g": 0.1364
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0308,
+                  "b_value": 0.7667,
+                  "lambda_rate": 0.1284,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0498,
+                  "GMM_choice": 0.0108
+                },
+                "S1_conf": {
+                  "Mc": 0.0214,
+                  "b_value": 0.1164,
+                  "lambda_rate": 0.0424,
+                  "Mmax": 0.0047,
+                  "zone_geom": 0.027,
+                  "GMM_choice": 0.0195
+                },
+                "ST": {
+                  "Mc": 0.0285,
+                  "b_value": 0.7882,
+                  "lambda_rate": 0.138,
+                  "Mmax": 0.0017,
+                  "zone_geom": 0.0486,
+                  "GMM_choice": 0.022
+                },
+                "ST_conf": {
+                  "Mc": 0.0047,
+                  "b_value": 0.0951,
+                  "lambda_rate": 0.0201,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0075,
+                  "GMM_choice": 0.0035
+                },
+                "output_mean_g": 0.3148,
+                "output_sd_g": 0.0545
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0127,
+                  "b_value": 0.8643,
+                  "lambda_rate": 0.0828,
+                  "Mmax": 0.005,
+                  "zone_geom": 0.0265,
+                  "GMM_choice": 0.0021
+                },
+                "S1_conf": {
+                  "Mc": 0.0135,
+                  "b_value": 0.1271,
+                  "lambda_rate": 0.0345,
+                  "Mmax": 0.0074,
+                  "zone_geom": 0.0198,
+                  "GMM_choice": 0.0132
+                },
+                "ST": {
+                  "Mc": 0.0117,
+                  "b_value": 0.8859,
+                  "lambda_rate": 0.0898,
+                  "Mmax": 0.0045,
+                  "zone_geom": 0.0256,
+                  "GMM_choice": 0.0108
+                },
+                "ST_conf": {
+                  "Mc": 0.002,
+                  "b_value": 0.0994,
+                  "lambda_rate": 0.0133,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.0041,
+                  "GMM_choice": 0.0017
+                },
+                "output_mean_g": 0.6993,
+                "output_sd_g": 0.1474
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0056,
+                  "b_value": 0.0214,
+                  "lambda_rate": 0.0203,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.9461,
+                  "GMM_choice": 0.0
+                },
+                "S1_conf": {
+                  "Mc": 0.0096,
+                  "b_value": 0.0197,
+                  "lambda_rate": 0.0186,
+                  "Mmax": 0.0009,
+                  "zone_geom": 0.1017,
+                  "GMM_choice": 0.0145
+                },
+                "ST": {
+                  "Mc": 0.007,
+                  "b_value": 0.0273,
+                  "lambda_rate": 0.022,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.9685,
+                  "GMM_choice": 0.0134
+                },
+                "ST_conf": {
+                  "Mc": 0.0015,
+                  "b_value": 0.0063,
+                  "lambda_rate": 0.0036,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0883,
+                  "GMM_choice": 0.0043
+                },
+                "output_mean_g": 0.3279,
+                "output_sd_g": 0.1431
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0033,
+                  "b_value": 0.0371,
+                  "lambda_rate": 0.015,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.9246,
+                  "GMM_choice": 0.0017
+                },
+                "S1_conf": {
+                  "Mc": 0.0072,
+                  "b_value": 0.0263,
+                  "lambda_rate": 0.0159,
+                  "Mmax": 0.0018,
+                  "zone_geom": 0.1046,
+                  "GMM_choice": 0.0168
+                },
+                "ST": {
+                  "Mc": 0.0041,
+                  "b_value": 0.0472,
+                  "lambda_rate": 0.0165,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.9589,
+                  "GMM_choice": 0.0195
+                },
+                "ST_conf": {
+                  "Mc": 0.0009,
+                  "b_value": 0.0108,
+                  "lambda_rate": 0.0028,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.0912,
+                  "GMM_choice": 0.0061
+                },
+                "output_mean_g": 0.6265,
+                "output_sd_g": 0.2907
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0104,
+                  "b_value": 0.238,
+                  "lambda_rate": 0.0549,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.6763,
+                  "GMM_choice": 0.0023
+                },
+                "S1_conf": {
+                  "Mc": 0.0125,
+                  "b_value": 0.0661,
+                  "lambda_rate": 0.0296,
+                  "Mmax": 0.0039,
+                  "zone_geom": 0.094,
+                  "GMM_choice": 0.0111
+                },
+                "ST": {
+                  "Mc": 0.0114,
+                  "b_value": 0.2628,
+                  "lambda_rate": 0.0597,
+                  "Mmax": 0.0012,
+                  "zone_geom": 0.6956,
+                  "GMM_choice": 0.007
+                },
+                "ST_conf": {
+                  "Mc": 0.0021,
+                  "b_value": 0.0427,
+                  "lambda_rate": 0.0092,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.08,
+                  "GMM_choice": 0.0014
+                },
+                "output_mean_g": 0.3495,
+                "output_sd_g": 0.1
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0053,
+                  "b_value": 0.3013,
+                  "lambda_rate": 0.0402,
+                  "Mmax": 0.0021,
+                  "zone_geom": 0.6184,
+                  "GMM_choice": 0.0019
+                },
+                "S1_conf": {
+                  "Mc": 0.0087,
+                  "b_value": 0.0782,
+                  "lambda_rate": 0.0253,
+                  "Mmax": 0.007,
+                  "zone_geom": 0.0949,
+                  "GMM_choice": 0.0094
+                },
+                "ST": {
+                  "Mc": 0.0058,
+                  "b_value": 0.3378,
+                  "lambda_rate": 0.0449,
+                  "Mmax": 0.0038,
+                  "zone_geom": 0.6486,
+                  "GMM_choice": 0.0057
+                },
+                "ST_conf": {
+                  "Mc": 0.0012,
+                  "b_value": 0.0523,
+                  "lambda_rate": 0.0073,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0791,
+                  "GMM_choice": 0.0013
+                },
+                "output_mean_g": 0.7477,
+                "output_sd_g": 0.2385
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0336,
+                  "b_value": 0.3105,
+                  "lambda_rate": 0.0859,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.4661,
+                  "GMM_choice": 0.0234
+                },
+                "S1_conf": {
+                  "Mc": 0.023,
+                  "b_value": 0.0776,
+                  "lambda_rate": 0.0378,
+                  "Mmax": 0.0028,
+                  "zone_geom": 0.0863,
+                  "GMM_choice": 0.03
+                },
+                "ST": {
+                  "Mc": 0.0347,
+                  "b_value": 0.3318,
+                  "lambda_rate": 0.0903,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.5025,
+                  "GMM_choice": 0.0663
+                },
+                "ST_conf": {
+                  "Mc": 0.0053,
+                  "b_value": 0.0496,
+                  "lambda_rate": 0.0131,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0632,
+                  "GMM_choice": 0.0152
+                },
+                "output_mean_g": 0.6498,
+                "output_sd_g": 0.1046
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0151,
+                  "b_value": 0.4535,
+                  "lambda_rate": 0.0575,
+                  "Mmax": 0.0023,
+                  "zone_geom": 0.3543,
+                  "GMM_choice": 0.04
+                },
+                "S1_conf": {
+                  "Mc": 0.0157,
+                  "b_value": 0.0943,
+                  "lambda_rate": 0.0312,
+                  "Mmax": 0.0065,
+                  "zone_geom": 0.0806,
+                  "GMM_choice": 0.0332
+                },
+                "ST": {
+                  "Mc": 0.0161,
+                  "b_value": 0.4731,
+                  "lambda_rate": 0.0615,
+                  "Mmax": 0.0028,
+                  "zone_geom": 0.3959,
+                  "GMM_choice": 0.0783
+                },
+                "ST_conf": {
+                  "Mc": 0.0026,
+                  "b_value": 0.0639,
+                  "lambda_rate": 0.009,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0531,
+                  "GMM_choice": 0.0178
+                },
+                "output_mean_g": 1.2795,
+                "output_sd_g": 0.2304
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0229,
+                  "b_value": 0.8139,
+                  "lambda_rate": 0.0924,
+                  "Mmax": 0.0025,
+                  "zone_geom": 0.0408,
+                  "GMM_choice": 0.0156
+                },
+                "S1_conf": {
+                  "Mc": 0.0193,
+                  "b_value": 0.141,
+                  "lambda_rate": 0.037,
+                  "Mmax": 0.0044,
+                  "zone_geom": 0.029,
+                  "GMM_choice": 0.0141
+                },
+                "ST": {
+                  "Mc": 0.0223,
+                  "b_value": 0.8415,
+                  "lambda_rate": 0.0968,
+                  "Mmax": 0.0016,
+                  "zone_geom": 0.0445,
+                  "GMM_choice": 0.0126
+                },
+                "ST_conf": {
+                  "Mc": 0.0039,
+                  "b_value": 0.0908,
+                  "lambda_rate": 0.0151,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0068,
+                  "GMM_choice": 0.0021
+                },
+                "output_mean_g": 0.6507,
+                "output_sd_g": 0.1239
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0102,
+                  "b_value": 0.7534,
+                  "lambda_rate": 0.0585,
+                  "Mmax": 0.006,
+                  "zone_geom": 0.0241,
+                  "GMM_choice": 0.0081
+                },
+                "S1_conf": {
+                  "Mc": 0.0118,
+                  "b_value": 0.179,
+                  "lambda_rate": 0.0305,
+                  "Mmax": 0.0096,
+                  "zone_geom": 0.0198,
+                  "GMM_choice": 0.0101
+                },
+                "ST": {
+                  "Mc": 0.0089,
+                  "b_value": 0.9029,
+                  "lambda_rate": 0.0633,
+                  "Mmax": 0.0077,
+                  "zone_geom": 0.022,
+                  "GMM_choice": 0.0069
+                },
+                "ST_conf": {
+                  "Mc": 0.0015,
+                  "b_value": 0.0863,
+                  "lambda_rate": 0.01,
+                  "Mmax": 0.0023,
+                  "zone_geom": 0.0034,
+                  "GMM_choice": 0.0011
+                },
+                "output_mean_g": 1.4992,
+                "output_sd_g": 0.329
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.116,
+              "Pokhara": 0.2952,
+              "Biratnagar": 0.027,
+              "Dhangadhi": 0.3675
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.0618,
+              "Pokhara": 0.0699,
+              "Biratnagar": 0.0263,
+              "Dhangadhi": 0.0863
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0026,
+              "Pokhara": 0.0044,
+              "Biratnagar": 0.0037,
+              "Dhangadhi": 0.0072
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0007,
+              "Pokhara": 0.0012,
+              "Biratnagar": 0.0008,
+              "Dhangadhi": 0.0023
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": true
+            },
+            "H1b_n_sites_exceeding_noise_floor": 4,
+            "H1b_supported": true
+          },
+          "label": "7-GMM Concentrated Dirichlet (scale=4.0)"
+        },
+        "7gmm_discrete_branch": {
+          "factors": [
+            "Mc",
+            "b_value",
+            "lambda_rate",
+            "Mmax",
+            "zone_geom",
+            "GMM_choice"
+          ],
+          "n_evaluations": 4096,
+          "geom_shift_deg": 0.3,
+          "gmm_mode": "expanded_7gmm_discrete",
+          "dirichlet_scale": 1.0,
+          "n_bootstrap_resamples": 500,
+          "sites": {
+            "Kathmandu": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.002,
+                  "b_value": 0.0095,
+                  "lambda_rate": 0.0247,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0591,
+                  "GMM_choice": 0.5167
+                },
+                "S1_conf": {
+                  "Mc": 0.0063,
+                  "b_value": 0.0132,
+                  "lambda_rate": 0.0133,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0538,
+                  "GMM_choice": 0.1978
+                },
+                "ST": {
+                  "Mc": 0.0037,
+                  "b_value": 0.0124,
+                  "lambda_rate": 0.0099,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.4056,
+                  "GMM_choice": 0.8492
+                },
+                "ST_conf": {
+                  "Mc": 0.0011,
+                  "b_value": 0.0039,
+                  "lambda_rate": 0.0028,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1601,
+                  "GMM_choice": 0.2188
+                },
+                "output_mean_g": 0.5259,
+                "output_sd_g": 0.2955
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0317,
+                  "b_value": 0.0532,
+                  "lambda_rate": 0.0,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0908,
+                  "GMM_choice": 0.2253
+                },
+                "S1_conf": {
+                  "Mc": 0.0398,
+                  "b_value": 0.0398,
+                  "lambda_rate": 0.0871,
+                  "Mmax": 0.0011,
+                  "zone_geom": 0.209,
+                  "GMM_choice": 0.2551
+                },
+                "ST": {
+                  "Mc": 0.2565,
+                  "b_value": 0.1623,
+                  "lambda_rate": 0.3582,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.8222,
+                  "GMM_choice": 0.9219
+                },
+                "ST_conf": {
+                  "Mc": 0.2609,
+                  "b_value": 0.1661,
+                  "lambda_rate": 0.3497,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.2836,
+                  "GMM_choice": 0.2321
+                },
+                "output_mean_g": 0.8672,
+                "output_sd_g": 0.3219
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0086,
+                  "b_value": 0.1785,
+                  "lambda_rate": 0.0701,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.039,
+                  "GMM_choice": 0.4547
+                },
+                "S1_conf": {
+                  "Mc": 0.0113,
+                  "b_value": 0.062,
+                  "lambda_rate": 0.0267,
+                  "Mmax": 0.0023,
+                  "zone_geom": 0.0584,
+                  "GMM_choice": 0.122
+                },
+                "ST": {
+                  "Mc": 0.0103,
+                  "b_value": 0.2102,
+                  "lambda_rate": 0.0447,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.265,
+                  "GMM_choice": 0.6877
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.044,
+                  "lambda_rate": 0.0078,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.1022,
+                  "GMM_choice": 0.1128
+                },
+                "output_mean_g": 0.4195,
+                "output_sd_g": 0.1284
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0072,
+                  "b_value": 0.3476,
+                  "lambda_rate": 0.0697,
+                  "Mmax": 0.0005,
+                  "zone_geom": 0.0221,
+                  "GMM_choice": 0.4047
+                },
+                "S1_conf": {
+                  "Mc": 0.0094,
+                  "b_value": 0.0886,
+                  "lambda_rate": 0.0253,
+                  "Mmax": 0.0043,
+                  "zone_geom": 0.0442,
+                  "GMM_choice": 0.1065
+                },
+                "ST": {
+                  "Mc": 0.0065,
+                  "b_value": 0.3795,
+                  "lambda_rate": 0.045,
+                  "Mmax": 0.0013,
+                  "zone_geom": 0.1564,
+                  "GMM_choice": 0.5455
+                },
+                "ST_conf": {
+                  "Mc": 0.0011,
+                  "b_value": 0.0635,
+                  "lambda_rate": 0.0072,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.0621,
+                  "GMM_choice": 0.0865
+                },
+                "output_mean_g": 0.9144,
+                "output_sd_g": 0.2681
+              }
+            },
+            "Pokhara": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0161,
+                  "b_value": 0.104,
+                  "lambda_rate": 0.0348,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.1845,
+                  "GMM_choice": 0.3335
+                },
+                "S1_conf": {
+                  "Mc": 0.0148,
+                  "b_value": 0.0469,
+                  "lambda_rate": 0.0232,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0897,
+                  "GMM_choice": 0.1295
+                },
+                "ST": {
+                  "Mc": 0.014,
+                  "b_value": 0.0775,
+                  "lambda_rate": 0.0395,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.42,
+                  "GMM_choice": 0.6612
+                },
+                "ST_conf": {
+                  "Mc": 0.0041,
+                  "b_value": 0.0183,
+                  "lambda_rate": 0.0101,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1501,
+                  "GMM_choice": 0.1568
+                },
+                "output_mean_g": 0.3919,
+                "output_sd_g": 0.1064
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.01,
+                  "b_value": 0.1858,
+                  "lambda_rate": 0.0296,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.1413,
+                  "GMM_choice": 0.3121
+                },
+                "S1_conf": {
+                  "Mc": 0.0108,
+                  "b_value": 0.0683,
+                  "lambda_rate": 0.0203,
+                  "Mmax": 0.0024,
+                  "zone_geom": 0.0839,
+                  "GMM_choice": 0.1292
+                },
+                "ST": {
+                  "Mc": 0.0074,
+                  "b_value": 0.1506,
+                  "lambda_rate": 0.0309,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.362,
+                  "GMM_choice": 0.6351
+                },
+                "ST_conf": {
+                  "Mc": 0.0023,
+                  "b_value": 0.0379,
+                  "lambda_rate": 0.0082,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.1378,
+                  "GMM_choice": 0.1705
+                },
+                "output_mean_g": 0.7426,
+                "output_sd_g": 0.2148
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0117,
+                  "b_value": 0.3098,
+                  "lambda_rate": 0.0455,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.0343,
+                  "GMM_choice": 0.533
+                },
+                "S1_conf": {
+                  "Mc": 0.0126,
+                  "b_value": 0.0865,
+                  "lambda_rate": 0.0277,
+                  "Mmax": 0.0033,
+                  "zone_geom": 0.0321,
+                  "GMM_choice": 0.0892
+                },
+                "ST": {
+                  "Mc": 0.0113,
+                  "b_value": 0.3239,
+                  "lambda_rate": 0.0537,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.0685,
+                  "GMM_choice": 0.5966
+                },
+                "ST_conf": {
+                  "Mc": 0.002,
+                  "b_value": 0.0507,
+                  "lambda_rate": 0.0084,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0267,
+                  "GMM_choice": 0.0748
+                },
+                "output_mean_g": 0.3055,
+                "output_sd_g": 0.0863
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0076,
+                  "b_value": 0.5053,
+                  "lambda_rate": 0.0456,
+                  "Mmax": 0.0027,
+                  "zone_geom": 0.0267,
+                  "GMM_choice": 0.3487
+                },
+                "S1_conf": {
+                  "Mc": 0.0099,
+                  "b_value": 0.1118,
+                  "lambda_rate": 0.0257,
+                  "Mmax": 0.006,
+                  "zone_geom": 0.0316,
+                  "GMM_choice": 0.0774
+                },
+                "ST": {
+                  "Mc": 0.0068,
+                  "b_value": 0.5059,
+                  "lambda_rate": 0.0505,
+                  "Mmax": 0.0026,
+                  "zone_geom": 0.0649,
+                  "GMM_choice": 0.4181
+                },
+                "ST_conf": {
+                  "Mc": 0.0013,
+                  "b_value": 0.0683,
+                  "lambda_rate": 0.0081,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.0268,
+                  "GMM_choice": 0.0598
+                },
+                "output_mean_g": 0.6826,
+                "output_sd_g": 0.194
+              }
+            },
+            "Biratnagar": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.0036,
+                  "b_value": 0.0091,
+                  "lambda_rate": 0.0156,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.567,
+                  "GMM_choice": 0.2796
+                },
+                "S1_conf": {
+                  "Mc": 0.0073,
+                  "b_value": 0.017,
+                  "lambda_rate": 0.013,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.0997,
+                  "GMM_choice": 0.1124
+                },
+                "ST": {
+                  "Mc": 0.0038,
+                  "b_value": 0.0182,
+                  "lambda_rate": 0.0115,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.7882,
+                  "GMM_choice": 0.3774
+                },
+                "ST_conf": {
+                  "Mc": 0.001,
+                  "b_value": 0.0052,
+                  "lambda_rate": 0.0027,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1717,
+                  "GMM_choice": 0.0958
+                },
+                "output_mean_g": 0.3165,
+                "output_sd_g": 0.1773
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0022,
+                  "b_value": 0.0215,
+                  "lambda_rate": 0.0128,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.5297,
+                  "GMM_choice": 0.2923
+                },
+                "S1_conf": {
+                  "Mc": 0.0054,
+                  "b_value": 0.0259,
+                  "lambda_rate": 0.011,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.0957,
+                  "GMM_choice": 0.125
+                },
+                "ST": {
+                  "Mc": 0.0022,
+                  "b_value": 0.033,
+                  "lambda_rate": 0.0088,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.7683,
+                  "GMM_choice": 0.3943
+                },
+                "ST_conf": {
+                  "Mc": 0.0006,
+                  "b_value": 0.0092,
+                  "lambda_rate": 0.0022,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.1755,
+                  "GMM_choice": 0.1011
+                },
+                "output_mean_g": 0.5886,
+                "output_sd_g": 0.3443
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0065,
+                  "b_value": 0.1282,
+                  "lambda_rate": 0.0399,
+                  "Mmax": 0.0015,
+                  "zone_geom": 0.4314,
+                  "GMM_choice": 0.379
+                },
+                "S1_conf": {
+                  "Mc": 0.0102,
+                  "b_value": 0.0535,
+                  "lambda_rate": 0.0215,
+                  "Mmax": 0.0038,
+                  "zone_geom": 0.0856,
+                  "GMM_choice": 0.0736
+                },
+                "ST": {
+                  "Mc": 0.0065,
+                  "b_value": 0.1634,
+                  "lambda_rate": 0.0334,
+                  "Mmax": 0.0008,
+                  "zone_geom": 0.5022,
+                  "GMM_choice": 0.3905
+                },
+                "ST_conf": {
+                  "Mc": 0.0012,
+                  "b_value": 0.0345,
+                  "lambda_rate": 0.0056,
+                  "Mmax": 0.0002,
+                  "zone_geom": 0.0813,
+                  "GMM_choice": 0.0555
+                },
+                "output_mean_g": 0.339,
+                "output_sd_g": 0.1287
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0035,
+                  "b_value": 0.1867,
+                  "lambda_rate": 0.0355,
+                  "Mmax": 0.004,
+                  "zone_geom": 0.439,
+                  "GMM_choice": 0.295
+                },
+                "S1_conf": {
+                  "Mc": 0.0076,
+                  "b_value": 0.0709,
+                  "lambda_rate": 0.0193,
+                  "Mmax": 0.0069,
+                  "zone_geom": 0.0866,
+                  "GMM_choice": 0.0696
+                },
+                "ST": {
+                  "Mc": 0.0037,
+                  "b_value": 0.2279,
+                  "lambda_rate": 0.0284,
+                  "Mmax": 0.0029,
+                  "zone_geom": 0.532,
+                  "GMM_choice": 0.3162
+                },
+                "ST_conf": {
+                  "Mc": 0.0007,
+                  "b_value": 0.0448,
+                  "lambda_rate": 0.0049,
+                  "Mmax": 0.0007,
+                  "zone_geom": 0.0901,
+                  "GMM_choice": 0.0505
+                },
+                "output_mean_g": 0.7264,
+                "output_sd_g": 0.2874
+              }
+            },
+            "Dhangadhi": {
+              "PGA_475": {
+                "S1": {
+                  "Mc": 0.009,
+                  "b_value": 0.0769,
+                  "lambda_rate": 0.0453,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.1053,
+                  "GMM_choice": 0.4488
+                },
+                "S1_conf": {
+                  "Mc": 0.0126,
+                  "b_value": 0.038,
+                  "lambda_rate": 0.0221,
+                  "Mmax": 0.0014,
+                  "zone_geom": 0.0604,
+                  "GMM_choice": 0.1592
+                },
+                "ST": {
+                  "Mc": 0.0088,
+                  "b_value": 0.0914,
+                  "lambda_rate": 0.0239,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.3538,
+                  "GMM_choice": 0.7393
+                },
+                "ST_conf": {
+                  "Mc": 0.0019,
+                  "b_value": 0.0232,
+                  "lambda_rate": 0.0046,
+                  "Mmax": 0.0001,
+                  "zone_geom": 0.1277,
+                  "GMM_choice": 0.1477
+                },
+                "output_mean_g": 0.6338,
+                "output_sd_g": 0.1968
+              },
+              "PGA_2475": {
+                "S1": {
+                  "Mc": 0.0018,
+                  "b_value": 0.1176,
+                  "lambda_rate": 0.0,
+                  "Mmax": 0.003,
+                  "zone_geom": 0.0308,
+                  "GMM_choice": 0.4928
+                },
+                "S1_conf": {
+                  "Mc": 0.0085,
+                  "b_value": 0.0696,
+                  "lambda_rate": 0.042,
+                  "Mmax": 0.0034,
+                  "zone_geom": 0.0508,
+                  "GMM_choice": 0.173
+                },
+                "ST": {
+                  "Mc": 0.0048,
+                  "b_value": 0.2776,
+                  "lambda_rate": 0.1814,
+                  "Mmax": 0.001,
+                  "zone_geom": 0.383,
+                  "GMM_choice": 0.7651
+                },
+                "ST_conf": {
+                  "Mc": 0.001,
+                  "b_value": 0.1454,
+                  "lambda_rate": 0.1847,
+                  "Mmax": 0.0004,
+                  "zone_geom": 0.1783,
+                  "GMM_choice": 0.1396
+                },
+                "output_mean_g": 1.2154,
+                "output_sd_g": 0.3806
+              },
+              "Sa1p0_475": {
+                "S1": {
+                  "Mc": 0.0136,
+                  "b_value": 0.4126,
+                  "lambda_rate": 0.0721,
+                  "Mmax": 0.0,
+                  "zone_geom": 0.0092,
+                  "GMM_choice": 0.3741
+                },
+                "S1_conf": {
+                  "Mc": 0.0133,
+                  "b_value": 0.0962,
+                  "lambda_rate": 0.0275,
+                  "Mmax": 0.0034,
+                  "zone_geom": 0.0382,
+                  "GMM_choice": 0.0786
+                },
+                "ST": {
+                  "Mc": 0.0122,
+                  "b_value": 0.4638,
+                  "lambda_rate": 0.0532,
+                  "Mmax": 0.0009,
+                  "zone_geom": 0.0892,
+                  "GMM_choice": 0.4643
+                },
+                "ST_conf": {
+                  "Mc": 0.002,
+                  "b_value": 0.0685,
+                  "lambda_rate": 0.008,
+                  "Mmax": 0.0003,
+                  "zone_geom": 0.0337,
+                  "GMM_choice": 0.0633
+                },
+                "output_mean_g": 0.6404,
+                "output_sd_g": 0.1661
+              },
+              "Sa1p0_2475": {
+                "S1": {
+                  "Mc": 0.0088,
+                  "b_value": 0.5812,
+                  "lambda_rate": 0.0616,
+                  "Mmax": 0.0072,
+                  "zone_geom": 0.0039,
+                  "GMM_choice": 0.2428
+                },
+                "S1_conf": {
+                  "Mc": 0.0092,
+                  "b_value": 0.1043,
+                  "lambda_rate": 0.0244,
+                  "Mmax": 0.014,
+                  "zone_geom": 0.0288,
+                  "GMM_choice": 0.0703
+                },
+                "ST": {
+                  "Mc": 0.0061,
+                  "b_value": 0.6068,
+                  "lambda_rate": 0.0441,
+                  "Mmax": 0.0623,
+                  "zone_geom": 0.1104,
+                  "GMM_choice": 0.3648
+                },
+                "ST_conf": {
+                  "Mc": 0.001,
+                  "b_value": 0.0749,
+                  "lambda_rate": 0.0068,
+                  "Mmax": 0.1095,
+                  "zone_geom": 0.099,
+                  "GMM_choice": 0.1
+                },
+                "output_mean_g": 1.4797,
+                "output_sd_g": 0.3914
+              }
+            }
+          },
+          "hypothesis_H1_check": {
+            "H1a_S1_sum_GMM_b_Mc_PGA475": {
+              "Kathmandu": 0.5282,
+              "Pokhara": 0.4536,
+              "Biratnagar": 0.2923,
+              "Dhangadhi": 0.5347
+            },
+            "H1a_S1_sum_conf_95": {
+              "Kathmandu": 0.1983,
+              "Pokhara": 0.1385,
+              "Biratnagar": 0.1139,
+              "Dhangadhi": 0.1642
+            },
+            "H1a_supported": false,
+            "H1b_Mmax_ST_increase_Sa1_2475_minus_PGA475": {
+              "Kathmandu": 0.0013,
+              "Pokhara": 0.0026,
+              "Biratnagar": 0.0029,
+              "Dhangadhi": 0.0622
+            },
+            "H1b_Mmax_ST_noise_floor_95": {
+              "Kathmandu": 0.0004,
+              "Pokhara": 0.0008,
+              "Biratnagar": 0.0007,
+              "Dhangadhi": 0.1095
+            },
+            "H1b_exceeds_noise_floor_by_site": {
+              "Kathmandu": true,
+              "Pokhara": true,
+              "Biratnagar": true,
+              "Dhangadhi": false
+            },
+            "H1b_n_sites_exceeding_noise_floor": 3,
+            "H1b_supported": true
+          },
+          "label": "7-GMM Discrete Single-Model Selection"
+        }
       }
     }
   },
@@ -8064,7 +13200,7 @@
     "metrics_source_mode": "prod",
     "results_json": "D:\\projects\\bayesian_earthquake_sim\\results\\prod\\results.json",
     "doi_verification": {
-      "n_verified": 53,
+      "n_verified": 55,
       "n_flagged": 2,
       "flagged": [
         {
@@ -8093,7 +13229,7 @@
       "compiler": "tectonic (.venv)",
       "return_code": 0,
       "pdf_path": "D:\\projects\\bayesian_earthquake_sim\\paper\\main.pdf",
-      "pdf_size_bytes": 914158
+      "pdf_size_bytes": 924174
     }
   },
   "derived": {
@@ -8117,12 +13253,16 @@
       "n_factors": 6,
       "n_sites": 4,
       "h1a_sum_min_max": [
-        0.0801,
-        0.4068
+        0.0448,
+        0.3141
       ],
       "geom_pga475_min_max": [
         0.6285,
         0.9268
+      ],
+      "geom_pga475_s1_min_max": [
+        0.5556,
+        0.8923
       ],
       "b_sa1_2475_all_min_max": [
         0.2402,
